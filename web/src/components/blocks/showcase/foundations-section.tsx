@@ -188,7 +188,7 @@ export function FoundationsSection(): React.ReactElement {
       >
         <div className="flex flex-col gap-1">
           <p className="text-[11px] text-muted-foreground">
-            Platypi · font-heading
+            Sentient · font-heading
           </p>
           <p className="font-heading text-4xl leading-tight font-semibold">
             Markets open higher
@@ -199,7 +199,7 @@ export function FoundationsSection(): React.ReactElement {
         </div>
         <div className="flex flex-col gap-1">
           <p className="text-[11px] text-muted-foreground">
-            Outfit · font-sans
+            Cabinet Grotesk · font-sans
           </p>
           <p className="text-base">
             Body 16/24 for reading.{" "}
@@ -211,7 +211,7 @@ export function FoundationsSection(): React.ReactElement {
         </div>
         <div className="flex flex-col gap-1">
           <p className="text-[11px] text-muted-foreground">
-            Azeret Mono · font-mono + tabular-nums
+            Satoshi · font-mono + tabular-nums
           </p>
           <p className="font-mono text-sm tabular-nums">
             $1,129.00 · 27-04-2026 · NHVN

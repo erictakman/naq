@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority";
 
 export const chipVariants = cva(
-  "inline-flex shrink-0 items-center gap-1.5 font-medium whitespace-nowrap [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
+  "inline-flex shrink-0 items-center gap-1.5 font-ui font-medium whitespace-nowrap [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
   {
     defaultVariants: {
       variant: "neutral",

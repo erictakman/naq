@@ -25,6 +25,12 @@
 
 Paper is the visual source of truth.
 
+The **Courier design system** is the written contract for it, copied into
+`docs/design-system/` (start with `INDEX.md`). Read it before any styling
+work: it is cheaper than opening Paper and covers tokens, fonts, shadows and
+per-component rules. Tokens live in `src/index.css` under the same names.
+Open Paper only for designs the design system does not cover yet.
+
 When implementing a Paper design:
 
 1. Inspect the relevant Paper frame.
