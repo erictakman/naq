@@ -1,21 +1,21 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react"
-import type React from "react"
+import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
+import type React from "react";
 
-import { cn } from "@/lib/utils"
-import type { SentimentBreakdown } from "@/lib/paper"
+import { cn } from "@/lib/utils";
+import type { SentimentBreakdown } from "@/lib/paper";
 
 type SentimentCardProps = {
-  sentiment: SentimentBreakdown
-  className?: string
-}
+  sentiment: SentimentBreakdown;
+  className?: string;
+};
 
-type Recommendation = keyof SentimentBreakdown
+type Recommendation = keyof SentimentBreakdown;
 
 const recommendationLabel: Record<Recommendation, string> = {
   sell: "Sell",
   hold: "Hold",
   buy: "Buy",
-}
+};
 
 // Colours follow the Paper frame: buy is the brand red, sell is info blue,
 // hold is neutral. The arrow and the word carry the meaning too, so the bar
@@ -31,42 +31,51 @@ const recommendationStyle: Record<
     Icon: ArrowRight,
   },
   buy: { bar: "bg-primary", text: "text-primary", Icon: ArrowUpRight },
-}
+};
 
-const recommendationOrder: Recommendation[] = ["sell", "hold", "buy"]
+const recommendationOrder: Recommendation[] = ["sell", "hold", "buy"];
 
 /** "Overwhelmingly for Buy": how dominant the leading call is among rated. */
 function describeConsensus(sentiment: SentimentBreakdown): {
-  strength: string
-  leader: Recommendation
+  strength: string;
+  leader: Recommendation;
 } {
-  const rated = sentiment.sell + sentiment.hold + sentiment.buy
+  const rated = sentiment.sell + sentiment.hold + sentiment.buy;
   const leader = recommendationOrder.reduce((best, current) =>
     sentiment[current] > sentiment[best] ? current : best
-  )
-  const share = rated === 0 ? 0 : sentiment[leader] / rated
-  const strength =
-    share >= 0.6
-      ? "Overwhelmingly for"
-      : share >= 0.45
-        ? "Leaning to"
-        : "Split, edging to"
-  return { strength, leader }
+  );
+  if (rated === 0) {
+    return { strength: strengthLabel(0), leader };
+  }
+
+  return { strength: strengthLabel(sentiment[leader] / rated), leader };
+}
+
+function strengthLabel(share: number): string {
+  if (share >= 0.6) {
+    return "Overwhelmingly for";
+  }
+
+  if (share >= 0.45) {
+    return "Leaning to";
+  }
+
+  return "Split, edging to";
 }
 
 export function SentimentCard({
   sentiment,
   className,
 }: SentimentCardProps): React.ReactElement {
-  const { strength, leader } = describeConsensus(sentiment)
+  const { strength, leader } = describeConsensus(sentiment);
   const unrated = Math.max(
     0,
     100 - sentiment.sell - sentiment.hold - sentiment.buy
-  )
+  );
   const summary = recommendationOrder
     .map((key) => `${recommendationLabel[key]} ${sentiment[key]}%`)
     .concat(unrated > 0 ? [`no rating ${unrated}%`] : [])
-    .join(", ")
+    .join(", ");
 
   return (
     <section
@@ -110,7 +119,7 @@ export function SentimentCard({
 
       <dl className="flex gap-5">
         {recommendationOrder.map((key) => {
-          const { text, Icon } = recommendationStyle[key]
+          const { text, Icon } = recommendationStyle[key];
           return (
             <div key={key} className="flex flex-col gap-0.5">
               <dt className="text-[10px] leading-3 text-muted-foreground">
@@ -128,9 +137,9 @@ export function SentimentCard({
                 </span>
               </dd>
             </div>
-          )
+          );
         })}
       </dl>
     </section>
-  )
+  );
 }

@@ -1,5 +1,5 @@
-import type * as React from "react"
-import { cn } from "@/lib/utils"
+import type * as React from "react";
+import { cn } from "@/lib/utils";
 
 export function Kbd({
   className,
@@ -14,7 +14,7 @@ export function Kbd({
       data-slot="kbd"
       {...props}
     />
-  )
+  );
 }
 
 export function KbdGroup({
@@ -27,5 +27,5 @@ export function KbdGroup({
       data-slot="kbd-group"
       {...props}
     />
-  )
+  );
 }

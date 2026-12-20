@@ -1,13 +1,13 @@
-import { Search } from "lucide-react"
-import type React from "react"
+import { Search } from "lucide-react";
+import type React from "react";
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 
-const sections = ["Markets", "Economy", "Companies", "Research"] as const
+const sections = ["Markets", "Economy", "Companies", "Research"] as const;
 
 type PaperMastheadProps = {
-  currentSection?: (typeof sections)[number]
-}
+  currentSection?: (typeof sections)[number];
+};
 
 export function PaperMasthead({
   currentSection,
@@ -50,5 +50,5 @@ export function PaperMasthead({
         </div>
       </div>
     </header>
-  )
+  );
 }

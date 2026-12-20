@@ -1,28 +1,12 @@
-"use client"
+"use client";
 
-import { mergeProps } from "@base-ui/react/merge-props"
-import { useRender } from "@base-ui/react/use-render"
-import { cva, type VariantProps } from "class-variance-authority"
-import type * as React from "react"
-import { Separator } from "@/components/ui/separator"
-import { cn } from "@/lib/utils"
-
-export const groupVariants = cva(
-  "flex w-fit *:focus-visible:z-1 *:has-focus-visible:z-1 has-[>[data-slot=group]]:gap-2 dark:*:[[data-slot=separator]:has(~button:hover):not(:has(~[data-slot=separator]~[data-slot]:hover)),[data-slot=separator]:has(~[data-slot][data-pressed]):not(:has(~[data-slot=separator]~[data-slot][data-pressed]))]:before:bg-input/64 dark:*:[button:hover~[data-slot=separator]:not([data-slot]:hover~[data-slot=separator]~[data-slot=separator]),[data-slot][data-pressed]~[data-slot=separator]:not([data-slot][data-pressed]~[data-slot=separator]~[data-slot=separator])]:before:bg-input/64",
-  {
-    defaultVariants: {
-      orientation: "horizontal",
-    },
-    variants: {
-      orientation: {
-        horizontal:
-          "*:data-slot:has-[~[data-slot]]:rounded-e-none *:data-slot:has-[~[data-slot]]:border-e-0 *:data-slot:has-[~[data-slot]]:before:rounded-e-none *:data-slot:not-data-[slot=separator]:has-[~[data-slot]]:before:-end-[0.5px] *:pointer-coarse:after:min-w-auto *:[[data-slot]~[data-slot]]:rounded-s-none *:[[data-slot]~[data-slot]]:border-s-0 *:[[data-slot]~[data-slot]]:before:rounded-s-none *:[[data-slot]~[data-slot]:not([data-slot=separator])]:before:-start-[0.5px]",
-        vertical:
-          "flex-col *:data-slot:has-[~[data-slot]]:rounded-b-none *:data-slot:has-[~[data-slot]]:border-b-0 *:data-slot:has-[~[data-slot]]:before:rounded-b-none *:data-slot:not-data-[slot=separator]:has-[~[data-slot]]:before:-bottom-[0.5px] *:data-slot:not-data-[slot=separator]:has-[~[data-slot]]:before:hidden dark:*:first:before:block dark:*:last:before:hidden *:pointer-coarse:after:min-h-auto *:[[data-slot]~[data-slot]]:rounded-t-none *:[[data-slot]~[data-slot]]:border-t-0 *:[[data-slot]~[data-slot]]:before:rounded-t-none *:[[data-slot]~[data-slot]:not([data-slot=separator])]:before:-top-[0.5px]",
-      },
-    },
-  }
-)
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
+import type { VariantProps } from "class-variance-authority";
+import type * as React from "react";
+import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
+import { groupVariants } from "@/components/ui/group-variants";
 
 export function Group({
   className,
@@ -30,9 +14,9 @@ export function Group({
   children,
   ...props
 }: {
-  className?: string
-  orientation?: VariantProps<typeof groupVariants>["orientation"]
-  children: React.ReactNode
+  className?: string;
+  orientation?: VariantProps<typeof groupVariants>["orientation"];
+  children: React.ReactNode;
 } & React.ComponentProps<"div">): React.ReactElement {
   return (
     <div
@@ -44,7 +28,7 @@ export function Group({
     >
       {children}
     </div>
-  )
+  );
 }
 
 export function GroupText({
@@ -58,12 +42,12 @@ export function GroupText({
       className
     ),
     "data-slot": "group-text",
-  }
+  };
   return useRender({
     defaultTagName: "div",
     props: mergeProps(defaultProps, props),
     render,
-  })
+  });
 }
 
 export function GroupSeparator({
@@ -71,7 +55,7 @@ export function GroupSeparator({
   orientation = "vertical",
   ...props
 }: {
-  className?: string
+  className?: string;
 } & React.ComponentProps<typeof Separator>): React.ReactElement {
   return (
     <Separator
@@ -82,11 +66,11 @@ export function GroupSeparator({
       orientation={orientation}
       {...props}
     />
-  )
+  );
 }
 
 export {
   Group as ButtonGroup,
   GroupText as ButtonGroupText,
   GroupSeparator as ButtonGroupSeparator,
-}
+};

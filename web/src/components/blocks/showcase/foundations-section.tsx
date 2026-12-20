@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react"
-import type React from "react"
+import { useEffect, useState } from "react";
+import type React from "react";
 
 import {
   ShowcaseSection,
   Specimen,
   VariantRow,
-} from "@/components/blocks/showcase/specimen"
+} from "@/components/blocks/showcase/specimen";
 
 const colorGroups: { label: string; tokens: string[] }[] = [
   {
@@ -46,7 +46,7 @@ const colorGroups: { label: string; tokens: string[] }[] = [
     label: "Charts",
     tokens: ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"],
   },
-]
+];
 
 // Shadows and radii are declared in `@theme inline`, which inlines their
 // values into the utilities instead of emitting `--shadow-*` variables, so
@@ -62,7 +62,7 @@ const shadowClasses = {
   raised: "shadow-raised",
   floating: "shadow-floating",
   menu: "shadow-menu",
-} as const
+} as const;
 
 const radiusClasses = {
   sm: "rounded-sm",
@@ -73,7 +73,7 @@ const radiusClasses = {
   "3xl": "rounded-3xl",
   "4xl": "rounded-4xl",
   full: "rounded-full",
-} as const
+} as const;
 
 /**
  * Resolves each token to the colour the browser actually paints, as hex.
@@ -89,33 +89,35 @@ function resolveColor(
   probe: HTMLElement,
   context: CanvasRenderingContext2D
 ): string {
-  probe.style.color = `var(${token})`
-  const computed = getComputedStyle(probe).color
-  context.clearRect(0, 0, 1, 1)
-  context.fillStyle = computed
-  context.fillRect(0, 0, 1, 1)
-  const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data
+  probe.style.color = `var(${token})`;
+  const computed = getComputedStyle(probe).color;
+  context.clearRect(0, 0, 1, 1);
+  context.fillStyle = computed;
+  context.fillRect(0, 0, 1, 1);
+  const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
   const channels =
-    alpha === 255 ? [red, green, blue] : [red, green, blue, alpha]
-  return `#${channels.map((channel) => channel.toString(16).padStart(2, "0")).join("")}`
+    alpha === 255 ? [red, green, blue] : [red, green, blue, alpha];
+  return `#${channels.map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
 }
 
 /** Re-resolves when the `dark` class on <html> flips. */
 function useResolvedColors(tokens: string[]): Record<string, string> {
-  const [values, setValues] = useState<Record<string, string>>({})
-  const key = tokens.join(",")
+  const [values, setValues] = useState<Record<string, string>>({});
+  const key = tokens.join(",");
 
   useEffect(() => {
-    const root = document.documentElement
-    const canvas = document.createElement("canvas")
-    canvas.width = 1
-    canvas.height = 1
-    const context = canvas.getContext("2d", { willReadFrequently: true })
-    if (!context) return
+    const root = document.documentElement;
+    const canvas = document.createElement("canvas");
+    canvas.width = 1;
+    canvas.height = 1;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) {
+      return;
+    }
 
-    const probe = document.createElement("span")
-    probe.hidden = true
-    document.body.append(probe)
+    const probe = document.createElement("span");
+    probe.hidden = true;
+    document.body.append(probe);
 
     const read = () =>
       setValues(
@@ -124,23 +126,23 @@ function useResolvedColors(tokens: string[]): Record<string, string> {
             .split(",")
             .map((token) => [token, resolveColor(token, probe, context)])
         )
-      )
-    read()
-    const observer = new MutationObserver(read)
-    observer.observe(root, { attributes: true, attributeFilter: ["class"] })
+      );
+    read();
+    const observer = new MutationObserver(read);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
     return () => {
-      observer.disconnect()
-      probe.remove()
-    }
-  }, [key])
+      observer.disconnect();
+      probe.remove();
+    };
+  }, [key]);
 
-  return values
+  return values;
 }
 
 export function FoundationsSection(): React.ReactElement {
   const colorValues = useResolvedColors(
     colorGroups.flatMap((group) => group.tokens.map((token) => `--${token}`))
-  )
+  );
 
   return (
     <ShowcaseSection
@@ -254,5 +256,5 @@ export function FoundationsSection(): React.ReactElement {
         ))}
       </Specimen>
     </ShowcaseSection>
-  )
+  );
 }

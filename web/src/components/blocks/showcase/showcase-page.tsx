@@ -10,22 +10,22 @@ import {
   Table2,
   Tags,
   TriangleAlert,
-} from "lucide-react"
-import { useEffect, useState } from "react"
-import type React from "react"
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import type React from "react";
 
-import { ActionsSection } from "@/components/blocks/showcase/actions-section"
-import { DataSection } from "@/components/blocks/showcase/data-section"
-import { FeedbackSection } from "@/components/blocks/showcase/feedback-section"
-import { FormsSection } from "@/components/blocks/showcase/forms-section"
-import { FoundationsSection } from "@/components/blocks/showcase/foundations-section"
-import { LabSection } from "@/components/blocks/showcase/lab-section"
-import { NavigationSection } from "@/components/blocks/showcase/navigation-section"
-import { OverlaysSection } from "@/components/blocks/showcase/overlays-section"
-import { PaperSection } from "@/components/blocks/showcase/paper-section"
-import { StatusSection } from "@/components/blocks/showcase/status-section"
-import { useTheme } from "@/components/theme-provider"
-import { Label } from "@/components/ui/label"
+import { ActionsSection } from "@/components/blocks/showcase/actions-section";
+import { DataSection } from "@/components/blocks/showcase/data-section";
+import { FeedbackSection } from "@/components/blocks/showcase/feedback-section";
+import { FormsSection } from "@/components/blocks/showcase/forms-section";
+import { FoundationsSection } from "@/components/blocks/showcase/foundations-section";
+import { LabSection } from "@/components/blocks/showcase/lab-section";
+import { NavigationSection } from "@/components/blocks/showcase/navigation-section";
+import { OverlaysSection } from "@/components/blocks/showcase/overlays-section";
+import { PaperSection } from "@/components/blocks/showcase/paper-section";
+import { StatusSection } from "@/components/blocks/showcase/status-section";
+import { useTheme } from "@/components/theme-context";
+import { Label } from "@/components/ui/label";
 import {
   Sidebar,
   SidebarContent,
@@ -39,16 +39,16 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
-  useSidebar,
-} from "@/components/ui/sidebar"
-import { Switch } from "@/components/ui/switch"
+} from "@/components/ui/sidebar";
+import { useSidebar } from "@/components/ui/sidebar-context";
+import { Switch } from "@/components/ui/switch";
 
 type ShowcaseChapter = {
-  id: string
-  title: string
-  Icon: typeof Palette
-  Section: () => React.ReactElement
-}
+  id: string;
+  title: string;
+  Icon: typeof Palette;
+  Section: () => React.ReactElement;
+};
 
 // One list drives both the sidebar and the page body, so a new chapter is
 // one line here and can never be missing from the navigation.
@@ -108,9 +108,9 @@ const chapterGroups: { label: string; chapters: ShowcaseChapter[] }[] = [
       { id: "lab", title: "Lab", Icon: FlaskConical, Section: LabSection },
     ],
   },
-]
+];
 
-const chapters = chapterGroups.flatMap((group) => group.chapters)
+const chapters = chapterGroups.flatMap((group) => group.chapters);
 
 /**
  * Scroll spy: marks the chapter whose top most recently crossed the upper
@@ -118,32 +118,38 @@ const chapters = chapterGroups.flatMap((group) => group.chapters)
  * scroll listener, so nothing runs while the page is still.
  */
 function useActiveChapter(ids: string[]): string {
-  const [activeId, setActiveId] = useState(ids[0])
+  const [activeId, setActiveId] = useState(ids[0]);
 
   useEffect(() => {
     // Highlighting is an enhancement; without the API the links still work.
-    if (typeof IntersectionObserver === "undefined") return
+    if (typeof IntersectionObserver === "undefined") {
+      return;
+    }
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting)
-        if (visible.length > 0) setActiveId(visible[0].target.id)
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) {
+          setActiveId(visible[0].target.id);
+        }
       },
       { rootMargin: "0px 0px -66% 0px" }
-    )
+    );
     for (const id of ids) {
-      const element = document.getElementById(id)
-      if (element) observer.observe(element)
+      const element = document.getElementById(id);
+      if (element) {
+        observer.observe(element);
+      }
     }
-    return () => observer.disconnect()
-  }, [ids])
+    return () => observer.disconnect();
+  }, [ids]);
 
-  return activeId
+  return activeId;
 }
 
-const chapterIds = chapters.map((chapter) => chapter.id)
+const chapterIds = chapters.map((chapter) => chapter.id);
 
 export function ShowcasePage(): React.ReactElement {
-  const activeId = useActiveChapter(chapterIds)
+  const activeId = useActiveChapter(chapterIds);
 
   return (
     <SidebarProvider>
@@ -209,7 +215,7 @@ export function ShowcasePage(): React.ReactElement {
         </main>
       </SidebarInset>
     </SidebarProvider>
-  )
+  );
 }
 
 // On phones the sidebar is a sheet over the page. An in-page anchor does not
@@ -220,11 +226,11 @@ function ChapterLink({
   isActive,
   children,
 }: {
-  id: string
-  isActive: boolean
-  children: React.ReactNode
+  id: string;
+  isActive: boolean;
+  children: React.ReactNode;
 }): React.ReactElement {
-  const { setOpenMobile } = useSidebar()
+  const { setOpenMobile } = useSidebar();
 
   return (
     <SidebarMenuButton
@@ -236,11 +242,11 @@ function ChapterLink({
     >
       {children}
     </SidebarMenuButton>
-  )
+  );
 }
 
 function ThemeSwitch(): React.ReactElement {
-  const { theme, setTheme } = useTheme()
+  const { theme, setTheme } = useTheme();
 
   return (
     <Label className="ml-auto text-sm text-muted-foreground">
@@ -250,5 +256,5 @@ function ThemeSwitch(): React.ReactElement {
       />
       Dark (provisional)
     </Label>
-  )
+  );
 }

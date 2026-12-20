@@ -1,17 +1,17 @@
-"use client"
+"use client";
 
-import { Input as InputPrimitive } from "@base-ui/react/input"
-import type * as React from "react"
-import { cn } from "@/lib/utils"
+import { Input as InputPrimitive } from "@base-ui/react/input";
+import type * as React from "react";
+import { cn } from "@/lib/utils";
 
 export type InputProps = Omit<
   InputPrimitive.Props & React.RefAttributes<HTMLInputElement>,
   "size"
 > & {
-  size?: "sm" | "default" | "lg" | number
-  unstyled?: boolean
-  nativeInput?: boolean
-}
+  size?: "sm" | "default" | "lg" | number;
+  unstyled?: boolean;
+  nativeInput?: boolean;
+};
 
 export function Input({
   className,
@@ -30,7 +30,7 @@ export function Input({
       "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none",
     props.type === "file" &&
       "text-muted-foreground file:me-3 file:bg-transparent file:text-sm file:font-medium file:text-foreground"
-  )
+  );
 
   return (
     <span
@@ -62,7 +62,7 @@ export function Input({
         />
       )}
     </span>
-  )
+  );
 }
 
-export { InputPrimitive }
+export { InputPrimitive };

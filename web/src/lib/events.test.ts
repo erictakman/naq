@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vite-plus/test"
+import { describe, expect, it } from "vite-plus/test";
 
 import {
   eventOwners,
@@ -7,44 +7,44 @@ import {
   formatEventDate,
   formatEventTimeRange,
   initialEvents,
-} from "@/lib/events"
+} from "@/lib/events";
 
 describe("eventOwners", () => {
   it("is a non-empty list of unique names", () => {
-    expect(eventOwners.length).toBeGreaterThan(0)
-    expect(new Set(eventOwners).size).toBe(eventOwners.length)
-  })
+    expect(eventOwners.length).toBeGreaterThan(0);
+    expect(new Set(eventOwners).size).toBe(eventOwners.length);
+  });
 
   it("does not include Eric Takman as a mock owner", () => {
-    expect(eventOwners).not.toContain("Eric Takman")
-  })
-})
+    expect(eventOwners).not.toContain("Eric Takman");
+  });
+});
 
 describe("initialEvents", () => {
   it("only assigns owners from the shared eventOwners directory", () => {
     for (const event of initialEvents) {
-      expect(eventOwners).toContain(event.owner)
+      expect(eventOwners).toContain(event.owner);
     }
-  })
+  });
 
   it("only uses documented event types and statuses", () => {
     for (const event of initialEvents) {
-      expect(eventTypes).toContain(event.type)
-      expect(eventStatuses).toContain(event.status)
+      expect(eventTypes).toContain(event.type);
+      expect(eventStatuses).toContain(event.status);
     }
-  })
+  });
 
   it("has unique ids", () => {
-    const ids = initialEvents.map((event) => event.id)
-    expect(new Set(ids).size).toBe(ids.length)
-  })
-})
+    const ids = initialEvents.map((event) => event.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
 
 describe("formatEventDate", () => {
   it("formats an ISO date in UTC as a short weekday/month/day string", () => {
-    expect(formatEventDate("2026-09-07T07:15:00.000Z")).toBe("Mon, Sep 7")
-  })
-})
+    expect(formatEventDate("2026-09-07T07:15:00.000Z")).toBe("Mon, Sep 7");
+  });
+});
 
 describe("formatEventTimeRange", () => {
   it("formats a start/end pair as a UTC time range", () => {
@@ -53,6 +53,6 @@ describe("formatEventTimeRange", () => {
         "2026-09-07T07:15:00.000Z",
         "2026-09-07T07:45:00.000Z"
       )
-    ).toBe("7:15 AM – 7:45 AM")
-  })
-})
+    ).toBe("7:15 AM – 7:45 AM");
+  });
+});

@@ -1,36 +1,36 @@
-import { TrendingDown, TrendingUp } from "lucide-react"
-import { useId } from "react"
-import type React from "react"
+import { TrendingDown, TrendingUp } from "lucide-react";
+import { useId } from "react";
+import type React from "react";
 
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import {
   type DatedPrice,
   formatMoney,
   formatNumericDate,
   type TradeSuggestion,
-} from "@/lib/paper"
+} from "@/lib/paper";
 
 type TradeSuggestionCardProps = {
-  suggestion: TradeSuggestion
+  suggestion: TradeSuggestion;
   /**
    * `tab`: the verdict sits on a tinted tab that peeks out above the card.
    * `inline`: the verdict is the card's first row and the card ends in a
    * "Go to exchange" action.
    */
-  layout?: "tab" | "inline"
-  className?: string
-}
+  layout?: "tab" | "inline";
+  className?: string;
+};
 
-const directionLabel = { buy: "Buy", sell: "Sell" } as const
+const directionLabel = { buy: "Buy", sell: "Sell" } as const;
 
 export function TradeSuggestionCard({
   suggestion,
   layout = "tab",
   className,
 }: TradeSuggestionCardProps): React.ReactElement {
-  const { direction, currency } = suggestion
-  const headingId = useId()
+  const { direction, currency } = suggestion;
+  const headingId = useId();
 
   const verdict = (
     <div className="flex items-center justify-between px-1 text-[10px] leading-3 font-medium text-muted-foreground">
@@ -45,7 +45,7 @@ export function TradeSuggestionCard({
         <DirectionIcon direction={direction} />
       </span>
     </div>
-  )
+  );
 
   const priceComparison = (
     <div className="flex flex-col gap-3 rounded-lg bg-card p-4 shadow-panel ring-1 ring-border ring-inset">
@@ -61,7 +61,7 @@ export function TradeSuggestionCard({
         currency={currency}
       />
     </div>
-  )
+  );
 
   if (layout === "inline") {
     return (
@@ -90,7 +90,7 @@ export function TradeSuggestionCard({
           </Button>
         </div>
       </section>
-    )
+    );
   }
 
   // The tab is absolutely placed in the top padding; the card is `relative`
@@ -118,13 +118,13 @@ export function TradeSuggestionCard({
         {priceComparison}
       </div>
     </section>
-  )
+  );
 }
 
 function DirectionIcon({
   direction,
 }: {
-  direction: TradeSuggestion["direction"]
+  direction: TradeSuggestion["direction"];
 }): React.ReactElement {
   return direction === "buy" ? (
     <TrendingUp
@@ -138,7 +138,7 @@ function DirectionIcon({
       className="size-3.5 text-error"
       strokeWidth={1.5}
     />
-  )
+  );
 }
 
 // A <dl> pairs each label with its value for screen readers; the date sits
@@ -148,9 +148,9 @@ function PriceLine({
   price,
   currency,
 }: {
-  label: string
-  price: DatedPrice
-  currency: string
+  label: string;
+  price: DatedPrice;
+  currency: string;
 }): React.ReactElement {
   return (
     <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 text-muted-foreground">
@@ -163,5 +163,5 @@ function PriceLine({
         <time dateTime={price.date}>{formatNumericDate(price.date)}</time>
       </dd>
     </dl>
-  )
+  );
 }

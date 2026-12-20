@@ -1,25 +1,25 @@
-import type React from "react"
+import type React from "react";
 
-import { ArticleCover } from "@/components/blocks/paper/article-cover"
-import { CommissionedCard } from "@/components/blocks/paper/commissioned-card"
-import { NewsCard } from "@/components/blocks/paper/news-card"
-import { PriceChart } from "@/components/blocks/paper/price-chart"
-import { SentimentCard } from "@/components/blocks/paper/sentiment-card"
-import { TradeSuggestionCard } from "@/components/blocks/paper/trade-suggestion-card"
-import { UpcomingEventsCard } from "@/components/blocks/paper/upcoming-events-card"
+import { ArticleCover } from "@/components/blocks/paper/article-cover";
+import { CommissionedCard } from "@/components/blocks/paper/commissioned-card";
+import { NewsCard } from "@/components/blocks/paper/news-card";
+import { PriceChart } from "@/components/blocks/paper/price-chart";
+import { SentimentCard } from "@/components/blocks/paper/sentiment-card";
+import { TradeSuggestionCard } from "@/components/blocks/paper/trade-suggestion-card";
+import { UpcomingEventsCard } from "@/components/blocks/paper/upcoming-events-card";
 import {
   ShowcaseSection,
   Specimen,
-} from "@/components/blocks/showcase/specimen"
+} from "@/components/blocks/showcase/specimen";
 import {
   articles,
   type CoverTone,
   relatedArticles,
   type TradeSuggestion,
   upcomingEvents,
-} from "@/lib/paper"
+} from "@/lib/paper";
 
-const featured = articles[0]
+const featured = articles[0];
 
 // The article only carries a buy. A sell case shows the other tab colour.
 const sellSuggestion: TradeSuggestion = {
@@ -31,9 +31,9 @@ const sellSuggestion: TradeSuggestion = {
   previousPrice: { amount: 52.9, date: "2026-07-31" },
   expectedPrice: { amount: 41.0, date: "2027-03-31" },
   exchangeHref: "#paper",
-}
+};
 
-const coverTones: CoverTone[] = ["paper", "lake", "moss", "crimson"]
+const coverTones: CoverTone[] = ["paper", "lake", "moss", "crimson"];
 
 export function PaperSection(): React.ReactElement {
   return (
@@ -147,5 +147,5 @@ export function PaperSection(): React.ReactElement {
         ))}
       </Specimen>
     </ShowcaseSection>
-  )
+  );
 }

@@ -2,8 +2,8 @@
 
 ## Stack
 
-- Vinext
-- Vite
+- Vite (via Vite+)
+- TanStack Router
 - React
 - TypeScript
 - Tailwind CSS

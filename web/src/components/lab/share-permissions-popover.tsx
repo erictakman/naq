@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
-import { MotionConfig, motion, useReducedMotion } from "motion/react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { MotionConfig, motion, useReducedMotion } from "motion/react";
 
 // Share & permissions popover - three views in one floating element.
 //
@@ -27,36 +27,36 @@ import { MotionConfig, motion, useReducedMotion } from "motion/react"
 // snapshot. Animation via motion/react; honours prefers-reduced-motion.
 // Requires the lab-theme tokens. Fully Tailwind, no CSS files.
 
-const EASE = [0.22, 1, 0.36, 1] as const
-const EASE_ICON = [0.2, 0, 0, 1] as const
-const SLIDE = 28 // 1.75rem directional slide distance
+const EASE = [0.22, 1, 0.36, 1] as const;
+const EASE_ICON = [0.2, 0, 0, 1] as const;
+const SLIDE = 28; // 1.75rem directional slide distance
 
 export interface Person {
-  id: string
-  name: string
-  email: string
+  id: string;
+  name: string;
+  email: string;
 }
 
 export interface SharePopoverState {
-  open: boolean
-  view: string
-  people: number
-  link: string
-  size: { w: number; h: number } | null
-  lastAction: string | null
+  open: boolean;
+  view: string;
+  people: number;
+  link: string;
+  size: { w: number; h: number } | null;
+  lastAction: string | null;
 }
 
 type View =
   | { name: "share" }
   | { name: "role"; person: Person }
-  | { name: "link" }
+  | { name: "link" };
 
 const ROLES = [
   { id: "full", label: "Full access", hint: "Edit, share and manage" },
   { id: "edit", label: "Can edit", hint: "Edit but not share" },
   { id: "comment", label: "Can comment", hint: "Read and comment" },
   { id: "view", label: "Can view", hint: "Read only" },
-]
+];
 
 const LINK_SCOPES = [
   {
@@ -77,7 +77,7 @@ const LINK_SCOPES = [
     hint: "Only direct invites",
     icon: "lock" as const,
   },
-]
+];
 
 function initials(name: string) {
   return name
@@ -85,34 +85,36 @@ function initials(name: string) {
     .map((w) => w[0])
     .slice(0, 2)
     .join("")
-    .toUpperCase()
+    .toUpperCase();
 }
 
 // "sarah.chen@acme.co" → "Sarah Chen" · "Priya" → priya@acme.co
 function parseInvite(raw: string): { name: string; email: string } | null {
-  const text = raw.trim()
-  if (!text) return null
+  const text = raw.trim();
+  if (!text) {
+    return null;
+  }
   if (text.includes("@")) {
     const name = text
       .split("@")[0]
       .split(/[._-]+/)
       .filter(Boolean)
       .map((p) => p[0].toUpperCase() + p.slice(1))
-      .join(" ")
-    return { name: name || text, email: text }
+      .join(" ");
+    return { name: name || text, email: text };
   }
   return {
     name: text,
     email: `${text.toLowerCase().replace(/\s+/g, ".")}@acme.co`,
-  }
+  };
 }
 
-const roleLabel = (id: string) => ROLES.find((r) => r.id === id)?.label ?? id
+const roleLabel = (id: string) => ROLES.find((r) => r.id === id)?.label ?? id;
 const scopeLabel = (id: string) =>
-  LINK_SCOPES.find((s) => s.id === id)?.label ?? id
+  LINK_SCOPES.find((s) => s.id === id)?.label ?? id;
 
 const OPT =
-  "group/opt flex items-center gap-2 w-full p-1.5 rounded-lg bg-transparent text-left cursor-pointer transition-colors duration-150 hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+  "group/opt flex items-center gap-2 w-full p-1.5 rounded-lg bg-transparent text-left cursor-pointer transition-colors duration-150 hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
 
 export default function SharePopover({
   people: initialPeople = INITIAL_PEOPLE,
@@ -125,68 +127,70 @@ export default function SharePopover({
   inspect = false,
   onStateChange,
 }: {
-  people?: Person[]
-  initialRoles?: Record<string, string>
-  owner?: { name: string; email: string }
-  docTitle?: string
+  people?: Person[];
+  initialRoles?: Record<string, string>;
+  owner?: { name: string; email: string };
+  docTitle?: string;
   /** Fires on any change (invite, role, remove, link scope) - wire your backend here. */
   onShare?: (event: {
-    type: "invite" | "role" | "remove" | "link"
-    detail: string
-  }) => void
-  morph?: boolean
-  trap?: boolean
-  inspect?: boolean
-  onStateChange?: (state: SharePopoverState) => void
+    type: "invite" | "role" | "remove" | "link";
+    detail: string;
+  }) => void;
+  morph?: boolean;
+  trap?: boolean;
+  inspect?: boolean;
+  onStateChange?: (state: SharePopoverState) => void;
 }) {
-  const [open, setOpen] = useState(false)
-  const [view, setView] = useState<View>({ name: "share" })
-  const [people, setPeople] = useState<Person[]>(initialPeople)
-  const [roles, setRoles] = useState<Record<string, string>>(initialRoles)
-  const [linkScope, setLinkScope] = useState("invited")
-  const [invite, setInvite] = useState("")
-  const [copied, setCopied] = useState(false)
+  const [open, setOpen] = useState(false);
+  const [view, setView] = useState<View>({ name: "share" });
+  const [people, setPeople] = useState<Person[]>(initialPeople);
+  const [roles, setRoles] = useState<Record<string, string>>(initialRoles);
+  const [linkScope, setLinkScope] = useState("invited");
+  const [invite, setInvite] = useState("");
+  const [copied, setCopied] = useState(false);
   const [leaving, setLeaving] = useState<{ view: View; dir: number } | null>(
     null
-  )
-  const [dims, setDims] = useState<{ w: number; h: number } | null>(null)
-  const [lastAction, setLastAction] = useState<string | null>(null)
+  );
+  const [dims, setDims] = useState<{ w: number; h: number } | null>(null);
+  const [lastAction, setLastAction] = useState<string | null>(null);
 
-  const rootRef = useRef<HTMLDivElement>(null)
-  const triggerRef = useRef<HTMLButtonElement>(null)
-  const frameRef = useRef<HTMLDivElement>(null)
-  const viewRef = useRef<HTMLDivElement>(null)
-  const leaveTimerRef = useRef<number>(0)
-  const copyTimerRef = useRef<number>(0)
-  const freshRef = useRef(false)
-  const snapRef = useRef(false)
-  const pendingFocusRef = useRef<string | null>(null)
-  const reduced = useReducedMotion()
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const viewRef = useRef<HTMLDivElement>(null);
+  const leaveTimerRef = useRef<number>(0);
+  const copyTimerRef = useRef<number>(0);
+  const freshRef = useRef(false);
+  const snapRef = useRef(false);
+  const pendingFocusRef = useRef<string | null>(null);
+  const reduced = useReducedMotion();
 
-  const viewKey = view.name === "role" ? `role:${view.person.id}` : view.name
+  const viewKey = view.name === "role" ? `role:${view.person.id}` : view.name;
 
   function openPop() {
-    freshRef.current = true
-    pendingFocusRef.current = "[data-invite-input]"
-    setView({ name: "share" })
-    setLeaving(null)
-    setOpen(true)
+    freshRef.current = true;
+    pendingFocusRef.current = "[data-invite-input]";
+    setView({ name: "share" });
+    setLeaving(null);
+    setOpen(true);
   }
 
   function closePop(returnFocus: boolean) {
-    setOpen(false)
-    setLeaving(null)
-    if (returnFocus) triggerRef.current?.focus({ preventScroll: true })
+    setOpen(false);
+    setLeaving(null);
+    if (returnFocus) {
+      triggerRef.current?.focus({ preventScroll: true });
+    }
   }
 
   function navigate(nextView: View, dir: number, focusSelector?: string) {
     if (morph && !reduced) {
-      setLeaving({ view, dir })
-      clearTimeout(leaveTimerRef.current)
-      leaveTimerRef.current = window.setTimeout(() => setLeaving(null), 320)
+      setLeaving({ view, dir });
+      clearTimeout(leaveTimerRef.current);
+      leaveTimerRef.current = window.setTimeout(() => setLeaving(null), 320);
     }
-    pendingFocusRef.current = focusSelector ?? null
-    setView(nextView)
+    pendingFocusRef.current = focusSelector ?? null;
+    setView(nextView);
   }
 
   const goRole = (person: Person) =>
@@ -194,162 +198,180 @@ export default function SharePopover({
       { name: "role", person },
       1,
       `[data-role-opt="${roles[person.id]}"]`
-    )
+    );
   const goLink = () =>
-    navigate({ name: "link" }, 1, `[data-link-opt="${linkScope}"]`)
+    navigate({ name: "link" }, 1, `[data-link-opt="${linkScope}"]`);
   const backFromRole = (person: Person) =>
-    navigate({ name: "share" }, -1, `[data-person="${person.id}"]`)
-  const backFromLink = () => navigate({ name: "share" }, -1, "[data-link-row]")
+    navigate({ name: "share" }, -1, `[data-person="${person.id}"]`);
+  const backFromLink = () => navigate({ name: "share" }, -1, "[data-link-row]");
 
   function handleInvite() {
-    const parsed = parseInvite(invite)
-    if (!parsed) return
-    const id = `p${Date.now()}`
-    setPeople((list) => [...list, { id, ...parsed }])
-    setRoles((map) => ({ ...map, [id]: "edit" }))
-    setInvite("")
-    setLastAction(`Invited ${parsed.name} · Can edit`)
-    onShare?.({ type: "invite", detail: `${parsed.name} <${parsed.email}>` })
+    const parsed = parseInvite(invite);
+    if (!parsed) {
+      return;
+    }
+    const id = `p${Date.now()}`;
+    setPeople((list) => [...list, { id, ...parsed }]);
+    setRoles((map) => ({ ...map, [id]: "edit" }));
+    setInvite("");
+    setLastAction(`Invited ${parsed.name} · Can edit`);
+    onShare?.({ type: "invite", detail: `${parsed.name} <${parsed.email}>` });
   }
 
   function pickRole(person: Person, roleId: string) {
-    setRoles((map) => ({ ...map, [person.id]: roleId }))
-    setLastAction(`${person.name} → ${roleLabel(roleId)}`)
-    onShare?.({ type: "role", detail: `${person.name}: ${roleLabel(roleId)}` })
-    backFromRole(person)
+    setRoles((map) => ({ ...map, [person.id]: roleId }));
+    setLastAction(`${person.name} → ${roleLabel(roleId)}`);
+    onShare?.({ type: "role", detail: `${person.name}: ${roleLabel(roleId)}` });
+    backFromRole(person);
   }
 
   function removePerson(person: Person) {
-    setPeople((list) => list.filter((p) => p.id !== person.id))
-    setLastAction(`Removed ${person.name}`)
-    onShare?.({ type: "remove", detail: person.name })
-    navigate({ name: "share" }, -1, "[data-invite-input]")
+    setPeople((list) => list.filter((p) => p.id !== person.id));
+    setLastAction(`Removed ${person.name}`);
+    onShare?.({ type: "remove", detail: person.name });
+    navigate({ name: "share" }, -1, "[data-invite-input]");
   }
 
   function pickScope(scopeId: string) {
-    setLinkScope(scopeId)
-    setLastAction(`Link: ${scopeLabel(scopeId)}`)
-    onShare?.({ type: "link", detail: scopeLabel(scopeId) })
-    backFromLink()
+    setLinkScope(scopeId);
+    setLastAction(`Link: ${scopeLabel(scopeId)}`);
+    onShare?.({ type: "link", detail: scopeLabel(scopeId) });
+    backFromLink();
   }
 
   function copyLink() {
     try {
-      navigator.clipboard?.writeText("https://acme.co/doc/q3-launch-plan")
+      navigator.clipboard?.writeText("https://acme.co/doc/q3-launch-plan");
     } catch {
       /* the demo doesn't care */
     }
-    setCopied(true)
-    setLastAction("Link copied")
-    clearTimeout(copyTimerRef.current)
-    copyTimerRef.current = window.setTimeout(() => setCopied(false), 1400)
+    setCopied(true);
+    setLastAction("Link copied");
+    clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => setCopied(false), 1400);
   }
 
   // The two-axis height:auto illusion - the live view keeps its intrinsic size;
   // the frame is told the measured px for BOTH axes so motion eases between
   // them. A fresh open snaps (duration 0) instead of morphing from the last one.
   useLayoutEffect(() => {
-    const node = viewRef.current
-    if (!open || !node) return undefined
-    const apply = () => {
-      const w = node.offsetWidth
-      const h = node.offsetHeight
-      setDims({ w, h })
+    const node = viewRef.current;
+    if (!open || !node) {
+      return undefined;
     }
+    const apply = () => {
+      const w = node.offsetWidth;
+      const h = node.offsetHeight;
+      setDims({ w, h });
+    };
     if (freshRef.current) {
-      freshRef.current = false
-      snapRef.current = true
-      apply()
+      freshRef.current = false;
+      snapRef.current = true;
+      apply();
       requestAnimationFrame(() => {
-        snapRef.current = false
-      })
+        snapRef.current = false;
+      });
     } else {
-      apply()
+      apply();
     }
     const observer =
-      typeof ResizeObserver !== "undefined" ? new ResizeObserver(apply) : null
-    observer?.observe(node)
-    return () => observer?.disconnect()
-  }, [open, viewKey, people.length])
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(apply) : null;
+    observer?.observe(node);
+    return () => observer?.disconnect();
+  }, [open, viewKey, people.length]);
 
   // Focus choreography: after every open/swap, hand focus to the promised control.
   useLayoutEffect(() => {
-    if (!open) return
-    const selector = pendingFocusRef.current
-    pendingFocusRef.current = null
-    if (!selector) return
+    if (!open) {
+      return;
+    }
+    const selector = pendingFocusRef.current;
+    pendingFocusRef.current = null;
+    if (!selector) {
+      return;
+    }
     viewRef.current
       ?.querySelector<HTMLElement>(selector)
-      ?.focus({ preventScroll: true })
-  }, [open, viewKey])
+      ?.focus({ preventScroll: true });
+  }, [open, viewKey]);
 
   // The trap: Tab cycles the LIVE view's controls only (the leaving snapshot is inert).
   function handleTrapKeys(event: React.KeyboardEvent) {
     if (event.key === "Escape") {
-      event.stopPropagation()
-      if (view.name === "role") backFromRole(view.person)
-      else if (view.name === "link") backFromLink()
-      else closePop(true)
-      return
+      event.stopPropagation();
+      if (view.name === "role") {
+        backFromRole(view.person);
+      } else if (view.name === "link") {
+        backFromLink();
+      } else {
+        closePop(true);
+      }
+      return;
     }
-    if (!trap || event.key !== "Tab") return
+    if (!trap || event.key !== "Tab") {
+      return;
+    }
     const focusables = viewRef.current
       ? [
           ...viewRef.current.querySelectorAll<HTMLElement>(
             "button:not(:disabled), input:not(:disabled)"
           ),
         ]
-      : []
+      : [];
     if (focusables.length === 0) {
-      event.preventDefault()
-      return
+      event.preventDefault();
+      return;
     }
-    const first = focusables[0]
-    const last = focusables[focusables.length - 1]
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
     if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault()
-      last.focus()
+      event.preventDefault();
+      last.focus();
     } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault()
-      first.focus()
+      event.preventDefault();
+      first.focus();
     } else if (!focusables.includes(document.activeElement as HTMLElement)) {
-      event.preventDefault()
-      ;(event.shiftKey ? last : first).focus()
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
     }
   }
 
   useEffect(() => {
-    if (!open) return undefined
-    const onPointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
+    if (!open) {
+      return undefined;
     }
-    document.addEventListener("pointerdown", onPointerDown)
-    return () => document.removeEventListener("pointerdown", onPointerDown)
-  }, [open])
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [open]);
 
   useEffect(() => {
     if (inspect && !open) {
-      freshRef.current = true
-      pendingFocusRef.current = null
-      setView({ name: "share" })
-      setOpen(true)
+      freshRef.current = true;
+      pendingFocusRef.current = null;
+      setView({ name: "share" });
+      setOpen(true);
     } else if (
       !inspect &&
       open &&
       !rootRef.current?.contains(document.activeElement)
     ) {
-      setOpen(false)
+      setOpen(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inspect])
+  }, [inspect]);
 
   useEffect(
     () => () => {
-      clearTimeout(leaveTimerRef.current)
-      clearTimeout(copyTimerRef.current)
+      clearTimeout(leaveTimerRef.current);
+      clearTimeout(copyTimerRef.current);
     },
     []
-  )
+  );
 
   useEffect(() => {
     onStateChange?.({
@@ -359,14 +381,14 @@ export default function SharePopover({
       link: scopeLabel(linkScope),
       size: dims ? { w: Math.round(dims.w), h: Math.round(dims.h) } : null,
       lastAction,
-    })
-  }, [open, view, people.length, linkScope, dims, lastAction, onStateChange])
+    });
+  }, [open, view, people.length, linkScope, dims, lastAction, onStateChange]);
 
   // ── Views (one renderer serves the live view and the leaving snapshot) ─
   function renderView(target: View, live: boolean) {
     if (target.name === "role") {
-      const person = target.person
-      const current = roles[person.id]
+      const person = target.person;
+      const current = roles[person.id];
       return (
         <div className="w-[15rem] p-2">
           <button
@@ -430,7 +452,7 @@ export default function SharePopover({
             </button>
           </div>
         </div>
-      )
+      );
     }
 
     if (target.name === "link") {
@@ -485,7 +507,7 @@ export default function SharePopover({
             ))}
           </div>
         </div>
-      )
+      );
     }
 
     return (
@@ -506,8 +528,8 @@ export default function SharePopover({
               live
                 ? (event) => {
                     if (event.key === "Enter") {
-                      event.preventDefault()
-                      handleInvite()
+                      event.preventDefault();
+                      handleInvite();
                     }
                   }
                 : undefined
@@ -643,7 +665,7 @@ export default function SharePopover({
           </span>
         </div>
       </div>
-    )
+    );
   }
 
   return (
@@ -694,7 +716,7 @@ export default function SharePopover({
             open ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.97 }
           }
           transition={{
-            duration: morph && !reduced ? (open ? 0.18 : 0.16) : 0,
+            duration: popoverDuration(open, morph && !reduced),
             ease: EASE,
           }}
           style={{ pointerEvents: open ? "auto" : "none" }}
@@ -775,28 +797,28 @@ export default function SharePopover({
         )}
       </div>
     </MotionConfig>
-  )
+  );
 }
 
 const INITIAL_PEOPLE: Person[] = [
   { id: "sarah", name: "Sarah Chen", email: "sarah@acme.co" },
   { id: "omar", name: "Omar Farouk", email: "omar@acme.co" },
   { id: "june", name: "June Park", email: "june@acme.co" },
-]
+];
 const INITIAL_ROLES: Record<string, string> = {
   sarah: "full",
   omar: "edit",
   june: "view",
-}
+};
 
 function Svg({
   children,
   size = 15,
   sw = 1.8,
 }: {
-  children: React.ReactNode
-  size?: number
-  sw?: number
+  children: React.ReactNode;
+  size?: number;
+  sw?: number;
 }) {
   return (
     <svg
@@ -812,31 +834,33 @@ function Svg({
     >
       {children}
     </svg>
-  )
+  );
 }
 
 function ScopeIcon({ name }: { name: "globe" | "users" | "lock" }) {
-  if (name === "globe")
+  if (name === "globe") {
     return (
       <Svg>
         <circle cx="12" cy="12" r="10" />
         <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" />
       </Svg>
-    )
-  if (name === "users")
+    );
+  }
+  if (name === "users") {
     return (
       <Svg>
         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
         <circle cx="9" cy="7" r="4" />
         <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
       </Svg>
-    )
+    );
+  }
   return (
     <Svg>
       <rect x="3" y="11" width="18" height="11" rx="2" />
       <path d="M7 11V7a5 5 0 0 1 10 0v4" />
     </Svg>
-  )
+  );
 }
 function ShareIcon() {
   return (
@@ -844,7 +868,7 @@ function ShareIcon() {
       <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
       <path d="m16 6-4-4-4 4M12 2v13" />
     </Svg>
-  )
+  );
 }
 function DocIcon() {
   return (
@@ -852,7 +876,7 @@ function DocIcon() {
       <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5Z" />
       <path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h5" />
     </Svg>
-  )
+  );
 }
 function LinkIcon() {
   return (
@@ -860,26 +884,39 @@ function LinkIcon() {
       <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
       <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
     </Svg>
-  )
+  );
 }
 function ChevronLeftIcon() {
   return (
     <Svg size={14} sw={2}>
       <path d="m15 18-6-6 6-6" />
     </Svg>
-  )
+  );
 }
 function ChevronRightIcon() {
   return (
     <Svg size={12} sw={2}>
       <path d="m9 18 6-6-6-6" />
     </Svg>
-  )
+  );
 }
 function CheckIcon() {
   return (
     <Svg size={13} sw={2.5}>
       <path d="M20 6 9 17l-5-5" />
     </Svg>
-  )
+  );
+}
+
+// Opening is a touch slower than closing; with motion off it is instant.
+function popoverDuration(open: boolean, animated: boolean): number {
+  if (!animated) {
+    return 0;
+  }
+
+  if (open) {
+    return 0.18;
+  }
+
+  return 0.16;
 }

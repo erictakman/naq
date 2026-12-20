@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import * as React from "react"
+import * as React from "react";
 import {
   ArrowRightIcon,
   Building2Icon,
@@ -13,39 +13,39 @@ import {
   UsersIcon,
   VideoIcon,
   XIcon,
-} from "lucide-react"
+} from "lucide-react";
 
 import {
-  DATE_PRESETS,
   DateField,
   TimeField,
-} from "@/components/blocks/events/date-time-fields"
+} from "@/components/blocks/events/date-time-fields";
 import {
   MentionField,
   type MentionPerson,
-} from "@/components/blocks/events/mention-field"
+} from "@/components/blocks/events/mention-field";
 import CommandPalette, {
   type Command,
   type CommandOption,
-} from "@/components/lab/command-palette"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+} from "@/components/lab/command-palette";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectItem,
   SelectPopup,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import {
   type EventItem,
   type EventType,
   eventOwners,
   eventTypes,
   initialEvents,
-} from "@/lib/events"
-import { cn } from "@/lib/utils"
+} from "@/lib/events";
+import { DATE_PRESETS } from "@/lib/date-time";
+import { cn } from "@/lib/utils";
 
 const PLATFORM_OPTIONS = [
   "Zoom",
@@ -54,7 +54,7 @@ const PLATFORM_OPTIONS = [
   "Email",
   "In-person",
   "Notion",
-]
+];
 
 const KNOWN_ACCOUNTS: [string, string][] = Array.from(
   new Map(
@@ -62,7 +62,7 @@ const KNOWN_ACCOUNTS: [string, string][] = Array.from(
       .filter((event) => event.account !== "—")
       .map((event) => [event.account, event.contact] as const)
   )
-)
+);
 
 // Who the two @mention fields offer: customer contacts (hinted with the company
 // they belong to) for Contact, teammates for Attendees.
@@ -71,11 +71,11 @@ const KNOWN_CONTACTS: MentionPerson[] = KNOWN_ACCOUNTS.map(
     name: contact,
     hint: account,
   })
-)
+);
 
-const TEAMMATES: MentionPerson[] = eventOwners.map((name) => ({ name }))
+const TEAMMATES: MentionPerson[] = eventOwners.map((name) => ({ name }));
 
-const OPEN_FORM_ID = "open-form"
+const OPEN_FORM_ID = "open-form";
 
 const COMMANDS: Command[] = [
   {
@@ -177,19 +177,19 @@ const COMMANDS: Command[] = [
     slots: [],
     message: () => "Opened the full form",
   },
-]
+];
 
 interface Draft {
-  title: string
-  type: EventType
-  location: string
-  account: string
-  contact: string
-  date: string
-  startTime: string
-  endTime: string
-  notes: string
-  attendees: string[]
+  title: string;
+  type: EventType;
+  location: string;
+  account: string;
+  contact: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+  notes: string;
+  attendees: string[];
 }
 
 const emptyDraft: Draft = {
@@ -203,10 +203,10 @@ const emptyDraft: Draft = {
   endTime: "",
   notes: "",
   attendees: [],
-}
+};
 
 function buildIso(date: string, time: string): string {
-  return `${date}T${time}:00.000Z`
+  return `${date}T${time}:00.000Z`;
 }
 
 function slugify(name: string): string {
@@ -215,7 +215,7 @@ function slugify(name: string): string {
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, ".")
-    .replace(/^\.+|\.+$/g, "")
+    .replace(/^\.+|\.+$/g, "");
 }
 
 function initials(name: string): string {
@@ -225,23 +225,23 @@ function initials(name: string): string {
     .map((part) => part[0])
     .slice(0, 2)
     .join("")
-    .toUpperCase()
+    .toUpperCase();
 }
 
 export function CreateEventDialog({
   onOpenChange,
   onCreate,
 }: {
-  onOpenChange: (open: boolean) => void
-  onCreate: (event: EventItem) => void
+  onOpenChange: (open: boolean) => void;
+  onCreate: (event: EventItem) => void;
 }): React.ReactElement {
-  const [step, setStep] = React.useState<"palette" | "review">("palette")
-  const [draft, setDraft] = React.useState<Draft>(emptyDraft)
-  const [paletteIdle, setPaletteIdle] = React.useState(true)
-  const panelRef = React.useRef<HTMLDivElement>(null)
+  const [step, setStep] = React.useState<"palette" | "review">("palette");
+  const [draft, setDraft] = React.useState<Draft>(emptyDraft);
+  const [paletteIdle, setPaletteIdle] = React.useState(true);
+  const panelRef = React.useRef<HTMLDivElement>(null);
 
   function close() {
-    onOpenChange(false)
+    onOpenChange(false);
   }
 
   // Escape listens on the document, not on the panel, so it still closes the
@@ -250,97 +250,110 @@ export function CreateEventDialog({
   // query, popping a chip), and only an untouched one belongs to the dialog.
   React.useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key !== "Escape" || event.defaultPrevented) return
-      if (step !== "review" && !paletteIdle) return
-      event.preventDefault()
-      close()
+      if (event.key !== "Escape" || event.defaultPrevented) {
+        return;
+      }
+      if (step !== "review" && !paletteIdle) {
+        return;
+      }
+      event.preventDefault();
+      close();
     }
-    document.addEventListener("keydown", onKeyDown)
-    return () => document.removeEventListener("keydown", onKeyDown)
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step, paletteIdle])
+  }, [step, paletteIdle]);
 
   // A minimal Tab trap: keep keyboard focus cycling inside the dialog instead
   // of leaking out to the dimmed page behind it.
   function handleDialogKeyDown(event: React.KeyboardEvent) {
-    if (event.key !== "Tab") return
-    const root = panelRef.current
-    if (!root) return
+    if (event.key !== "Tab") {
+      return;
+    }
+    const root = panelRef.current;
+    if (!root) {
+      return;
+    }
     const focusables = [
       ...root.querySelectorAll<HTMLElement>(
         'button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])'
       ),
-    ]
+    ];
     if (focusables.length === 0) {
-      event.preventDefault()
-      return
+      event.preventDefault();
+      return;
     }
-    const first = focusables[0]
-    const last = focusables[focusables.length - 1]
-    const active = document.activeElement as HTMLElement | null
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement as HTMLElement | null;
     if (event.shiftKey && active === first) {
-      event.preventDefault()
-      last.focus()
+      event.preventDefault();
+      last.focus();
     } else if (!event.shiftKey && active === last) {
-      event.preventDefault()
-      first.focus()
+      event.preventDefault();
+      first.focus();
     } else if (!active || !focusables.includes(active)) {
-      event.preventDefault()
-      ;(event.shiftKey ? last : first).focus()
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
     }
   }
 
   function updateDraft<K extends keyof Draft>(key: K, value: Draft[K]) {
-    setDraft((current) => ({ ...current, [key]: value }))
+    setDraft((current) => ({ ...current, [key]: value }));
   }
 
   function applyClauses(
     clauses: { command: Command; values: CommandOption[] }[]
   ) {
     setDraft((current) => {
-      const next = { ...current }
+      const next = { ...current };
       for (const clause of clauses) {
-        const value = clause.values[0]?.value
-        if (value === undefined) continue
+        const value = clause.values[0]?.value;
+        if (value === undefined) {
+          continue;
+        }
         switch (clause.command.id) {
           case "title":
-            next.title = value
-            break
+            next.title = value;
+            break;
           case "category":
-            next.type = value as EventType
-            break
+            next.type = value as EventType;
+            break;
           case "datetime": {
-            const preset = DATE_PRESETS.find((option) => option.value === value)
+            const preset = DATE_PRESETS.find(
+              (option) => option.value === value
+            );
             if (preset) {
-              next.date = preset.date
-              next.startTime = "09:00"
-              next.endTime = "09:30"
+              next.date = preset.date;
+              next.startTime = "09:00";
+              next.endTime = "09:30";
             }
-            break
+            break;
           }
           case "platform":
-            next.location = value
-            break
+            next.location = value;
+            break;
           case "company": {
-            const match = KNOWN_ACCOUNTS.find(([account]) => account === value)
-            next.account = value
-            next.contact = match?.[1] ?? ""
-            break
+            const match = KNOWN_ACCOUNTS.find(([account]) => account === value);
+            next.account = value;
+            next.contact = match?.[1] ?? "";
+            break;
           }
           case "attendees":
-            if (!next.attendees.includes(value))
-              next.attendees = [...next.attendees, value]
-            break
+            if (!next.attendees.includes(value)) {
+              next.attendees = [...next.attendees, value];
+            }
+            break;
           case "notes":
-            next.notes = value
-            break
+            next.notes = value;
+            break;
           default:
-            break
+            break;
         }
       }
-      return next
-    })
-    setStep("review")
+      return next;
+    });
+    setStep("review");
   }
 
   // The palette's escape hatch row: fold in whatever is staged and go straight
@@ -349,14 +362,18 @@ export function CreateEventDialog({
     command: Command,
     staged: { command: Command; values: CommandOption[] }[]
   ): boolean {
-    if (command.id !== OPEN_FORM_ID) return false
-    applyClauses(staged)
-    return true
+    if (command.id !== OPEN_FORM_ID) {
+      return false;
+    }
+    applyClauses(staged);
+    return true;
   }
 
   function handleCreate() {
-    if (!draft.title.trim() || !draft.date || !draft.startTime) return
-    const endTime = draft.endTime || draft.startTime
+    if (!draft.title.trim() || !draft.date || !draft.startTime) {
+      return;
+    }
+    const endTime = draft.endTime || draft.startTime;
     onCreate({
       id: crypto.randomUUID(),
       title: draft.title.trim(),
@@ -369,12 +386,12 @@ export function CreateEventDialog({
       location: draft.location.trim() || "—",
       owner: "Alex Kim",
       notes: draft.notes.trim(),
-    })
-    close()
+    });
+    close();
   }
 
   const canCreate =
-    draft.title.trim() !== "" && draft.date !== "" && draft.startTime !== ""
+    draft.title.trim() !== "" && draft.date !== "" && draft.startTime !== "";
 
   return (
     // Two layers of give, so a short window never hides part of the dialog:
@@ -428,11 +445,11 @@ export function CreateEventDialog({
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 const LABEL =
-  "font-medium text-[11px] text-muted-foreground uppercase tracking-[0.04em]"
+  "font-medium text-[11px] text-muted-foreground uppercase tracking-[0.04em]";
 
 function ReviewForm({
   draft,
@@ -442,33 +459,37 @@ function ReviewForm({
   onClose,
   onCreate,
 }: {
-  draft: Draft
-  canCreate: boolean
-  onChange: <K extends keyof Draft>(key: K, value: Draft[K]) => void
-  onBack: () => void
-  onClose: () => void
-  onCreate: () => void
+  draft: Draft;
+  canCreate: boolean;
+  onChange: <K extends keyof Draft>(key: K, value: Draft[K]) => void;
+  onBack: () => void;
+  onClose: () => void;
+  onCreate: () => void;
 }): React.ReactElement {
-  const [attendeeQuery, setAttendeeQuery] = React.useState("")
+  const [attendeeQuery, setAttendeeQuery] = React.useState("");
 
   // Alex Kim organises, so they are never a suggestion and never removable.
   const available = TEAMMATES.filter(
     (person) =>
       person.name !== "Alex Kim" && !draft.attendees.includes(person.name)
-  )
+  );
 
   function addAttendee(name: string) {
-    const trimmed = name.trim()
-    if (trimmed === "" || trimmed === "Alex Kim") return
-    if (draft.attendees.includes(trimmed)) return
-    onChange("attendees", [...draft.attendees, trimmed])
+    const trimmed = name.trim();
+    if (trimmed === "" || trimmed === "Alex Kim") {
+      return;
+    }
+    if (draft.attendees.includes(trimmed)) {
+      return;
+    }
+    onChange("attendees", [...draft.attendees, trimmed]);
   }
 
   function removeAttendee(name: string) {
     onChange(
       "attendees",
       draft.attendees.filter((attendee) => attendee !== name)
-    )
+    );
   }
 
   return (
@@ -678,5 +699,5 @@ function ReviewForm({
         </Button>
       </div>
     </div>
-  )
+  );
 }

@@ -7,24 +7,24 @@ import {
   Plus,
   Share2,
   Underline,
-} from "lucide-react"
-import type React from "react"
+} from "lucide-react";
+import type React from "react";
 
 import {
   ShowcaseSection,
   Specimen,
   VariantRow,
-} from "@/components/blocks/showcase/specimen"
-import { Button, type ButtonProps } from "@/components/ui/button"
-import { Group, GroupSeparator } from "@/components/ui/group"
-import { Toggle } from "@/components/ui/toggle"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+} from "@/components/blocks/showcase/specimen";
+import { Button, type ButtonProps } from "@/components/ui/button";
+import { Group, GroupSeparator } from "@/components/ui/group";
+import { Toggle } from "@/components/ui/toggle";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   Toolbar,
   ToolbarButton,
   ToolbarGroup,
   ToolbarSeparator,
-} from "@/components/ui/toolbar"
+} from "@/components/ui/toolbar";
 
 const buttonVariants: NonNullable<ButtonProps["variant"]>[] = [
   "default",
@@ -36,7 +36,7 @@ const buttonVariants: NonNullable<ButtonProps["variant"]>[] = [
   "link",
   "destructive",
   "destructive-outline",
-]
+];
 
 const buttonSizes: NonNullable<ButtonProps["size"]>[] = [
   "xs",
@@ -44,7 +44,7 @@ const buttonSizes: NonNullable<ButtonProps["size"]>[] = [
   "default",
   "lg",
   "xl",
-]
+];
 
 export function ActionsSection(): React.ReactElement {
   return (
@@ -175,5 +175,5 @@ export function ActionsSection(): React.ReactElement {
         </Toolbar>
       </Specimen>
     </ShowcaseSection>
-  )
+  );
 }

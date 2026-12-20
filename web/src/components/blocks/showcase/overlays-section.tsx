@@ -6,13 +6,13 @@ import {
   Settings,
   Share2,
   User,
-} from "lucide-react"
-import type React from "react"
+} from "lucide-react";
+import type React from "react";
 
 import {
   ShowcaseSection,
   Specimen,
-} from "@/components/blocks/showcase/specimen"
+} from "@/components/blocks/showcase/specimen";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -22,8 +22,8 @@ import {
   AlertDialogPopup,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { Button } from "@/components/ui/button"
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandDialog,
@@ -33,7 +33,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/components/ui/command"
+} from "@/components/ui/command";
 import {
   ContextMenu,
   ContextMenuItem,
@@ -41,7 +41,7 @@ import {
   ContextMenuSeparator,
   ContextMenuShortcut,
   ContextMenuTrigger,
-} from "@/components/ui/context-menu"
+} from "@/components/ui/context-menu";
 import {
   Dialog,
   DialogClose,
@@ -52,7 +52,7 @@ import {
   DialogPopup,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
+} from "@/components/ui/dialog";
 import {
   Drawer,
   DrawerClose,
@@ -63,10 +63,10 @@ import {
   DrawerPopup,
   DrawerTitle,
   DrawerTrigger,
-} from "@/components/ui/drawer"
-import { Field, FieldLabel } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { Kbd } from "@/components/ui/kbd"
+} from "@/components/ui/drawer";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Kbd } from "@/components/ui/kbd";
 import {
   Menu,
   MenuCheckboxItem,
@@ -77,7 +77,7 @@ import {
   MenuSeparator,
   MenuShortcut,
   MenuTrigger,
-} from "@/components/ui/menu"
+} from "@/components/ui/menu";
 import {
   Popover,
   PopoverClose,
@@ -85,12 +85,12 @@ import {
   PopoverPopup,
   PopoverTitle,
   PopoverTrigger,
-} from "@/components/ui/popover"
+} from "@/components/ui/popover";
 import {
   PreviewCard,
   PreviewCardPopup,
   PreviewCardTrigger,
-} from "@/components/ui/preview-card"
+} from "@/components/ui/preview-card";
 import {
   Sheet,
   SheetClose,
@@ -101,8 +101,8 @@ import {
   SheetPopup,
   SheetTitle,
   SheetTrigger,
-} from "@/components/ui/sheet"
-import { Tooltip, TooltipPopup, TooltipTrigger } from "@/components/ui/tooltip"
+} from "@/components/ui/sheet";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "@/components/ui/tooltip";
 
 const commandItems = [
   { value: "bank", label: "Go to Bank" },
@@ -110,7 +110,7 @@ const commandItems = [
   { value: "manager", label: "Go to Manager" },
   { value: "paper", label: "Go to Paper" },
   { value: "premier", label: "Go to Premier" },
-]
+];
 
 export function OverlaysSection(): React.ReactElement {
   return (
@@ -360,5 +360,5 @@ export function OverlaysSection(): React.ReactElement {
         </CommandDialog>
       </Specimen>
     </ShowcaseSection>
-  )
+  );
 }

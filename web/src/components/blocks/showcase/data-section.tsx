@@ -1,13 +1,13 @@
-import { useState } from "react"
-import type React from "react"
+import { useState } from "react";
+import type React from "react";
 
 import {
   ShowcaseSection,
   Specimen,
-} from "@/components/blocks/showcase/specimen"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Calendar } from "@/components/ui/calendar"
+} from "@/components/blocks/showcase/specimen";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
 import {
   Card,
   CardAction,
@@ -16,7 +16,7 @@ import {
   CardHeader,
   CardPanel,
   CardTitle,
-} from "@/components/ui/card"
+} from "@/components/ui/card";
 import {
   Frame,
   FrameDescription,
@@ -24,7 +24,7 @@ import {
   FrameHeader,
   FramePanel,
   FrameTitle,
-} from "@/components/ui/frame"
+} from "@/components/ui/frame";
 import {
   Table,
   TableBody,
@@ -33,8 +33,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { formatMoney, formatPercentChange } from "@/lib/paper"
+} from "@/components/ui/table";
+import { formatMoney, formatPercentChange } from "@/lib/paper";
 
 const holdings = [
   {
@@ -58,7 +58,7 @@ const holdings = [
     price: 212.6,
     change: 0.4,
   },
-]
+];
 
 function HoldingsTable({ variant }: { variant?: "card" }): React.ReactElement {
   return (
@@ -96,11 +96,13 @@ function HoldingsTable({ variant }: { variant?: "card" }): React.ReactElement {
         ))}
       </TableBody>
     </Table>
-  )
+  );
 }
 
 export function DataSection(): React.ReactElement {
-  const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date())
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(
+    new Date()
+  );
 
   return (
     <ShowcaseSection
@@ -166,5 +168,5 @@ export function DataSection(): React.ReactElement {
         </Frame>
       </Specimen>
     </ShowcaseSection>
-  )
+  );
 }

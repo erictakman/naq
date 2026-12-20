@@ -1,15 +1,15 @@
-"use client"
+"use client";
 
-import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu"
-import { ChevronRightIcon } from "lucide-react"
-import type * as React from "react"
-import { cn } from "@/lib/utils"
+import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu";
+import { ChevronRightIcon } from "lucide-react";
+import type * as React from "react";
+import { cn } from "@/lib/utils";
 
 export const ContextMenu: typeof ContextMenuPrimitive.Root =
-  ContextMenuPrimitive.Root
+  ContextMenuPrimitive.Root;
 
 export const ContextMenuPortal: typeof ContextMenuPrimitive.Portal =
-  ContextMenuPrimitive.Portal
+  ContextMenuPrimitive.Portal;
 
 export function ContextMenuTrigger({
   className,
@@ -24,7 +24,7 @@ export function ContextMenuTrigger({
     >
       {children}
     </ContextMenuPrimitive.Trigger>
-  )
+  );
 }
 
 export function ContextMenuPopup({
@@ -38,12 +38,12 @@ export function ContextMenuPopup({
   portalProps,
   ...props
 }: ContextMenuPrimitive.Popup.Props & {
-  align?: ContextMenuPrimitive.Positioner.Props["align"]
-  sideOffset?: ContextMenuPrimitive.Positioner.Props["sideOffset"]
-  alignOffset?: ContextMenuPrimitive.Positioner.Props["alignOffset"]
-  side?: ContextMenuPrimitive.Positioner.Props["side"]
-  anchor?: ContextMenuPrimitive.Positioner.Props["anchor"]
-  portalProps?: ContextMenuPrimitive.Portal.Props
+  align?: ContextMenuPrimitive.Positioner.Props["align"];
+  sideOffset?: ContextMenuPrimitive.Positioner.Props["sideOffset"];
+  alignOffset?: ContextMenuPrimitive.Positioner.Props["alignOffset"];
+  side?: ContextMenuPrimitive.Positioner.Props["side"];
+  anchor?: ContextMenuPrimitive.Positioner.Props["anchor"];
+  portalProps?: ContextMenuPrimitive.Portal.Props;
 }): React.ReactElement {
   return (
     <ContextMenuPortal {...portalProps}>
@@ -70,7 +70,7 @@ export function ContextMenuPopup({
         </ContextMenuPrimitive.Popup>
       </ContextMenuPrimitive.Positioner>
     </ContextMenuPortal>
-  )
+  );
 }
 
 export function ContextMenuGroup(
@@ -78,7 +78,7 @@ export function ContextMenuGroup(
 ): React.ReactElement {
   return (
     <ContextMenuPrimitive.Group data-slot="context-menu-group" {...props} />
-  )
+  );
 }
 
 export function ContextMenuItem({
@@ -87,8 +87,8 @@ export function ContextMenuItem({
   variant = "default",
   ...props
 }: ContextMenuPrimitive.Item.Props & {
-  inset?: boolean
-  variant?: "default" | "destructive"
+  inset?: boolean;
+  variant?: "default" | "destructive";
 }): React.ReactElement {
   return (
     <ContextMenuPrimitive.Item
@@ -101,7 +101,7 @@ export function ContextMenuItem({
       data-variant={variant}
       {...props}
     />
-  )
+  );
 }
 
 export function ContextMenuLinkItem({
@@ -111,8 +111,8 @@ export function ContextMenuLinkItem({
   closeOnClick = true,
   ...props
 }: ContextMenuPrimitive.LinkItem.Props & {
-  inset?: boolean
-  variant?: "default" | "destructive"
+  inset?: boolean;
+  variant?: "default" | "destructive";
 }): React.ReactElement {
   return (
     <ContextMenuPrimitive.LinkItem
@@ -126,7 +126,7 @@ export function ContextMenuLinkItem({
       data-variant={variant}
       {...props}
     />
-  )
+  );
 }
 
 export function ContextMenuCheckboxItem({
@@ -136,7 +136,7 @@ export function ContextMenuCheckboxItem({
   variant = "default",
   ...props
 }: ContextMenuPrimitive.CheckboxItem.Props & {
-  variant?: "default" | "switch"
+  variant?: "default" | "switch";
 }): React.ReactElement {
   return (
     <ContextMenuPrimitive.CheckboxItem
@@ -183,7 +183,7 @@ export function ContextMenuCheckboxItem({
         </>
       )}
     </ContextMenuPrimitive.CheckboxItem>
-  )
+  );
 }
 
 export function ContextMenuRadioGroup(
@@ -194,7 +194,7 @@ export function ContextMenuRadioGroup(
       data-slot="context-menu-radio-group"
       {...props}
     />
-  )
+  );
 }
 
 export function ContextMenuRadioItem({
@@ -229,7 +229,7 @@ export function ContextMenuRadioItem({
       </ContextMenuPrimitive.RadioItemIndicator>
       <span className="col-start-2">{children}</span>
     </ContextMenuPrimitive.RadioItem>
-  )
+  );
 }
 
 export function ContextMenuGroupLabel({
@@ -237,7 +237,7 @@ export function ContextMenuGroupLabel({
   inset,
   ...props
 }: ContextMenuPrimitive.GroupLabel.Props & {
-  inset?: boolean
+  inset?: boolean;
 }): React.ReactElement {
   return (
     <ContextMenuPrimitive.GroupLabel
@@ -249,7 +249,7 @@ export function ContextMenuGroupLabel({
       data-slot="context-menu-label"
       {...props}
     />
-  )
+  );
 }
 
 export function ContextMenuSeparator({
@@ -262,7 +262,7 @@ export function ContextMenuSeparator({
       data-slot="context-menu-separator"
       {...props}
     />
-  )
+  );
 }
 
 export function ContextMenuShortcut({
@@ -278,7 +278,7 @@ export function ContextMenuShortcut({
       data-slot="context-menu-shortcut"
       {...props}
     />
-  )
+  );
 }
 
 export function ContextMenuSub(
@@ -286,7 +286,7 @@ export function ContextMenuSub(
 ): React.ReactElement {
   return (
     <ContextMenuPrimitive.SubmenuRoot data-slot="context-menu-sub" {...props} />
-  )
+  );
 }
 
 export function ContextMenuSubTrigger({
@@ -295,7 +295,7 @@ export function ContextMenuSubTrigger({
   children,
   ...props
 }: ContextMenuPrimitive.SubmenuTrigger.Props & {
-  inset?: boolean
+  inset?: boolean;
 }): React.ReactElement {
   return (
     <ContextMenuPrimitive.SubmenuTrigger
@@ -310,7 +310,7 @@ export function ContextMenuSubTrigger({
       {children}
       <ChevronRightIcon className="ms-auto -me-0.5 opacity-80" />
     </ContextMenuPrimitive.SubmenuTrigger>
-  )
+  );
 }
 
 export function ContextMenuSubPopup({
@@ -320,11 +320,11 @@ export function ContextMenuSubPopup({
   align = "start",
   ...props
 }: ContextMenuPrimitive.Popup.Props & {
-  align?: ContextMenuPrimitive.Positioner.Props["align"]
-  sideOffset?: ContextMenuPrimitive.Positioner.Props["sideOffset"]
-  alignOffset?: ContextMenuPrimitive.Positioner.Props["alignOffset"]
+  align?: ContextMenuPrimitive.Positioner.Props["align"];
+  sideOffset?: ContextMenuPrimitive.Positioner.Props["sideOffset"];
+  alignOffset?: ContextMenuPrimitive.Positioner.Props["alignOffset"];
 }): React.ReactElement {
-  const defaultAlignOffset = align !== "center" ? -5 : undefined
+  const defaultAlignOffset = align !== "center" ? -5 : undefined;
 
   return (
     <ContextMenuPopup
@@ -336,7 +336,7 @@ export function ContextMenuSubPopup({
       sideOffset={sideOffset}
       {...props}
     />
-  )
+  );
 }
 
-export { ContextMenuPrimitive }
+export { ContextMenuPrimitive };

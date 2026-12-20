@@ -1,17 +1,17 @@
-import type React from "react"
+import type React from "react";
 
-import { ArticleCover } from "@/components/blocks/paper/article-cover"
-import { Chip } from "@/components/ui/chip"
-import { cn } from "@/lib/utils"
-import { type ArticleSummary, formatByline } from "@/lib/paper"
+import { ArticleCover } from "@/components/blocks/paper/article-cover";
+import { Chip } from "@/components/ui/chip";
+import { cn } from "@/lib/utils";
+import { type ArticleSummary, formatByline } from "@/lib/paper";
 
 type NewsCardProps = {
-  article: ArticleSummary
-  href: string
+  article: ArticleSummary;
+  href: string;
   /** Heading level inside the surrounding page outline. */
-  headingLevel?: "h2" | "h3"
-  className?: string
-}
+  headingLevel?: "h2" | "h3";
+  className?: string;
+};
 
 /**
  * Teaser for an article. The headline link is stretched over the card with
@@ -53,5 +53,5 @@ export function NewsCard({
         </p>
       </div>
     </article>
-  )
+  );
 }

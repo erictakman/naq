@@ -1,5 +1,5 @@
-import type React from "react"
-import { cn } from "@/lib/utils"
+import type React from "react";
+import { cn } from "@/lib/utils";
 
 export function Skeleton({
   className,
@@ -14,5 +14,5 @@ export function Skeleton({
       data-slot="skeleton"
       {...props}
     />
-  )
+  );
 }

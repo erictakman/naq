@@ -4,22 +4,22 @@ export type EventType =
   | "Sprinkler"
   | "Recommendation"
   | "Follow-up"
-  | "Internal"
+  | "Internal";
 
-export type EventStatus = "Scheduled" | "In progress" | "Done"
+export type EventStatus = "Scheduled" | "In progress" | "Done";
 
 export interface EventItem {
-  id: string
-  title: string
-  type: EventType
-  status: EventStatus
-  start: string
-  end: string
-  account: string
-  contact: string
-  location: string
-  owner: string
-  notes: string
+  id: string;
+  title: string;
+  type: EventType;
+  status: EventStatus;
+  start: string;
+  end: string;
+  account: string;
+  contact: string;
+  location: string;
+  owner: string;
+  notes: string;
 }
 
 export const eventTypes: EventType[] = [
@@ -29,9 +29,13 @@ export const eventTypes: EventType[] = [
   "Recommendation",
   "Follow-up",
   "Internal",
-]
+];
 
-export const eventStatuses: EventStatus[] = ["Scheduled", "In progress", "Done"]
+export const eventStatuses: EventStatus[] = [
+  "Scheduled",
+  "In progress",
+  "Done",
+];
 
 export const eventOwners: string[] = [
   "Sarah Chen",
@@ -41,7 +45,7 @@ export const eventOwners: string[] = [
   "Diego Ramirez",
   "Lena Fischer",
   "Aisha Bello",
-]
+];
 
 // Seed data pulled from the "Event Planner" Notion database.
 export const initialEvents: EventItem[] = [
@@ -500,25 +504,25 @@ export const initialEvents: EventItem[] = [
     owner: "Sarah Chen",
     notes: "Present expansion roadmap and renewal package.",
   },
-]
+];
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   weekday: "short",
   month: "short",
   day: "numeric",
   timeZone: "UTC",
-})
+});
 
 const timeFormatter = new Intl.DateTimeFormat("en-US", {
   hour: "numeric",
   minute: "2-digit",
   timeZone: "UTC",
-})
+});
 
 export function formatEventDate(iso: string): string {
-  return dateFormatter.format(new Date(iso))
+  return dateFormatter.format(new Date(iso));
 }
 
 export function formatEventTimeRange(start: string, end: string): string {
-  return `${timeFormatter.format(new Date(start))} – ${timeFormatter.format(new Date(end))}`
+  return `${timeFormatter.format(new Date(start))} – ${timeFormatter.format(new Date(end))}`;
 }

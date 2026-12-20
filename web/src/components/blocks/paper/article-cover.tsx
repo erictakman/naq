@@ -1,19 +1,19 @@
-import type React from "react"
+import type React from "react";
 
-import { cn } from "@/lib/utils"
-import type { CoverTone } from "@/lib/paper"
+import { cn } from "@/lib/utils";
+import type { CoverTone } from "@/lib/paper";
 
 const toneClasses: Record<CoverTone, { ground: string; ink: string }> = {
   paper: { ground: "bg-paper", ink: "text-sand" },
   lake: { ground: "bg-info-muted", ink: "text-lake" },
   moss: { ground: "bg-success-muted", ink: "text-moss" },
   crimson: { ground: "bg-error-muted", ink: "text-crimson" },
-}
+};
 
 type ArticleCoverProps = {
-  tone: CoverTone
-  className?: string
-}
+  tone: CoverTone;
+  className?: string;
+};
 
 /**
  * Placeholder artwork for articles without a photo: a tinted ground with
@@ -24,8 +24,8 @@ export function ArticleCover({
   tone,
   className,
 }: ArticleCoverProps): React.ReactElement {
-  const { ground, ink } = toneClasses[tone]
-  const contours = [0, 1, 2, 3, 4, 5, 6]
+  const { ground, ink } = toneClasses[tone];
+  const contours = [0, 1, 2, 3, 4, 5, 6];
 
   return (
     <div
@@ -49,5 +49,5 @@ export function ArticleCover({
         ))}
       </svg>
     </div>
-  )
+  );
 }

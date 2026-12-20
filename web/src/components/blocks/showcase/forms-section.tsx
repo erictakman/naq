@@ -1,10 +1,10 @@
-import { Mail, Search } from "lucide-react"
-import type React from "react"
+import { Mail, Search } from "lucide-react";
+import type React from "react";
 
 import {
   ShowcaseSection,
   Specimen,
-} from "@/components/blocks/showcase/specimen"
+} from "@/components/blocks/showcase/specimen";
 import {
   Autocomplete,
   AutocompleteEmpty,
@@ -12,10 +12,10 @@ import {
   AutocompleteItem,
   AutocompleteList,
   AutocompletePopup,
-} from "@/components/ui/autocomplete"
-import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
-import { CheckboxGroup } from "@/components/ui/checkbox-group"
+} from "@/components/ui/autocomplete";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { CheckboxGroup } from "@/components/ui/checkbox-group";
 import {
   Combobox,
   ComboboxEmpty,
@@ -23,23 +23,23 @@ import {
   ComboboxItem,
   ComboboxList,
   ComboboxPopup,
-} from "@/components/ui/combobox"
+} from "@/components/ui/combobox";
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldLabel,
-} from "@/components/ui/field"
-import { Fieldset, FieldsetLegend } from "@/components/ui/fieldset"
-import { Form } from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
+} from "@/components/ui/field";
+import { Fieldset, FieldsetLegend } from "@/components/ui/fieldset";
+import { Form } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from "@/components/ui/input-group"
-import { Label } from "@/components/ui/label"
+} from "@/components/ui/input-group";
+import { Label } from "@/components/ui/label";
 import {
   NumberField,
   NumberFieldDecrement,
@@ -47,37 +47,37 @@ import {
   NumberFieldIncrement,
   NumberFieldInput,
   NumberFieldScrubArea,
-} from "@/components/ui/number-field"
+} from "@/components/ui/number-field";
 import {
   OTPField,
   OTPFieldInput,
   OTPFieldSeparator,
-} from "@/components/ui/otp-field"
-import { Radio, RadioGroup } from "@/components/ui/radio-group"
+} from "@/components/ui/otp-field";
+import { Radio, RadioGroup } from "@/components/ui/radio-group";
 import {
   Select,
   SelectItem,
   SelectPopup,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Slider } from "@/components/ui/slider"
-import { Switch } from "@/components/ui/switch"
-import { Textarea } from "@/components/ui/textarea"
+} from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
 
 const exchanges = [
   { value: "sto", label: "Nasdaq Stockholm" },
   { value: "osl", label: "Oslo Børs" },
   { value: "cph", label: "Nasdaq Copenhagen" },
   { value: "hel", label: "Nasdaq Helsinki" },
-]
+];
 
 const tickers = [
   { value: "NHVN", label: "NHVN · Nordhavn Freight" },
   { value: "BRKA", label: "BRKA · Brokaven Energy" },
   { value: "LUMA", label: "LUMA · Lumafors Bank" },
   { value: "SKOG", label: "SKOG · Skogsberg Timber" },
-]
+];
 
 export function FormsSection(): React.ReactElement {
   return (
@@ -288,5 +288,5 @@ export function FormsSection(): React.ReactElement {
         </Form>
       </Specimen>
     </ShowcaseSection>
-  )
+  );
 }

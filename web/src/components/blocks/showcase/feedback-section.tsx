@@ -4,15 +4,15 @@ import {
   Info,
   Newspaper,
   TriangleAlert,
-} from "lucide-react"
-import type React from "react"
+} from "lucide-react";
+import type React from "react";
 
 import {
   ShowcaseSection,
   Specimen,
-} from "@/components/blocks/showcase/specimen"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Button } from "@/components/ui/button"
+} from "@/components/blocks/showcase/specimen";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 import {
   Empty,
   EmptyContent,
@@ -20,22 +20,22 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty"
+} from "@/components/ui/empty";
 import {
   Meter,
   MeterIndicator,
   MeterLabel,
   MeterTrack,
   MeterValue,
-} from "@/components/ui/meter"
+} from "@/components/ui/meter";
 import {
   Progress,
   ProgressIndicator,
   ProgressLabel,
   ProgressTrack,
   ProgressValue,
-} from "@/components/ui/progress"
-import { toastManager } from "@/components/ui/toast"
+} from "@/components/ui/progress";
+import { toastManager } from "@/components/ui/toast-manager";
 
 const alerts = [
   {
@@ -62,9 +62,9 @@ const alerts = [
     title: "Payment failed",
     description: "Your card was declined. Try another method.",
   },
-] as const
+] as const;
 
-const toastTypes = ["success", "info", "warning", "error"] as const
+const toastTypes = ["success", "info", "warning", "error"] as const;
 
 export function FeedbackSection(): React.ReactElement {
   return (
@@ -162,5 +162,5 @@ export function FeedbackSection(): React.ReactElement {
         </Empty>
       </Specimen>
     </ShowcaseSection>
-  )
+  );
 }

@@ -1,32 +1,32 @@
-"use client"
+"use client";
 
-import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
-import { mergeProps } from "@base-ui/react/merge-props"
-import { useRender } from "@base-ui/react/use-render"
-import { XIcon } from "lucide-react"
-import type React from "react"
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
+import { XIcon } from "lucide-react";
+import type React from "react";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export const DialogCreateHandle: typeof DialogPrimitive.createHandle =
-  DialogPrimitive.createHandle
+  DialogPrimitive.createHandle;
 
-export const Dialog: typeof DialogPrimitive.Root = DialogPrimitive.Root
+export const Dialog: typeof DialogPrimitive.Root = DialogPrimitive.Root;
 
 export const DialogPortal: typeof DialogPrimitive.Portal =
-  DialogPrimitive.Portal
+  DialogPrimitive.Portal;
 
 export function DialogTrigger(
   props: DialogPrimitive.Trigger.Props
 ): React.ReactElement {
-  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
+  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
 }
 
 export function DialogClose(
   props: DialogPrimitive.Close.Props
 ): React.ReactElement {
-  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
+  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
 }
 
 export function DialogBackdrop({
@@ -42,7 +42,7 @@ export function DialogBackdrop({
       data-slot="dialog-backdrop"
       {...props}
     />
-  )
+  );
 }
 
 export function DialogViewport({
@@ -58,7 +58,7 @@ export function DialogViewport({
       data-slot="dialog-viewport"
       {...props}
     />
-  )
+  );
 }
 
 export function DialogPopup({
@@ -70,10 +70,10 @@ export function DialogPopup({
   portalProps,
   ...props
 }: DialogPrimitive.Popup.Props & {
-  showCloseButton?: boolean
-  bottomStickOnMobile?: boolean
-  closeProps?: DialogPrimitive.Close.Props
-  portalProps?: DialogPrimitive.Portal.Props
+  showCloseButton?: boolean;
+  bottomStickOnMobile?: boolean;
+  closeProps?: DialogPrimitive.Close.Props;
+  portalProps?: DialogPrimitive.Portal.Props;
 }): React.ReactElement {
   return (
     <DialogPortal {...portalProps}>
@@ -108,7 +108,7 @@ export function DialogPopup({
         </DialogPrimitive.Popup>
       </DialogViewport>
     </DialogPortal>
-  )
+  );
 }
 
 export function DialogHeader({
@@ -122,13 +122,13 @@ export function DialogHeader({
       className
     ),
     "data-slot": "dialog-header",
-  }
+  };
 
   return useRender({
     defaultTagName: "div",
     props: mergeProps<"div">(defaultProps, props),
     render,
-  })
+  });
 }
 
 export function DialogFooter({
@@ -137,7 +137,7 @@ export function DialogFooter({
   render,
   ...props
 }: useRender.ComponentProps<"div"> & {
-  variant?: "default" | "bare"
+  variant?: "default" | "bare";
 }): React.ReactElement {
   const defaultProps = {
     className: cn(
@@ -148,13 +148,13 @@ export function DialogFooter({
       className
     ),
     "data-slot": "dialog-footer",
-  }
+  };
 
   return useRender({
     defaultTagName: "div",
     props: mergeProps<"div">(defaultProps, props),
     render,
-  })
+  });
 }
 
 export function DialogTitle({
@@ -170,7 +170,7 @@ export function DialogTitle({
       data-slot="dialog-title"
       {...props}
     />
-  )
+  );
 }
 
 export function DialogDescription({
@@ -183,7 +183,7 @@ export function DialogDescription({
       data-slot="dialog-description"
       {...props}
     />
-  )
+  );
 }
 
 export function DialogPanel({
@@ -192,7 +192,7 @@ export function DialogPanel({
   render,
   ...props
 }: useRender.ComponentProps<"div"> & {
-  scrollFade?: boolean
+  scrollFade?: boolean;
 }): React.ReactElement {
   const defaultProps = {
     className: cn(
@@ -200,7 +200,7 @@ export function DialogPanel({
       className
     ),
     "data-slot": "dialog-panel",
-  }
+  };
 
   return (
     <ScrollArea overscrollContain scrollFade={scrollFade}>
@@ -210,11 +210,11 @@ export function DialogPanel({
         render,
       })}
     </ScrollArea>
-  )
+  );
 }
 
 export {
   DialogPrimitive,
   DialogBackdrop as DialogOverlay,
   DialogPopup as DialogContent,
-}
+};

@@ -22,7 +22,7 @@ The CLI installs the shared `@coss/segmented-control` registry dependency automa
 ## Canonical imports
 
 ```tsx
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs"
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
 ```
 
 ## Minimal pattern

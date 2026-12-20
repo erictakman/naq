@@ -1,14 +1,14 @@
-import { useId } from "react"
-import type React from "react"
+import { useId } from "react";
+import type React from "react";
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
 type ShowcaseSectionProps = {
-  id: string
-  title: string
-  description: string
-  children: React.ReactNode
-}
+  id: string;
+  title: string;
+  description: string;
+  children: React.ReactNode;
+};
 
 /** One chapter of the showcase. The `id` is the sidebar's anchor target. */
 export function ShowcaseSection({
@@ -17,7 +17,7 @@ export function ShowcaseSection({
   description,
   children,
 }: ShowcaseSectionProps): React.ReactElement {
-  const headingId = `${id}-heading`
+  const headingId = `${id}-heading`;
 
   return (
     <section
@@ -34,20 +34,20 @@ export function ShowcaseSection({
       </header>
       <div className="grid gap-4 xl:grid-cols-2">{children}</div>
     </section>
-  )
+  );
 }
 
 type SpecimenProps = {
   /** Component name as imported, e.g. "Button". Shown in mono. */
-  name: string
+  name: string;
   /** Where it lives, e.g. "ui/button". */
-  source: string
-  note?: string
+  source: string;
+  note?: string;
   /** Span both grid columns on wide screens. */
-  wide?: boolean
-  className?: string
-  children: React.ReactNode
-}
+  wide?: boolean;
+  className?: string;
+  children: React.ReactNode;
+};
 
 /** A labelled frame around one component and its variants. */
 export function Specimen({
@@ -58,7 +58,7 @@ export function Specimen({
   className,
   children,
 }: SpecimenProps): React.ReactElement {
-  const titleId = useId()
+  const titleId = useId();
 
   return (
     <article
@@ -84,7 +84,7 @@ export function Specimen({
         {children}
       </div>
     </article>
-  )
+  );
 }
 
 /** Small caption above a row of variants inside a specimen. */
@@ -93,9 +93,9 @@ export function VariantRow({
   children,
   className,
 }: {
-  label: string
-  children: React.ReactNode
-  className?: string
+  label: string;
+  children: React.ReactNode;
+  className?: string;
 }): React.ReactElement {
   return (
     <div className="flex w-full flex-col gap-2">
@@ -106,5 +106,5 @@ export function VariantRow({
         {children}
       </div>
     </div>
-  )
+  );
 }

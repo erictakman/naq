@@ -1,32 +1,32 @@
-"use client"
+"use client";
 
-import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
-import { ChevronsUpDownIcon, XIcon } from "lucide-react"
-import * as React from "react"
-import { cn } from "@/lib/utils"
-import { Input } from "@/components/ui/input"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
+import { ChevronsUpDownIcon, XIcon } from "lucide-react";
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
-export const ComboboxContext: React.Context<{
-  chipsRef: React.RefObject<Element | null> | null
-  multiple: boolean
+const ComboboxContext: React.Context<{
+  chipsRef: React.RefObject<Element | null> | null;
+  multiple: boolean;
 }> = React.createContext<{
-  chipsRef: React.RefObject<Element | null> | null
-  multiple: boolean
+  chipsRef: React.RefObject<Element | null> | null;
+  multiple: boolean;
 }>({
   chipsRef: null,
   multiple: false,
-})
+});
 
 export function Combobox<Value, Multiple extends boolean | undefined = false>(
   props: ComboboxPrimitive.Root.Props<Value, Multiple>
 ): React.ReactElement {
-  const chipsRef = React.useRef<Element | null>(null)
+  const chipsRef = React.useRef<Element | null>(null);
   return (
     <ComboboxContext.Provider value={{ chipsRef, multiple: !!props.multiple }}>
       <ComboboxPrimitive.Root {...props} />
     </ComboboxContext.Provider>
-  )
+  );
 }
 
 export function ComboboxChipsInput({
@@ -34,10 +34,10 @@ export function ComboboxChipsInput({
   size,
   ...props
 }: Omit<ComboboxPrimitive.Input.Props, "size"> & {
-  size?: "sm" | "default" | "lg" | number
-  ref?: React.Ref<HTMLInputElement>
+  size?: "sm" | "default" | "lg" | number;
+  ref?: React.Ref<HTMLInputElement>;
 }): React.ReactElement {
-  const sizeValue = (size ?? "default") as "sm" | "default" | "lg" | number
+  const sizeValue = (size ?? "default") as "sm" | "default" | "lg" | number;
 
   return (
     <ComboboxPrimitive.Input
@@ -51,7 +51,7 @@ export function ComboboxChipsInput({
       size={typeof sizeValue === "number" ? sizeValue : undefined}
       {...props}
     />
-  )
+  );
 }
 
 export function ComboboxInput({
@@ -64,15 +64,15 @@ export function ComboboxInput({
   clearProps,
   ...props
 }: Omit<ComboboxPrimitive.Input.Props, "size"> & {
-  showTrigger?: boolean
-  showClear?: boolean
-  startAddon?: React.ReactNode
-  size?: "sm" | "default" | "lg" | number
-  ref?: React.Ref<HTMLInputElement>
-  triggerProps?: ComboboxPrimitive.Trigger.Props
-  clearProps?: ComboboxPrimitive.Clear.Props
+  showTrigger?: boolean;
+  showClear?: boolean;
+  startAddon?: React.ReactNode;
+  size?: "sm" | "default" | "lg" | number;
+  ref?: React.Ref<HTMLInputElement>;
+  triggerProps?: ComboboxPrimitive.Trigger.Props;
+  clearProps?: ComboboxPrimitive.Clear.Props;
 }): React.ReactElement {
-  const sizeValue = (size ?? "default") as "sm" | "default" | "lg" | number
+  const sizeValue = (size ?? "default") as "sm" | "default" | "lg" | number;
 
   return (
     <ComboboxPrimitive.InputGroup
@@ -132,7 +132,7 @@ export function ComboboxInput({
         </ComboboxClear>
       )}
     </ComboboxPrimitive.InputGroup>
-  )
+  );
 }
 
 export function ComboboxTrigger({
@@ -148,7 +148,7 @@ export function ComboboxTrigger({
     >
       {children}
     </ComboboxPrimitive.Trigger>
-  )
+  );
 }
 
 export function ComboboxPopup({
@@ -162,15 +162,15 @@ export function ComboboxPopup({
   portalProps,
   ...props
 }: ComboboxPrimitive.Popup.Props & {
-  align?: ComboboxPrimitive.Positioner.Props["align"]
-  sideOffset?: ComboboxPrimitive.Positioner.Props["sideOffset"]
-  alignOffset?: ComboboxPrimitive.Positioner.Props["alignOffset"]
-  side?: ComboboxPrimitive.Positioner.Props["side"]
-  anchor?: ComboboxPrimitive.Positioner.Props["anchor"]
-  portalProps?: ComboboxPrimitive.Portal.Props
+  align?: ComboboxPrimitive.Positioner.Props["align"];
+  sideOffset?: ComboboxPrimitive.Positioner.Props["sideOffset"];
+  alignOffset?: ComboboxPrimitive.Positioner.Props["alignOffset"];
+  side?: ComboboxPrimitive.Positioner.Props["side"];
+  anchor?: ComboboxPrimitive.Positioner.Props["anchor"];
+  portalProps?: ComboboxPrimitive.Portal.Props;
 }): React.ReactElement {
-  const { chipsRef } = React.useContext(ComboboxContext)
-  const anchor = anchorProp ?? chipsRef
+  const { chipsRef } = React.useContext(ComboboxContext);
+  const anchor = anchorProp ?? chipsRef;
 
   return (
     <ComboboxPrimitive.Portal {...portalProps}>
@@ -199,7 +199,7 @@ export function ComboboxPopup({
         </span>
       </ComboboxPrimitive.Positioner>
     </ComboboxPrimitive.Portal>
-  )
+  );
 }
 
 export function ComboboxItem({
@@ -234,7 +234,7 @@ export function ComboboxItem({
       </ComboboxPrimitive.ItemIndicator>
       <div className="col-start-2 min-w-0 wrap-anywhere">{children}</div>
     </ComboboxPrimitive.Item>
-  )
+  );
 }
 
 export function ComboboxSeparator({
@@ -247,7 +247,7 @@ export function ComboboxSeparator({
       data-slot="combobox-separator"
       {...props}
     />
-  )
+  );
 }
 
 export function ComboboxGroup({
@@ -260,7 +260,7 @@ export function ComboboxGroup({
       data-slot="combobox-group"
       {...props}
     />
-  )
+  );
 }
 
 export function ComboboxGroupLabel({
@@ -276,7 +276,7 @@ export function ComboboxGroupLabel({
       data-slot="combobox-group-label"
       {...props}
     />
-  )
+  );
 }
 
 export function ComboboxEmpty({
@@ -292,7 +292,7 @@ export function ComboboxEmpty({
       data-slot="combobox-empty"
       {...props}
     />
-  )
+  );
 }
 
 export function ComboboxRow({
@@ -305,11 +305,11 @@ export function ComboboxRow({
       data-slot="combobox-row"
       {...props}
     />
-  )
+  );
 }
 
 export const ComboboxValue: typeof ComboboxPrimitive.Value =
-  ComboboxPrimitive.Value
+  ComboboxPrimitive.Value;
 
 export function ComboboxList({
   className,
@@ -326,7 +326,7 @@ export function ComboboxList({
         {...props}
       />
     </ScrollArea>
-  )
+  );
 }
 
 export function ComboboxClear({
@@ -339,7 +339,7 @@ export function ComboboxClear({
       data-slot="combobox-clear"
       {...props}
     />
-  )
+  );
 }
 
 export function ComboboxStatus({
@@ -355,11 +355,11 @@ export function ComboboxStatus({
       data-slot="combobox-status"
       {...props}
     />
-  )
+  );
 }
 
 export const ComboboxCollection: typeof ComboboxPrimitive.Collection =
-  ComboboxPrimitive.Collection
+  ComboboxPrimitive.Collection;
 
 export function ComboboxChips({
   className,
@@ -367,9 +367,9 @@ export function ComboboxChips({
   startAddon,
   ...props
 }: ComboboxPrimitive.Chips.Props & {
-  startAddon?: React.ReactNode
+  startAddon?: React.ReactNode;
 }): React.ReactElement {
-  const { chipsRef } = React.useContext(ComboboxContext)
+  const { chipsRef } = React.useContext(ComboboxContext);
 
   return (
     <ComboboxPrimitive.Chips
@@ -392,7 +392,7 @@ export function ComboboxChips({
       )}
       {children}
     </ComboboxPrimitive.Chips>
-  )
+  );
 }
 
 export function ComboboxChip({
@@ -400,7 +400,7 @@ export function ComboboxChip({
   removeProps,
   ...props
 }: ComboboxPrimitive.Chip.Props & {
-  removeProps?: ComboboxPrimitive.ChipRemove.Props
+  removeProps?: ComboboxPrimitive.ChipRemove.Props;
 }): React.ReactElement {
   return (
     <ComboboxPrimitive.Chip
@@ -411,7 +411,7 @@ export function ComboboxChip({
       {children}
       <ComboboxChipRemove {...removeProps} />
     </ComboboxPrimitive.Chip>
-  )
+  );
 }
 
 export function ComboboxChipRemove(
@@ -426,10 +426,7 @@ export function ComboboxChipRemove(
     >
       <XIcon />
     </ComboboxPrimitive.ChipRemove>
-  )
+  );
 }
 
-export const useComboboxFilter: typeof ComboboxPrimitive.useFilter =
-  ComboboxPrimitive.useFilter
-
-export { ComboboxPrimitive }
+export { ComboboxPrimitive };

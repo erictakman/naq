@@ -1,33 +1,23 @@
-import path from "node:path"
-import tailwindcss from "@tailwindcss/vite"
-import react from "@vitejs/plugin-react"
-import { defineConfig } from "vite-plus"
+import path from "node:path";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite-plus";
+import type { OxfmtConfig } from "vite-plus/fmt";
+import type { OxlintConfig } from "vite-plus/lint";
+
+import oxfmtConfig from "./.oxfmtrc.json" with { type: "json" };
+import oxlintConfig from "./.oxlintrc.json" with { type: "json" };
 
 // https://vite.dev/config/
 export default defineConfig({
-  fmt: {
-    endOfLine: "lf",
-    semi: false,
-    singleQuote: false,
-    tabWidth: 2,
-    trailingComma: "es5",
-    printWidth: 80,
-    sortTailwindcss: {
-      stylesheet: "src/index.css",
-      functions: ["cn", "cva"],
-    },
-    sortPackageJson: false,
-    ignorePatterns: [
-      "node_modules/",
-      "coverage/",
-      ".pnpm-store/",
-      "pnpm-lock.yaml",
-      "package-lock.json",
-      "pnpm-lock.yaml",
-      "yarn.lock",
-      ".next/**",
-      "next-env.d.ts",
-    ],
+  // Format options live in .oxfmtrc.json so Zed's oxfmt language server
+  // (which cannot read this file) and `vp fmt` / `vp check` share them.
+  fmt: oxfmtConfig as OxfmtConfig,
+  // Lint rules live in .oxlintrc.json for the same reason.
+  lint: {
+    extends: [oxlintConfig as OxlintConfig],
+    // ignorePatterns are not inherited through extends.
+    ignorePatterns: oxlintConfig.ignorePatterns,
   },
   plugins: [react(), tailwindcss()],
   resolve: {
@@ -35,4 +25,4 @@ export default defineConfig({
       "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
-})
+});

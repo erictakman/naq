@@ -1,104 +1,104 @@
 // Paper: Courier's economic news site. Types, formatters and sample content.
 // The sample data is fictional; it stands in for what an API will return.
 
-export type TradeDirection = "buy" | "sell"
+export type TradeDirection = "buy" | "sell";
 
 /** A price at a point in time. `date` is an ISO calendar date (YYYY-MM-DD). */
 export type DatedPrice = {
-  amount: number
-  date: string
-}
+  amount: number;
+  date: string;
+};
 
 export type TradeSuggestion = {
-  ticker: string
-  companyName: string
-  direction: TradeDirection
-  currency: string
-  tradePrice: DatedPrice
-  previousPrice: DatedPrice
-  expectedPrice: DatedPrice
-  exchangeHref: string
-}
+  ticker: string;
+  companyName: string;
+  direction: TradeDirection;
+  currency: string;
+  tradePrice: DatedPrice;
+  previousPrice: DatedPrice;
+  expectedPrice: DatedPrice;
+  exchangeHref: string;
+};
 
 /** Analyst recommendation split in percent. Whatever is left is "no rating". */
 export type SentimentBreakdown = {
-  sell: number
-  hold: number
-  buy: number
-}
+  sell: number;
+  hold: number;
+  buy: number;
+};
 
 export type ClosingPrice = {
-  date: string
-  close: number
-}
+  date: string;
+  close: number;
+};
 
 export type KeyFigure = {
-  label: string
-  value: string
-  change?: number
-}
+  label: string;
+  value: string;
+  change?: number;
+};
 
 export type ArticleBlock =
   | { kind: "paragraph"; text: string }
   | { kind: "heading"; text: string }
   | { kind: "quote"; text: string; attribution: string }
   | { kind: "key-figures"; caption: string; figures: KeyFigure[] }
-  | { kind: "trade-suggestion" }
+  | { kind: "trade-suggestion" };
 
-export type CoverTone = "paper" | "lake" | "moss" | "crimson"
+export type CoverTone = "paper" | "lake" | "moss" | "crimson";
 
 export type ArticleAuthor = {
-  name: string
-  role: string
-}
+  name: string;
+  role: string;
+};
 
 export type ArticleSummary = {
-  slug: string
-  title: string
-  tags: string[]
-  authors: ArticleAuthor[]
-  coverTone: CoverTone
-}
+  slug: string;
+  title: string;
+  tags: string[];
+  authors: ArticleAuthor[];
+  coverTone: CoverTone;
+};
 
 export type Article = ArticleSummary & {
-  section: string
-  deck: string
-  publishedAt: string
-  readingMinutes: number
-  priceHistory: ClosingPrice[]
-  body: ArticleBlock[]
-  tradeSuggestion: TradeSuggestion
-  sentiment: SentimentBreakdown
-}
+  section: string;
+  deck: string;
+  publishedAt: string;
+  readingMinutes: number;
+  priceHistory: ClosingPrice[];
+  body: ArticleBlock[];
+  tradeSuggestion: TradeSuggestion;
+  sentiment: SentimentBreakdown;
+};
 
 export type UpcomingEvent = {
-  id: string
-  title: string
-  date: string
-  venue: string
-}
+  id: string;
+  title: string;
+  date: string;
+  venue: string;
+};
 
 /* ---------- Formatting ---------- */
 
-const moneyFormatters = new Map<string, Intl.NumberFormat>()
+const moneyFormatters = new Map<string, Intl.NumberFormat>();
 
 export function formatMoney(amount: number, currency: string): string {
-  let formatter = moneyFormatters.get(currency)
+  let formatter = moneyFormatters.get(currency);
   if (!formatter) {
     formatter = new Intl.NumberFormat("en-US", {
       style: "currency",
       currency,
       currencyDisplay: "narrowSymbol",
-    })
-    moneyFormatters.set(currency, formatter)
+    });
+    moneyFormatters.set(currency, formatter);
   }
-  return formatter.format(amount)
+  return formatter.format(amount);
 }
 
 // ISO calendar dates carry no time zone, so read and print them as UTC.
 // Otherwise "2026-10-14" can render as the 13th west of Greenwich.
 function parseCalendarDate(isoDate: string): Date {
-  return new Date(`${isoDate}T00:00:00Z`)
+  return new Date(`${isoDate}T00:00:00Z`);
 }
 
 const numericDateFormatter = new Intl.DateTimeFormat("en-GB", {
@@ -106,13 +106,13 @@ const numericDateFormatter = new Intl.DateTimeFormat("en-GB", {
   month: "2-digit",
   year: "numeric",
   timeZone: "UTC",
-})
+});
 
 /** 27-04-2025, the Paper design's compact date. */
 export function formatNumericDate(isoDate: string): string {
   return numericDateFormatter
     .format(parseCalendarDate(isoDate))
-    .replaceAll("/", "-")
+    .replaceAll("/", "-");
 }
 
 const longDateFormatter = new Intl.DateTimeFormat("en-GB", {
@@ -120,33 +120,46 @@ const longDateFormatter = new Intl.DateTimeFormat("en-GB", {
   month: "long",
   year: "numeric",
   timeZone: "UTC",
-})
+});
 
 /** 14 October 2026 */
 export function formatLongDate(isoDate: string): string {
-  return longDateFormatter.format(parseCalendarDate(isoDate))
+  return longDateFormatter.format(parseCalendarDate(isoDate));
 }
 
 const dayMonthFormatter = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",
   timeZone: "UTC",
-})
+});
 
 /** 14 Oct */
 export function formatDayMonth(isoDate: string): string {
-  return dayMonthFormatter.format(parseCalendarDate(isoDate))
+  return dayMonthFormatter.format(parseCalendarDate(isoDate));
+}
+
+function changeSign(change: number): string {
+  if (change > 0) {
+    return "+";
+  }
+
+  if (change < 0) {
+    return "−";
+  }
+
+  return "";
 }
 
 export function formatPercentChange(change: number): string {
-  const sign = change > 0 ? "+" : change < 0 ? "−" : ""
-  return `${sign}${Math.abs(change).toFixed(1)}%`
+  return `${changeSign(change)}${Math.abs(change).toFixed(1)}%`;
 }
 
 export function formatByline(authors: ArticleAuthor[]): string {
-  const names = authors.map((author) => author.name)
-  if (names.length <= 1) return names.join("")
-  return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`
+  const names = authors.map((author) => author.name);
+  if (names.length <= 1) {
+    return names.join("");
+  }
+  return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 }
 
 /* ---------- Sample content ---------- */
@@ -177,7 +190,7 @@ const nordhavnPriceHistory: ClosingPrice[] = [
   ["2026-10-02", 124.3],
   ["2026-10-09", 122.8],
   ["2026-10-16", 129.0],
-].map(([date, close]) => ({ date: date as string, close: close as number }))
+].map(([date, close]) => ({ date: date as string, close: close as number }));
 
 export const articles: Article[] = [
   {
@@ -246,7 +259,7 @@ export const articles: Article[] = [
       },
     ],
   },
-]
+];
 
 export const relatedArticles: ArticleSummary[] = [
   {
@@ -274,7 +287,7 @@ export const relatedArticles: ArticleSummary[] = [
     ],
     coverTone: "crimson",
   },
-]
+];
 
 export const upcomingEvents: UpcomingEvent[] = [
   {
@@ -295,8 +308,8 @@ export const upcomingEvents: UpcomingEvent[] = [
     date: "2026-11-19",
     venue: "Malmö Live",
   },
-]
+];
 
 export function findArticle(slug: string): Article | undefined {
-  return articles.find((article) => article.slug === slug)
+  return articles.find((article) => article.slug === slug);
 }

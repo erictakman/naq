@@ -11,9 +11,9 @@ A nav bar that expands into a search field then grows into a recent-searches car
 ## Usage
 
 ```tsx
-"use client"
+"use client";
 
-import SearchExpandNav from "./search-expand-nav"
+import SearchExpandNav from "./search-expand-nav";
 
 export default function SearchExpandNavExample() {
   return (
@@ -28,14 +28,14 @@ export default function SearchExpandNavExample() {
       {/* "flip" effect: the first icon rises + blurs into the search icon. */}
       <SearchExpandNav effect="flip" />
     </div>
-  )
+  );
 }
 ```
 
 ## Source - `@components/lab/search-expand-nav.tsx`
 
 ```tsx
-"use client"
+"use client";
 
 import {
   useEffect,
@@ -44,8 +44,8 @@ import {
   useRef,
   useState,
   type ReactNode,
-} from "react"
-import { MotionConfig, motion } from "motion/react"
+} from "react";
+import { MotionConfig, motion } from "motion/react";
 
 // Search-expand navigation bar - a two-stage morph disclosure.
 //
@@ -67,26 +67,26 @@ import { MotionConfig, motion } from "motion/react"
 // right one travelling. Animation via motion/react; honours
 // prefers-reduced-motion. Requires the lab-theme tokens. Fully Tailwind.
 
-const MORPH_MS = 400
-const GROW_MS = 420
-const EASE = [0.22, 1, 0.36, 1] as const
-const SLIDE_EASE = [0.76, 0, 0.24, 1] as const // icon crossing: symmetric, smooth
-const MORPH = { duration: 0.4, ease: EASE } as const
-const GROW = { duration: 0.44, ease: EASE } as const
+const MORPH_MS = 400;
+const GROW_MS = 420;
+const EASE = [0.22, 1, 0.36, 1] as const;
+const SLIDE_EASE = [0.76, 0, 0.24, 1] as const; // icon crossing: symmetric, smooth
+const MORPH = { duration: 0.4, ease: EASE } as const;
+const GROW = { duration: 0.44, ease: EASE } as const;
 
 // Resting chrome fade: out with a small drift + blur, back in clean.
-const CHROME_SHOWN = { opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }
-const CHROME_HIDDEN = { opacity: 0, x: -6.4, scale: 0.96, filter: "blur(3px)" }
+const CHROME_SHOWN = { opacity: 1, x: 0, scale: 1, filter: "blur(0px)" };
+const CHROME_HIDDEN = { opacity: 0, x: -6.4, scale: 0.96, filter: "blur(3px)" };
 
 const ICON_BTN =
-  "flex-none grid place-items-center w-[var(--nav-icon)] h-[var(--nav-icon)] rounded-[0.625rem] text-muted-foreground hover:bg-accent hover:text-foreground active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+  "flex-none grid place-items-center w-[var(--nav-icon)] h-[var(--nav-icon)] rounded-[0.625rem] text-muted-foreground hover:bg-accent hover:text-foreground active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 const MENU_ITEM =
-  "flex items-center gap-2.5 w-full px-2 py-2 rounded-lg text-foreground/80 text-sm text-left [transition:background-color_150ms_ease,color_150ms_ease] hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+  "flex items-center gap-2.5 w-full px-2 py-2 rounded-lg text-foreground/80 text-sm text-left [transition:background-color_150ms_ease,color_150ms_ease] hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
 
 export interface NavItem {
-  label: string
-  icon: ReactNode
+  label: string;
+  icon: ReactNode;
 }
 
 export default function SearchExpandNav({
@@ -99,137 +99,140 @@ export default function SearchExpandNav({
   inspect = false,
   onSearch,
 }: {
-  nav?: NavItem[]
-  suggestions?: string[]
-  avatar?: string
-  user?: string
-  handle?: string
-  effect?: "travel" | "flip"
-  inspect?: boolean
-  onSearch?: (query: string) => void
+  nav?: NavItem[];
+  suggestions?: string[];
+  avatar?: string;
+  user?: string;
+  handle?: string;
+  effect?: "travel" | "flip";
+  inspect?: boolean;
+  onSearch?: (query: string) => void;
 }) {
-  const firstNav = nav[0]
-  const restNav = nav.slice(1)
-  const [open, setOpen] = useState(false)
-  const [expanded, setExpanded] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [travelX, setTravelX] = useState(0)
-  const rootRef = useRef<HTMLDivElement>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
-  const searchBtnRef = useRef<HTMLButtonElement>(null)
-  const firstSlotRef = useRef<HTMLButtonElement>(null)
-  const accountRef = useRef<HTMLSpanElement>(null)
-  const avatarBtnRef = useRef<HTMLButtonElement>(null)
-  const menuRef = useRef<HTMLDivElement>(null)
-  const timerRef = useRef<number | null>(null)
-  const panelId = useId()
-  const menuId = useId()
+  const firstNav = nav[0];
+  const restNav = nav.slice(1);
+  const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [travelX, setTravelX] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const searchBtnRef = useRef<HTMLButtonElement>(null);
+  const firstSlotRef = useRef<HTMLButtonElement>(null);
+  const accountRef = useRef<HTMLSpanElement>(null);
+  const avatarBtnRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const timerRef = useRef<number | null>(null);
+  const panelId = useId();
+  const menuId = useId();
 
   const reduced = () =>
     typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // The travel distance: the search icon's resting left minus the first slot's
   // left - offsetLeft ignores transforms, so this is safe to measure any time
   // and re-measures as the container-query sizing kicks in.
   useLayoutEffect(() => {
     const measure = () => {
-      const btn = searchBtnRef.current
-      const first = firstSlotRef.current
-      if (!btn || !first) return
-      setTravelX(first.offsetLeft - btn.offsetLeft)
-    }
-    measure()
+      const btn = searchBtnRef.current;
+      const first = firstSlotRef.current;
+      if (!btn || !first) return;
+      setTravelX(first.offsetLeft - btn.offsetLeft);
+    };
+    measure();
     const observer =
-      typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null
-    if (rootRef.current) observer?.observe(rootRef.current)
-    return () => observer?.disconnect()
-  }, [])
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(measure)
+        : null;
+    if (rootRef.current) observer?.observe(rootRef.current);
+    return () => observer?.disconnect();
+  }, []);
 
   function clearTimer() {
     if (timerRef.current) {
-      clearTimeout(timerRef.current)
-      timerRef.current = null
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
   }
 
   function openSearch() {
-    clearTimer()
-    setMenuOpen(false)
-    setOpen(true)
-    if (reduced()) setExpanded(true)
-    else timerRef.current = window.setTimeout(() => setExpanded(true), MORPH_MS)
+    clearTimer();
+    setMenuOpen(false);
+    setOpen(true);
+    if (reduced()) setExpanded(true);
+    else
+      timerRef.current = window.setTimeout(() => setExpanded(true), MORPH_MS);
   }
 
   function closeSearch() {
-    clearTimer()
-    setExpanded(false)
-    if (reduced()) setOpen(false)
-    else timerRef.current = window.setTimeout(() => setOpen(false), GROW_MS)
+    clearTimer();
+    setExpanded(false);
+    if (reduced()) setOpen(false);
+    else timerRef.current = window.setTimeout(() => setOpen(false), GROW_MS);
   }
 
   useEffect(() => {
-    if (expanded) inputRef.current?.focus()
-  }, [expanded])
+    if (expanded) inputRef.current?.focus();
+  }, [expanded]);
 
   useEffect(() => {
     if (inspect) {
-      setOpen(true)
-      setExpanded(true)
+      setOpen(true);
+      setExpanded(true);
     }
-  }, [inspect])
+  }, [inspect]);
 
   useEffect(() => {
-    if (!open) return undefined
+    if (!open) return undefined;
     const onPointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) closeSearch()
-    }
+      if (!rootRef.current?.contains(event.target as Node)) closeSearch();
+    };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        closeSearch()
-        searchBtnRef.current?.focus()
+        closeSearch();
+        searchBtnRef.current?.focus();
       }
-    }
-    document.addEventListener("pointerdown", onPointerDown)
-    document.addEventListener("keydown", onKeyDown)
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("pointerdown", onPointerDown)
-      document.removeEventListener("keydown", onKeyDown)
-    }
-  }, [open])
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
 
   useEffect(() => {
-    if (!menuOpen) return undefined
-    menuRef.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus()
+    if (!menuOpen) return undefined;
+    menuRef.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
     const onPointerDown = (event: PointerEvent) => {
       if (!accountRef.current?.contains(event.target as Node))
-        setMenuOpen(false)
-    }
+        setMenuOpen(false);
+    };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setMenuOpen(false)
-        avatarBtnRef.current?.focus()
+        setMenuOpen(false);
+        avatarBtnRef.current?.focus();
       }
-    }
-    document.addEventListener("pointerdown", onPointerDown)
-    document.addEventListener("keydown", onKeyDown)
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("pointerdown", onPointerDown)
-      document.removeEventListener("keydown", onKeyDown)
-    }
-  }, [menuOpen])
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
 
-  useEffect(() => clearTimer, [])
+  useEffect(() => clearTimer, []);
 
   function handleSubmit(event: React.FormEvent) {
-    event.preventDefault()
-    onSearch?.(inputRef.current?.value ?? "")
+    event.preventDefault();
+    onSearch?.(inputRef.current?.value ?? "");
   }
 
   function pickSuggestion(value: string) {
-    if (inputRef.current) inputRef.current.value = value
-    inputRef.current?.focus()
-    onSearch?.(value)
+    if (inputRef.current) inputRef.current.value = value;
+    inputRef.current?.focus();
+    onSearch?.(value);
   }
 
   const chrome = (hidden: boolean) => ({
@@ -237,7 +240,7 @@ export default function SearchExpandNav({
     animate: hidden ? CHROME_HIDDEN : CHROME_SHOWN,
     transition: MORPH,
     style: { pointerEvents: hidden ? ("none" as const) : undefined },
-  })
+  });
 
   return (
     <MotionConfig reducedMotion="user">
@@ -368,8 +371,8 @@ export default function SearchExpandNav({
                   }}
                   onClick={(event) => {
                     if (open && effect === "flip") {
-                      event.preventDefault()
-                      onSearch?.(inputRef.current?.value ?? "")
+                      event.preventDefault();
+                      onSearch?.(inputRef.current?.value ?? "");
                     }
                   }}
                 >
@@ -548,8 +551,8 @@ export default function SearchExpandNav({
                 }}
                 onClick={(event) => {
                   if (!open) {
-                    event.preventDefault()
-                    openSearch()
+                    event.preventDefault();
+                    openSearch();
                   }
                 }}
               >
@@ -593,10 +596,10 @@ export default function SearchExpandNav({
         </div>
       </div>
     </MotionConfig>
-  )
+  );
 }
 
-const AVATAR_URL = "https://avatars.githubusercontent.com/u/24474287?v=4"
+const AVATAR_URL = "https://avatars.githubusercontent.com/u/24474287?v=4";
 
 function Svg({ children, size = 20 }: { children: ReactNode; size?: number }) {
   return (
@@ -613,7 +616,7 @@ function Svg({ children, size = 20 }: { children: ReactNode; size?: number }) {
     >
       {children}
     </svg>
-  )
+  );
 }
 function HomeIcon() {
   return (
@@ -622,7 +625,7 @@ function HomeIcon() {
       <path d="M5 9.5V21h14V9.5" />
       <path d="M9.5 21v-6h5v6" />
     </Svg>
-  )
+  );
 }
 function CompassIcon() {
   return (
@@ -630,7 +633,7 @@ function CompassIcon() {
       <circle cx="12" cy="12" r="9" />
       <path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" />
     </Svg>
-  )
+  );
 }
 function BellIcon() {
   return (
@@ -638,21 +641,21 @@ function BellIcon() {
       <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
       <path d="M13.7 21a2 2 0 0 1-3.4 0" />
     </Svg>
-  )
+  );
 }
 function MessageIcon() {
   return (
     <Svg>
       <path d="M21 11.5a8.38 8.38 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l1.9-5a8.38 8.38 0 0 1-.9-4 8.5 8.5 0 0 1 17 0Z" />
     </Svg>
-  )
+  );
 }
 function BookmarkIcon() {
   return (
     <Svg>
       <path d="M6 4.5h12a1 1 0 0 1 1 1V21l-7-4-7 4V5.5a1 1 0 0 1 1-1Z" />
     </Svg>
-  )
+  );
 }
 function UserIcon() {
   return (
@@ -660,7 +663,7 @@ function UserIcon() {
       <circle cx="12" cy="8" r="3.5" />
       <path d="M5 20a7 7 0 0 1 14 0" />
     </Svg>
-  )
+  );
 }
 function GearIcon() {
   return (
@@ -668,7 +671,7 @@ function GearIcon() {
       <circle cx="12" cy="12" r="3" />
       <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
     </Svg>
-  )
+  );
 }
 function LogOutIcon() {
   return (
@@ -677,7 +680,7 @@ function LogOutIcon() {
       <path d="M16 17l5-5-5-5" />
       <path d="M21 12H9" />
     </Svg>
-  )
+  );
 }
 function SearchIcon() {
   return (
@@ -685,14 +688,14 @@ function SearchIcon() {
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-3.2-3.2" />
     </Svg>
-  )
+  );
 }
 function CloseIcon() {
   return (
     <Svg>
       <path d="M18 6 6 18M6 6l12 12" />
     </Svg>
-  )
+  );
 }
 function ClockIcon() {
   return (
@@ -700,7 +703,7 @@ function ClockIcon() {
       <circle cx="12" cy="12" r="9" />
       <path d="M12 7v5l3 2" />
     </Svg>
-  )
+  );
 }
 function ArrowUpLeftIcon() {
   return (
@@ -708,7 +711,7 @@ function ArrowUpLeftIcon() {
       <path d="M17 17 7 7" />
       <path d="M7 13V7h6" />
     </Svg>
-  )
+  );
 }
 
 const DEFAULT_NAV: NavItem[] = [
@@ -717,11 +720,11 @@ const DEFAULT_NAV: NavItem[] = [
   { label: "Messages", icon: <MessageIcon /> },
   { label: "Bookmarks", icon: <BookmarkIcon /> },
   { label: "Activity", icon: <BellIcon /> },
-]
+];
 const DEFAULT_SUGGESTIONS = [
   "Animations on the web",
   "flex-grow vs grid-fr",
   "prefers-reduced-motion",
   "container query units",
-]
+];
 ```

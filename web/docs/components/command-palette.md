@@ -11,10 +11,10 @@ Commands that take inline argument chips, fuzzy ranking, and a measured height m
 ## Usage
 
 ```tsx
-"use client"
+"use client";
 
-import type { ReactNode } from "react"
-import CommandPalette, { type Command } from "./command-palette"
+import type { ReactNode } from "react";
+import CommandPalette, { type Command } from "./command-palette";
 
 // Commands are data: label + icon + shortcut + typed argument slots, each with
 // its own options and a `message` for the applied summary. Pass your own and
@@ -25,7 +25,7 @@ export default function CommandPaletteExample() {
       commands={COMMANDS}
       onApply={(clauses) => console.log("apply", clauses)}
     />
-  )
+  );
 }
 
 const PEOPLE = [
@@ -34,42 +34,42 @@ const PEOPLE = [
   { value: "June Park", hint: "Product" },
   { value: "Maya Lindberg", hint: "Engineering" },
   { value: "Leo Okafor", hint: "Data" },
-]
+];
 const PRIORITIES = [
   { value: "Urgent", dot: "#dc2626" },
   { value: "High", dot: "#f59e0b" },
   { value: "Medium", dot: "#3b82f6" },
   { value: "Low", dot: "#9ca3af" },
-]
+];
 const PROJECTS = [
   { value: "Website Redesign" },
   { value: "Mobile App" },
   { value: "Design System" },
   { value: "Billing Service" },
-]
+];
 const LABELS = [
   { value: "Bug", dot: "#dc2626" },
   { value: "Feature", dot: "#3b82f6" },
   { value: "Improvement", dot: "#10b981" },
   { value: "Docs", dot: "#8b5cf6" },
   { value: "Chore", dot: "#9ca3af" },
-]
+];
 
 function dueOptions() {
   const fmt = new Intl.DateTimeFormat("en-US", {
     weekday: "short",
     month: "short",
     day: "numeric",
-  })
+  });
   const day = (offset: number) =>
-    fmt.format(new Date(Date.now() + offset * 86400000))
+    fmt.format(new Date(Date.now() + offset * 86400000));
   return [
     { value: "Today", hint: day(0) },
     { value: "Tomorrow", hint: day(1) },
     { value: "Next week", hint: day(7) },
     { value: "Next month", hint: day(30) },
     { value: "No due date" },
-  ]
+  ];
 }
 
 export const COMMANDS: Command[] = [
@@ -161,7 +161,7 @@ export const COMMANDS: Command[] = [
     slots: [],
     message: () => "Issue archived",
   },
-]
+];
 
 function CommandIcon({ name }: { name: string }): ReactNode {
   const p = {
@@ -174,62 +174,62 @@ function CommandIcon({ name }: { name: string }): ReactNode {
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
     "aria-hidden": true,
-  }
+  };
   if (name === "user")
     return (
       <svg {...p}>
         <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
         <circle cx="12" cy="7" r="4" />
       </svg>
-    )
+    );
   if (name === "calendar")
     return (
       <svg {...p}>
         <rect x="3" y="4" width="18" height="18" rx="2" />
         <path d="M16 2v4M8 2v4M3 10h18" />
       </svg>
-    )
+    );
   if (name === "folder")
     return (
       <svg {...p}>
         <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
       </svg>
-    )
+    );
   if (name === "tag")
     return (
       <svg {...p}>
         <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42Z" />
         <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
       </svg>
-    )
+    );
   if (name === "link")
     return (
       <svg {...p}>
         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
         <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
       </svg>
-    )
+    );
   if (name === "bell")
     return (
       <svg {...p}>
         <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
         <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
       </svg>
-    )
+    );
   return (
     <svg {...p}>
       <rect x="2" y="3" width="20" height="5" rx="1" />
       <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
       <path d="M10 12h4" />
     </svg>
-  )
+  );
 }
 ```
 
 ## Source - `@components/lab/command-palette.tsx`
 
 ```tsx
-"use client"
+"use client";
 
 import {
   Fragment,
@@ -240,8 +240,8 @@ import {
   useRef,
   useState,
   type ReactNode,
-} from "react"
-import { MotionConfig, motion, useReducedMotion } from "motion/react"
+} from "react";
+import { MotionConfig, motion, useReducedMotion } from "motion/react";
 
 // Command palette with argument chips - Linear-style multi-step commands inside
 // a single input.
@@ -273,102 +273,102 @@ import { MotionConfig, motion, useReducedMotion } from "motion/react"
 // Animation via motion/react; honours prefers-reduced-motion. Requires the
 // lab-theme tokens. Fully Tailwind, no CSS files.
 
-const EASE = [0.22, 1, 0.36, 1] as const
-const EASE_ICON = [0.2, 0, 0, 1] as const
-const SLIDE = 28 // 1.75rem directional slide
+const EASE = [0.22, 1, 0.36, 1] as const;
+const EASE_ICON = [0.2, 0, 0, 1] as const;
+const SLIDE = 28; // 1.75rem directional slide
 
 export interface CommandOption {
-  value: string
-  hint?: string
-  dot?: string
+  value: string;
+  hint?: string;
+  dot?: string;
 }
 export interface CommandSlot {
-  name: string
-  prompt: string
-  kind: "person" | "dot" | "plain"
-  options: CommandOption[]
+  name: string;
+  prompt: string;
+  kind: "person" | "dot" | "plain";
+  options: CommandOption[];
 }
 export interface Command {
-  id: string
-  label: string
-  icon?: ReactNode
-  shortcut?: string
-  danger?: boolean
-  slots: CommandSlot[]
-  message: (values: CommandOption[]) => string
+  id: string;
+  label: string;
+  icon?: ReactNode;
+  shortcut?: string;
+  danger?: boolean;
+  slots: CommandSlot[];
+  message: (values: CommandOption[]) => string;
 }
 
 export interface CommandPaletteState {
-  mode: string
-  depth: number
-  staged: number
-  query: string
-  matches: number
-  chips: string[]
-  height: number | null
-  lastRun: string | null
+  mode: string;
+  depth: number;
+  staged: number;
+  query: string;
+  matches: number;
+  chips: string[];
+  height: number | null;
+  lastRun: string | null;
 }
 
 // ── Matching ───────────────────────────────────────────────────────────
 function scan(query: string, hay: string, boundaryFirst: boolean) {
-  const idx: number[] = []
-  let pos = 0
-  let score = 0
-  let prev = -2
+  const idx: number[] = [];
+  let pos = 0;
+  let score = 0;
+  let prev = -2;
   for (const ch of query) {
-    let at = -1
+    let at = -1;
     if (boundaryFirst) {
       for (let i = pos; i < hay.length; i += 1) {
         if (hay[i] === ch && (i === 0 || hay[i - 1] === " ")) {
-          at = i
-          break
+          at = i;
+          break;
         }
       }
     }
-    if (at === -1) at = hay.indexOf(ch, pos)
-    if (at === -1) return null
-    if (at === 0 || hay[at - 1] === " ") score += 10
-    else score += 4
-    if (at === prev + 1) score += 8
-    score -= Math.min(6, at - pos)
-    idx.push(at)
-    prev = at
-    pos = at + 1
+    if (at === -1) at = hay.indexOf(ch, pos);
+    if (at === -1) return null;
+    if (at === 0 || hay[at - 1] === " ") score += 10;
+    else score += 4;
+    if (at === prev + 1) score += 8;
+    score -= Math.min(6, at - pos);
+    idx.push(at);
+    prev = at;
+    pos = at + 1;
   }
-  return { score, idx }
+  return { score, idx };
 }
 
 function fuzzyMatch(query: string, text: string) {
-  const q = query.toLowerCase().replace(/\s+/g, "")
-  if (!q) return { score: 0, idx: [] }
-  const hay = text.toLowerCase()
-  const a = scan(q, hay, true)
-  const b = scan(q, hay, false)
-  if (!a) return b
-  if (!b) return a
-  return a.score >= b.score ? a : b
+  const q = query.toLowerCase().replace(/\s+/g, "");
+  if (!q) return { score: 0, idx: [] };
+  const hay = text.toLowerCase();
+  const a = scan(q, hay, true);
+  const b = scan(q, hay, false);
+  if (!a) return b;
+  if (!b) return a;
+  return a.score >= b.score ? a : b;
 }
 
 function substringMatch(query: string, text: string) {
-  const q = query.trim().toLowerCase()
-  if (!q) return { score: 0, idx: [] }
-  const at = text.toLowerCase().indexOf(q)
-  if (at === -1) return null
+  const q = query.trim().toLowerCase();
+  if (!q) return { score: 0, idx: [] };
+  const at = text.toLowerCase().indexOf(q);
+  if (at === -1) return null;
   return {
     score: 100 - at,
     idx: Array.from({ length: q.length }, (_, i) => at + i),
-  }
+  };
 }
 
 // Underline the matched letters where they sit - consecutive indices merge.
 function Highlight({ text, idx }: { text: string; idx: number[] }) {
-  if (!idx || idx.length === 0) return <>{text}</>
-  const set = new Set(idx)
-  const out: ReactNode[] = []
-  let run = ""
-  let marked = set.has(0)
+  if (!idx || idx.length === 0) return <>{text}</>;
+  const set = new Set(idx);
+  const out: ReactNode[] = [];
+  let run = "";
+  let marked = set.has(0);
   for (let i = 0; i <= text.length; i += 1) {
-    const now = i < text.length && set.has(i)
+    const now = i < text.length && set.has(i);
     if (i === text.length || now !== marked) {
       if (run)
         out.push(
@@ -382,13 +382,13 @@ function Highlight({ text, idx }: { text: string; idx: number[] }) {
           ) : (
             <Fragment key={`t${i}`}>{run}</Fragment>
           )
-        )
-      run = ""
-      marked = now
+        );
+      run = "";
+      marked = now;
     }
-    if (i < text.length) run += text[i]
+    if (i < text.length) run += text[i];
   }
-  return <>{out}</>
+  return <>{out}</>;
 }
 
 function initials(name: string) {
@@ -397,21 +397,21 @@ function initials(name: string) {
     .map((w) => w[0])
     .slice(0, 2)
     .join("")
-    .toUpperCase()
+    .toUpperCase();
 }
 
 interface Clause {
-  command: Command
-  values: CommandOption[]
+  command: Command;
+  values: CommandOption[];
 }
 interface Row {
-  item: CommandOption | Command
-  idx: number[]
-  score: number
-  order: number
+  item: CommandOption | Command;
+  idx: number[];
+  score: number;
+  order: number;
 }
 const labelOf = (item: CommandOption | Command) =>
-  "label" in item ? item.label : item.value
+  "label" in item ? item.label : item.value;
 
 export default function CommandPalette({
   commands,
@@ -421,64 +421,64 @@ export default function CommandPalette({
   inspect = false,
   onStateChange,
 }: {
-  commands: Command[]
+  commands: Command[];
   /** "fuzzy" = scored subsequence · "substring" = plain indexOf. */
-  matcher?: "fuzzy" | "substring"
-  morph?: boolean
+  matcher?: "fuzzy" | "substring";
+  morph?: boolean;
   /** Runs when ✓ Apply / ⌘⏎ commits the staged clauses. */
-  onApply?: (clauses: { command: Command; values: CommandOption[] }[]) => void
-  inspect?: boolean
-  onStateChange?: (state: CommandPaletteState) => void
+  onApply?: (clauses: { command: Command; values: CommandOption[] }[]) => void;
+  inspect?: boolean;
+  onStateChange?: (state: CommandPaletteState) => void;
 }) {
-  const [query, setQuery] = useState("")
-  const [command, setCommand] = useState<Command | null>(null)
-  const [slotIndex, setSlotIndex] = useState(0)
-  const [values, setValues] = useState<CommandOption[]>([])
-  const [clauses, setClauses] = useState<Clause[]>([])
-  const [active, setActive] = useState(0)
-  const [bodyH, setBodyH] = useState<number | null>(null)
+  const [query, setQuery] = useState("");
+  const [command, setCommand] = useState<Command | null>(null);
+  const [slotIndex, setSlotIndex] = useState(0);
+  const [values, setValues] = useState<CommandOption[]>([]);
+  const [clauses, setClauses] = useState<Clause[]>([]);
+  const [active, setActive] = useState(0);
+  const [bodyH, setBodyH] = useState<number | null>(null);
   const [leaving, setLeaving] = useState<{
-    rows: Row[]
-    ctx: { command: Command | null; slotIndex: number }
-    dir: number
-  } | null>(null)
-  const [ran, setRan] = useState<{ message: string } | null>(null)
-  const [lastRun, setLastRun] = useState<string | null>(null)
-  const [hoveredChip, setHoveredChip] = useState<number | null>(null)
+    rows: Row[];
+    ctx: { command: Command | null; slotIndex: number };
+    dir: number;
+  } | null>(null);
+  const [ran, setRan] = useState<{ message: string } | null>(null);
+  const [lastRun, setLastRun] = useState<string | null>(null);
+  const [hoveredChip, setHoveredChip] = useState<number | null>(null);
 
-  const inputRef = useRef<HTMLInputElement>(null)
-  const viewRef = useRef<HTMLDivElement>(null)
-  const listRef = useRef<HTMLUListElement>(null)
-  const leaveTimerRef = useRef<number>(0)
-  const ranTimerRef = useRef<number>(0)
-  const bodyFirstRef = useRef(true)
-  const listboxId = useId()
-  const reduced = useReducedMotion()
+  const inputRef = useRef<HTMLInputElement>(null);
+  const viewRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const leaveTimerRef = useRef<number>(0);
+  const ranTimerRef = useRef<number>(0);
+  const bodyFirstRef = useRef(true);
+  const listboxId = useId();
+  const reduced = useReducedMotion();
 
-  const slot = command ? command.slots[slotIndex] : null
+  const slot = command ? command.slots[slotIndex] : null;
   const stagedIds = useMemo(
     () => new Set(clauses.map((c) => c.command.id)),
     [clauses]
-  )
+  );
   const items = useMemo<(CommandOption | Command)[]>(
     () =>
       slot ? slot.options : commands.filter((cmd) => !stagedIds.has(cmd.id)),
     [slot, commands, stagedIds]
-  )
-  const viewKey = command ? `${command.id}:${slotIndex}` : "root"
+  );
+  const viewKey = command ? `${command.id}:${slotIndex}` : "root";
 
   const matches = useMemo<Row[]>(() => {
-    const match = matcher === "fuzzy" ? fuzzyMatch : substringMatch
-    const out: Row[] = []
+    const match = matcher === "fuzzy" ? fuzzyMatch : substringMatch;
+    const out: Row[] = [];
     items.forEach((item, order) => {
-      const hit = match(query, labelOf(item))
-      if (hit) out.push({ item, idx: hit.idx, score: hit.score, order })
-    })
-    out.sort((a, b) => b.score - a.score || a.order - b.order)
-    return out
-  }, [items, query, matcher])
+      const hit = match(query, labelOf(item));
+      if (hit) out.push({ item, idx: hit.idx, score: hit.score, order });
+    });
+    out.sort((a, b) => b.score - a.score || a.order - b.order);
+    return out;
+  }, [items, query, matcher]);
 
-  const activeSafe = Math.min(active, Math.max(0, matches.length - 1))
+  const activeSafe = Math.min(active, Math.max(0, matches.length - 1));
 
   const chipGroups = [
     ...clauses.map((clause, index) => ({
@@ -519,76 +519,76 @@ export default function CommandPalette({
           },
         ]
       : []),
-  ]
-  const chips = chipGroups.flatMap((g) => g.chips.map((c) => c.label))
+  ];
+  const chips = chipGroups.flatMap((g) => g.chips.map((c) => c.label));
 
   function shift(dir: number, mutate: () => void) {
     if (morph && !reduced) {
-      setLeaving({ rows: matches, ctx: { command, slotIndex }, dir })
-      clearTimeout(leaveTimerRef.current)
-      leaveTimerRef.current = window.setTimeout(() => setLeaving(null), 320)
+      setLeaving({ rows: matches, ctx: { command, slotIndex }, dir });
+      clearTimeout(leaveTimerRef.current);
+      leaveTimerRef.current = window.setTimeout(() => setLeaving(null), 320);
     }
-    mutate()
-    setQuery("")
-    setActive(0)
+    mutate();
+    setQuery("");
+    setActive(0);
   }
 
   function stageClause(cmd: Command, vals: CommandOption[]) {
     shift(1, () => {
-      setClauses((list) => [...list, { command: cmd, values: vals }])
-      setCommand(null)
-      setSlotIndex(0)
-      setValues([])
-    })
+      setClauses((list) => [...list, { command: cmd, values: vals }]);
+      setCommand(null);
+      setSlotIndex(0);
+      setValues([]);
+    });
   }
 
   function applyAll() {
-    if (clauses.length === 0 || command) return
-    const message = clauses.map((c) => c.command.message(c.values)).join(" · ")
-    onApply?.(clauses.map((c) => ({ command: c.command, values: c.values })))
-    setRan({ message })
-    setLastRun(message)
-    clearTimeout(ranTimerRef.current)
-    ranTimerRef.current = window.setTimeout(() => setRan(null), 1600)
-    setClauses([])
-    setQuery("")
-    setActive(0)
+    if (clauses.length === 0 || command) return;
+    const message = clauses.map((c) => c.command.message(c.values)).join(" · ");
+    onApply?.(clauses.map((c) => ({ command: c.command, values: c.values })));
+    setRan({ message });
+    setLastRun(message);
+    clearTimeout(ranTimerRef.current);
+    ranTimerRef.current = window.setTimeout(() => setRan(null), 1600);
+    setClauses([]);
+    setQuery("");
+    setActive(0);
   }
 
   function clearAll() {
     if (command) {
       shift(-1, () => {
-        setCommand(null)
-        setSlotIndex(0)
-        setValues([])
-        setClauses([])
-      })
+        setCommand(null);
+        setSlotIndex(0);
+        setValues([]);
+        setClauses([]);
+      });
     } else {
-      setClauses([])
-      setQuery("")
-      setActive(0)
+      setClauses([]);
+      setQuery("");
+      setActive(0);
     }
   }
 
   function pick(item: CommandOption | Command) {
     if (!command) {
-      const cmd = item as Command
+      const cmd = item as Command;
       if (cmd.slots.length === 0) {
-        stageClause(cmd, [])
-        return
+        stageClause(cmd, []);
+        return;
       }
       shift(1, () => {
-        setCommand(cmd)
-        setSlotIndex(0)
-        setValues([])
-      })
+        setCommand(cmd);
+        setSlotIndex(0);
+        setValues([]);
+      });
     } else if (slotIndex + 1 < command.slots.length) {
       shift(1, () => {
-        setValues((list) => [...list, item as CommandOption])
-        setSlotIndex(slotIndex + 1)
-      })
+        setValues((list) => [...list, item as CommandOption]);
+        setSlotIndex(slotIndex + 1);
+      });
     } else {
-      stageClause(command, [...values, item as CommandOption])
+      stageClause(command, [...values, item as CommandOption]);
     }
   }
 
@@ -596,134 +596,138 @@ export default function CommandPalette({
     if (command) {
       if (slotIndex > 0) {
         shift(-1, () => {
-          setValues((list) => list.slice(0, -1))
-          setSlotIndex(slotIndex - 1)
-        })
+          setValues((list) => list.slice(0, -1));
+          setSlotIndex(slotIndex - 1);
+        });
       } else {
         shift(-1, () => {
-          setCommand(null)
-          setValues([])
-        })
+          setCommand(null);
+          setValues([]);
+        });
       }
     } else if (clauses.length > 0) {
-      const last = clauses[clauses.length - 1]
+      const last = clauses[clauses.length - 1];
       if (last.command.slots.length === 0) {
-        setClauses((list) => list.slice(0, -1))
-        setActive(0)
+        setClauses((list) => list.slice(0, -1));
+        setActive(0);
       } else {
         shift(-1, () => {
-          setClauses((list) => list.slice(0, -1))
-          setCommand(last.command)
-          setSlotIndex(last.command.slots.length - 1)
-          setValues(last.values.slice(0, -1))
-        })
+          setClauses((list) => list.slice(0, -1));
+          setCommand(last.command);
+          setSlotIndex(last.command.slots.length - 1);
+          setValues(last.values.slice(0, -1));
+        });
       }
     }
   }
 
   function editChip(groupIndex: number, chipIndex: number) {
-    const keep = clauses.slice(0, groupIndex)
-    const isLive = command && groupIndex === clauses.length
-    const cmd = isLive ? command! : clauses[groupIndex].command
-    const vals = isLive ? values : clauses[groupIndex].values
+    const keep = clauses.slice(0, groupIndex);
+    const isLive = command && groupIndex === clauses.length;
+    const cmd = isLive ? command! : clauses[groupIndex].command;
+    const vals = isLive ? values : clauses[groupIndex].values;
     if (chipIndex === 0) {
       if (!command) {
-        setClauses(keep)
-        setQuery("")
-        setActive(0)
+        setClauses(keep);
+        setQuery("");
+        setActive(0);
       } else {
         shift(-1, () => {
-          setClauses(keep)
-          setCommand(null)
-          setSlotIndex(0)
-          setValues([])
-        })
+          setClauses(keep);
+          setCommand(null);
+          setSlotIndex(0);
+          setValues([]);
+        });
       }
     } else {
       shift(-1, () => {
-        setClauses(keep)
-        setCommand(cmd)
-        setSlotIndex(chipIndex - 1)
-        setValues(vals.slice(0, chipIndex - 1))
-      })
+        setClauses(keep);
+        setCommand(cmd);
+        setSlotIndex(chipIndex - 1);
+        setValues(vals.slice(0, chipIndex - 1));
+      });
     }
   }
 
   function handleKeyDown(event: React.KeyboardEvent) {
     if (event.key === "ArrowDown") {
-      event.preventDefault()
+      event.preventDefault();
       if (matches.length)
-        setActive((i) => (Math.min(i, matches.length - 1) + 1) % matches.length)
+        setActive(
+          (i) => (Math.min(i, matches.length - 1) + 1) % matches.length
+        );
     } else if (event.key === "ArrowUp") {
-      event.preventDefault()
+      event.preventDefault();
       if (matches.length)
         setActive(
           (i) =>
             (Math.min(i, matches.length - 1) - 1 + matches.length) %
             matches.length
-        )
+        );
     } else if (event.key === "Enter") {
-      event.preventDefault()
-      if (event.metaKey || event.ctrlKey) applyAll()
+      event.preventDefault();
+      if (event.metaKey || event.ctrlKey) applyAll();
       else {
-        const hit = matches[activeSafe]
-        if (hit) pick(hit.item)
+        const hit = matches[activeSafe];
+        if (hit) pick(hit.item);
       }
     } else if (
       event.key === "Backspace" &&
       query === "" &&
       (command || clauses.length > 0)
     ) {
-      event.preventDefault()
-      popChip()
+      event.preventDefault();
+      popChip();
     } else if (event.key === "Escape") {
       if (query !== "") {
-        event.preventDefault()
-        setQuery("")
-        setActive(0)
+        event.preventDefault();
+        setQuery("");
+        setActive(0);
       } else if (command || clauses.length > 0) {
-        event.preventDefault()
-        popChip()
+        event.preventDefault();
+        popChip();
       }
     }
   }
 
   // The height:auto illusion - measure the live view; motion eases `height`.
   useLayoutEffect(() => {
-    const view = viewRef.current
-    if (!view) return undefined
-    const measure = () => setBodyH(view.offsetHeight)
-    measure()
+    const view = viewRef.current;
+    if (!view) return undefined;
+    const measure = () => setBodyH(view.offsetHeight);
+    measure();
     requestAnimationFrame(() => {
-      bodyFirstRef.current = false
-    })
+      bodyFirstRef.current = false;
+    });
     const observer =
-      typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null
-    observer?.observe(view)
-    return () => observer?.disconnect()
-  }, [viewKey, matches.length])
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(measure)
+        : null;
+    observer?.observe(view);
+    return () => observer?.disconnect();
+  }, [viewKey, matches.length]);
 
   // Keep the keyboard selection on screen inside the capped list.
   useEffect(() => {
-    const list = listRef.current
-    const node = list?.children[activeSafe] as HTMLElement | undefined
-    if (!list || !node) return
-    if (node.offsetTop < list.scrollTop) list.scrollTop = node.offsetTop
+    const list = listRef.current;
+    const node = list?.children[activeSafe] as HTMLElement | undefined;
+    if (!list || !node) return;
+    if (node.offsetTop < list.scrollTop) list.scrollTop = node.offsetTop;
     else if (
       node.offsetTop + node.offsetHeight >
       list.scrollTop + list.clientHeight
     ) {
-      list.scrollTop = node.offsetTop + node.offsetHeight - list.clientHeight
+      list.scrollTop = node.offsetTop + node.offsetHeight - list.clientHeight;
     }
-  }, [activeSafe, viewKey])
+  }, [activeSafe, viewKey]);
 
   useEffect(
     () => () => {
-      clearTimeout(leaveTimerRef.current)
-      clearTimeout(ranTimerRef.current)
+      clearTimeout(leaveTimerRef.current);
+      clearTimeout(ranTimerRef.current);
     },
     []
-  )
+  );
 
   useEffect(() => {
     onStateChange?.({
@@ -737,7 +741,7 @@ export default function CommandPalette({
       chips,
       height: bodyH == null ? null : Math.round(bodyH),
       lastRun,
-    })
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     command,
@@ -749,7 +753,7 @@ export default function CommandPalette({
     bodyH,
     lastRun,
     onStateChange,
-  ])
+  ]);
 
   function renderRows(
     rows: Row[],
@@ -775,9 +779,11 @@ export default function CommandPalette({
               : ""}
           </span>
         </div>
-      )
+      );
     }
-    const kind = ctx.command ? ctx.command.slots[ctx.slotIndex].kind : "command"
+    const kind = ctx.command
+      ? ctx.command.slots[ctx.slotIndex].kind
+      : "command";
     return (
       <ul
         role={live ? "listbox" : undefined}
@@ -793,7 +799,7 @@ export default function CommandPalette({
         ref={live ? listRef : undefined}
       >
         {rows.map((row, index) => {
-          const isCommand = "label" in row.item
+          const isCommand = "label" in row.item;
           return (
             <li
               key={labelOf(row.item)}
@@ -808,8 +814,8 @@ export default function CommandPalette({
               onMouseDown={
                 live
                   ? (event) => {
-                      event.preventDefault()
-                      pick(row.item)
+                      event.preventDefault();
+                      pick(row.item);
                     }
                   : undefined
               }
@@ -868,14 +874,14 @@ export default function CommandPalette({
                 </kbd>
               )}
             </li>
-          )
+          );
         })}
       </ul>
-    )
+    );
   }
 
   // Flat chip counter for the tail-dim preview (hover a chip → later chips dim).
-  let flat = -1
+  let flat = -1;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -902,8 +908,8 @@ export default function CommandPalette({
               <Fragment key={group.key}>
                 {groupIndex > 0 &&
                   (() => {
-                    flat += 1
-                    const myFlat = flat
+                    flat += 1;
+                    const myFlat = flat;
                     return (
                       <span
                         className="flex-none text-[0.6875rem] font-medium text-muted-foreground/70 transition-opacity duration-[240ms]"
@@ -916,14 +922,14 @@ export default function CommandPalette({
                       >
                         and
                       </span>
-                    )
+                    );
                   })()}
                 {group.chips.map((chip, chipIndex) => {
-                  flat += 1
-                  const myFlat = flat
+                  flat += 1;
+                  const myFlat = flat;
                   const isLast =
                     groupIndex === chipGroups.length - 1 &&
-                    chipIndex === group.chips.length - 1
+                    chipIndex === group.chips.length - 1;
                   return (
                     <span
                       className="inline-flex transition-opacity duration-[240ms]"
@@ -966,7 +972,7 @@ export default function CommandPalette({
                         {chip.label}
                       </motion.button>
                     </span>
-                  )
+                  );
                 })}
               </Fragment>
             ))}
@@ -990,8 +996,8 @@ export default function CommandPalette({
               spellCheck={false}
               autoComplete="off"
               onChange={(event) => {
-                setQuery(event.target.value)
-                setActive(0)
+                setQuery(event.target.value);
+                setActive(0);
               }}
               onKeyDown={handleKeyDown}
             />
@@ -1152,7 +1158,7 @@ export default function CommandPalette({
         )}
       </div>
     </MotionConfig>
-  )
+  );
 }
 
 function Svg({ children, size = 15 }: { children: ReactNode; size?: number }) {
@@ -1170,7 +1176,7 @@ function Svg({ children, size = 15 }: { children: ReactNode; size?: number }) {
     >
       {children}
     </svg>
-  )
+  );
 }
 function SearchIcon() {
   return (
@@ -1178,20 +1184,20 @@ function SearchIcon() {
       <circle cx="11" cy="11" r="8" />
       <path d="m21 21-4.3-4.3" />
     </Svg>
-  )
+  );
 }
 function CheckIcon() {
   return (
     <Svg size={13}>
       <path d="M20 6 9 17l-5-5" strokeWidth="2.5" />
     </Svg>
-  )
+  );
 }
 function XIcon() {
   return (
     <Svg size={13}>
       <path d="M18 6 6 18M6 6l12 12" strokeWidth="2.5" />
     </Svg>
-  )
+  );
 }
 ```

@@ -44,7 +44,7 @@ import {
   MenuSubPopup,
   MenuSubTrigger,
   MenuTrigger,
-} from "@/components/ui/menu"
+} from "@/components/ui/menu";
 ```
 
 ## Minimal pattern

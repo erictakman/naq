@@ -1,16 +1,16 @@
-"use client"
+"use client";
 
-import { DayPicker } from "@daypicker/react"
+import { DayPicker } from "@daypicker/react";
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
   ChevronsUpDownIcon,
-} from "lucide-react"
-import type * as React from "react"
-import { cn } from "@/lib/utils"
+} from "lucide-react";
+import type * as React from "react";
+import { cn } from "@/lib/utils";
 
 const buttonClassNames =
-  "relative flex size-(--cell-size) text-base sm:text-sm items-center justify-center rounded-lg text-foreground not-in-data-selected:hover:bg-accent disabled:pointer-events-none disabled:opacity-64 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0"
+  "relative flex size-(--cell-size) text-base sm:text-sm items-center justify-center rounded-lg text-foreground not-in-data-selected:hover:bg-accent disabled:pointer-events-none disabled:opacity-64 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0";
 
 export function Calendar({
   className,
@@ -52,22 +52,23 @@ export function Calendar({
       "size-(--cell-size) p-0 text-xs font-medium text-muted-foreground/72",
     weekday:
       "size-(--cell-size) p-0 text-xs font-medium text-muted-foreground/72",
-  }
+  };
   const mergedClassNames: typeof defaultClassNames = Object.keys(
     defaultClassNames
   ).reduce(
     (acc, key) => {
-      const userClass = classNames?.[key as keyof typeof classNames]
-      const baseClass = defaultClassNames[key as keyof typeof defaultClassNames]
+      const userClass = classNames?.[key as keyof typeof classNames];
+      const baseClass =
+        defaultClassNames[key as keyof typeof defaultClassNames];
 
       acc[key as keyof typeof defaultClassNames] = userClass
         ? cn(baseClass, userClass)
-        : baseClass
+        : baseClass;
 
-      return acc
+      return acc;
     },
     { ...defaultClassNames } as typeof defaultClassNames
-  )
+  );
 
   const defaultComponents = {
     Chevron: ({
@@ -75,8 +76,8 @@ export function Calendar({
       orientation,
       ...props
     }: {
-      className?: string
-      orientation?: "left" | "right" | "up" | "down"
+      className?: string;
+      orientation?: "left" | "right" | "up" | "down";
     }): React.ReactElement => {
       if (orientation === "left") {
         return (
@@ -85,7 +86,7 @@ export function Calendar({
             {...props}
             aria-hidden="true"
           />
-        )
+        );
       }
 
       if (orientation === "right") {
@@ -95,7 +96,7 @@ export function Calendar({
             {...props}
             aria-hidden="true"
           />
-        )
+        );
       }
 
       return (
@@ -104,14 +105,14 @@ export function Calendar({
           {...props}
           aria-hidden="true"
         />
-      )
+      );
     },
-  }
+  };
 
   const mergedComponents = {
     ...defaultComponents,
     ...userComponents,
-  }
+  };
 
   const dayPickerProps = {
     className: cn(
@@ -128,11 +129,11 @@ export function Calendar({
     mode,
     showOutsideDays,
     ...props,
-  }
+  };
 
   return (
     <DayPicker
       {...(dayPickerProps as React.ComponentProps<typeof DayPicker>)}
     />
-  )
+  );
 }

@@ -40,7 +40,7 @@ import {
   ComboboxSeparator,
   ComboboxValue,
   useComboboxFilter,
-} from "@/components/ui/combobox"
+} from "@/components/ui/combobox";
 ```
 
 ## Minimal pattern

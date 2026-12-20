@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
-import type React from "react"
-import { cn } from "@/lib/utils"
+import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
+import type React from "react";
+import { cn } from "@/lib/utils";
 
 export function Avatar({
   className,
@@ -17,7 +17,7 @@ export function Avatar({
       data-slot="avatar"
       {...props}
     />
-  )
+  );
 }
 
 export function AvatarImage({
@@ -30,7 +30,7 @@ export function AvatarImage({
       data-slot="avatar-image"
       {...props}
     />
-  )
+  );
 }
 
 export function AvatarFallback({
@@ -46,7 +46,7 @@ export function AvatarFallback({
       data-slot="avatar-fallback"
       {...props}
     />
-  )
+  );
 }
 
-export { AvatarPrimitive }
+export { AvatarPrimitive };

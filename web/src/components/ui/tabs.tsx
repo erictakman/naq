@@ -1,19 +1,19 @@
-"use client"
+"use client";
 
-import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
-import * as React from "react"
+import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
+import * as React from "react";
 import {
   type SegmentedControlSize,
   segmentedControlItemLayoutClassName,
   segmentedControlItemSizeClassNames,
-} from "@/lib/segmented-control"
-import { cn } from "@/lib/utils"
+} from "@/lib/segmented-control";
+import { cn } from "@/lib/utils";
 
-type TabsVariant = "default" | "underline"
-type TabsSize = SegmentedControlSize
+type TabsVariant = "default" | "underline";
+type TabsSize = SegmentedControlSize;
 
 const TabsListContext: React.Context<TabsSize> =
-  React.createContext<TabsSize>("default")
+  React.createContext<TabsSize>("default");
 
 export function Tabs({
   className,
@@ -28,7 +28,7 @@ export function Tabs({
       data-slot="tabs"
       {...props}
     />
-  )
+  );
 }
 
 export function TabsList({
@@ -38,8 +38,8 @@ export function TabsList({
   children,
   ...props
 }: TabsPrimitive.List.Props & {
-  size?: TabsSize
-  variant?: TabsVariant
+  size?: TabsSize;
+  variant?: TabsVariant;
 }): React.ReactElement {
   return (
     <TabsPrimitive.List
@@ -68,7 +68,7 @@ export function TabsList({
         data-slot="tab-indicator"
       />
     </TabsPrimitive.List>
-  )
+  );
 }
 
 export function TabsTab({
@@ -76,10 +76,10 @@ export function TabsTab({
   size,
   ...props
 }: TabsPrimitive.Tab.Props & {
-  size?: TabsSize
+  size?: TabsSize;
 }): React.ReactElement {
-  const contextSize: TabsSize = React.useContext(TabsListContext)
-  const resolvedSize: TabsSize = size ?? contextSize
+  const contextSize: TabsSize = React.useContext(TabsListContext);
+  const resolvedSize: TabsSize = size ?? contextSize;
 
   return (
     <TabsPrimitive.Tab
@@ -93,7 +93,7 @@ export function TabsTab({
       data-slot="tabs-tab"
       {...props}
     />
-  )
+  );
 }
 
 export function TabsPanel({
@@ -106,7 +106,7 @@ export function TabsPanel({
       data-slot="tabs-content"
       {...props}
     />
-  )
+  );
 }
 
 export {
@@ -115,4 +115,4 @@ export {
   TabsPanel as TabsContent,
   type TabsSize,
   type TabsVariant,
-}
+};

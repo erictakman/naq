@@ -31,7 +31,7 @@ import {
   AlertAction,
   AlertDescription,
   AlertTitle,
-} from "@/components/ui/alert"
+} from "@/components/ui/alert";
 ```
 
 ## Minimal pattern

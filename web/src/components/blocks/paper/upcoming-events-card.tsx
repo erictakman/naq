@@ -1,17 +1,17 @@
-import { CalendarDays } from "lucide-react"
-import { useId } from "react"
-import type React from "react"
+import { CalendarDays } from "lucide-react";
+import { useId } from "react";
+import type React from "react";
 
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
-import { formatDayMonth, type UpcomingEvent } from "@/lib/paper"
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { formatDayMonth, type UpcomingEvent } from "@/lib/paper";
 
 type UpcomingEventsCardProps = {
-  events: UpcomingEvent[]
-  audience: string
-  bookingHref: string
-  className?: string
-}
+  events: UpcomingEvent[];
+  audience: string;
+  bookingHref: string;
+  className?: string;
+};
 
 /**
  * Events from Manager surfaced on Paper. The gradient frame is a 1px padded
@@ -23,7 +23,7 @@ export function UpcomingEventsCard({
   bookingHref,
   className,
 }: UpcomingEventsCardProps): React.ReactElement {
-  const headingId = useId()
+  const headingId = useId();
 
   return (
     <section
@@ -93,5 +93,5 @@ export function UpcomingEventsCard({
         </footer>
       </div>
     </section>
-  )
+  );
 }

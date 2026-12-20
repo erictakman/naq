@@ -1,22 +1,39 @@
-"use client"
+"use client";
 
-import type { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
-import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group"
-import type { VariantProps } from "class-variance-authority"
-import * as React from "react"
-import { cn } from "@/lib/utils"
-import { Separator } from "@/components/ui/separator"
-import {
-  Toggle as ToggleComponent,
-  type toggleVariants,
-} from "@/components/ui/toggle"
+import type { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
+import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group";
+import type { VariantProps } from "class-variance-authority";
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { Separator } from "@/components/ui/separator";
+import { Toggle as ToggleComponent } from "@/components/ui/toggle";
+import type { toggleVariants } from "@/components/ui/toggle-variants";
 
-export const ToggleGroupContext: React.Context<
-  VariantProps<typeof toggleVariants>
-> = React.createContext<VariantProps<typeof toggleVariants>>({
-  size: "default",
-  variant: "default",
-})
+const ToggleGroupContext: React.Context<VariantProps<typeof toggleVariants>> =
+  React.createContext<VariantProps<typeof toggleVariants>>({
+    size: "default",
+    variant: "default",
+  });
+
+type ToggleGroupVariant = VariantProps<typeof toggleVariants>["variant"];
+type ToggleGroupOrientation = ToggleGroupPrimitive.Props["orientation"];
+
+// Outline groups join their items into one segmented control, so the inner
+// corners and borders between neighbours are removed.
+function groupLayoutClassName(
+  variant: ToggleGroupVariant,
+  orientation: ToggleGroupOrientation
+): string {
+  if (variant === "default") {
+    return "gap-0.5";
+  }
+
+  if (orientation === "horizontal") {
+    return "*:not-first:rounded-s-none *:not-first:border-s-0 *:not-last:rounded-e-none *:not-last:border-e-0 *:not-first:before:rounded-s-none *:not-last:before:rounded-e-none *:not-first:not-data-[slot=separator]:before:-start-[0.5px] *:not-last:not-data-[slot=separator]:before:-end-[0.5px]";
+  }
+
+  return "flex-col *:not-first:rounded-t-none *:not-first:border-t-0 *:not-last:rounded-b-none *:not-last:border-b-0 *:not-first:before:rounded-t-none *:not-last:before:rounded-b-none *:not-first:not-data-[slot=separator]:before:-top-[0.5px] *:not-last:not-data-[slot=separator]:before:-bottom-[0.5px] *:data-[slot=toggle]:not-last:before:hidden dark:*:first:before:block dark:*:last:before:hidden";
+}
 
 export function ToggleGroup({
   className,
@@ -34,11 +51,7 @@ export function ToggleGroup({
         orientation === "horizontal"
           ? "*:pointer-coarse:after:min-w-auto"
           : "*:pointer-coarse:after:min-h-auto",
-        variant === "default"
-          ? "gap-0.5"
-          : orientation === "horizontal"
-            ? "*:not-first:rounded-s-none *:not-first:border-s-0 *:not-last:rounded-e-none *:not-last:border-e-0 *:not-first:before:rounded-s-none *:not-last:before:rounded-e-none *:not-first:not-data-[slot=separator]:before:-start-[0.5px] *:not-last:not-data-[slot=separator]:before:-end-[0.5px]"
-            : "flex-col *:not-first:rounded-t-none *:not-first:border-t-0 *:not-last:rounded-b-none *:not-last:border-b-0 *:not-first:before:rounded-t-none *:not-last:before:rounded-b-none *:not-first:not-data-[slot=separator]:before:-top-[0.5px] *:not-last:not-data-[slot=separator]:before:-bottom-[0.5px] *:data-[slot=toggle]:not-last:before:hidden dark:*:first:before:block dark:*:last:before:hidden",
+        groupLayoutClassName(variant, orientation),
         className
       )}
       data-size={size}
@@ -51,7 +64,7 @@ export function ToggleGroup({
         {children}
       </ToggleGroupContext.Provider>
     </ToggleGroupPrimitive>
-  )
+  );
 }
 
 export function ToggleGroupItem({
@@ -62,10 +75,10 @@ export function ToggleGroupItem({
   ...props
 }: TogglePrimitive.Props &
   VariantProps<typeof toggleVariants>): React.ReactElement {
-  const context = React.useContext(ToggleGroupContext)
+  const context = React.useContext(ToggleGroupContext);
 
-  const resolvedVariant = context.variant || variant
-  const resolvedSize = context.size || size
+  const resolvedVariant = context.variant || variant;
+  const resolvedSize = context.size || size;
 
   return (
     <ToggleComponent
@@ -78,7 +91,7 @@ export function ToggleGroupItem({
     >
       {children}
     </ToggleComponent>
-  )
+  );
 }
 
 export function ToggleGroupSeparator({
@@ -86,7 +99,7 @@ export function ToggleGroupSeparator({
   orientation = "vertical",
   ...props
 }: {
-  className?: string
+  className?: string;
 } & React.ComponentProps<typeof Separator>): React.ReactElement {
   return (
     <Separator
@@ -97,7 +110,7 @@ export function ToggleGroupSeparator({
       orientation={orientation}
       {...props}
     />
-  )
+  );
 }
 
-export { ToggleGroupPrimitive }
+export { ToggleGroupPrimitive };

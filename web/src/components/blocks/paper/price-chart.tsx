@@ -1,52 +1,54 @@
-import { useEffect, useId, useRef, useState } from "react"
-import type React from "react"
+import { useEffect, useId, useRef, useState } from "react";
+import type React from "react";
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 import {
   type ClosingPrice,
   formatDayMonth,
   formatLongDate,
   formatMoney,
-} from "@/lib/paper"
+} from "@/lib/paper";
 
 type PriceChartProps = {
-  prices: ClosingPrice[]
-  currency: string
-  label: string
-  className?: string
-}
+  prices: ClosingPrice[];
+  currency: string;
+  label: string;
+  className?: string;
+};
 
 // The viewBox is kept equal to the rendered size in CSS pixels (measured
 // with a ResizeObserver), so 11px labels stay 11px on a phone instead of
 // shrinking with a scaled-down drawing.
-const height = 240
-const padding = { top: 16, right: 48, bottom: 28, left: 8 }
-const plotHeight = height - padding.top - padding.bottom
+const height = 240;
+const padding = { top: 16, right: 48, bottom: 28, left: 8 };
+const plotHeight = height - padding.top - padding.bottom;
 
 function useElementWidth(fallback: number) {
-  const elementReference = useRef<HTMLDivElement>(null)
-  const [elementWidth, setElementWidth] = useState(fallback)
+  const elementReference = useRef<HTMLDivElement>(null);
+  const [elementWidth, setElementWidth] = useState(fallback);
 
   useEffect(() => {
-    const element = elementReference.current
-    if (!element || typeof ResizeObserver === "undefined") return
+    const element = elementReference.current;
+    if (!element || typeof ResizeObserver === "undefined") {
+      return;
+    }
     const observer = new ResizeObserver(([entry]) => {
-      setElementWidth(Math.round(entry.contentRect.width))
-    })
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [])
+      setElementWidth(Math.round(entry.contentRect.width));
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
-  return [elementReference, elementWidth] as const
+  return [elementReference, elementWidth] as const;
 }
 
 function niceTicks(minimum: number, maximum: number, count: number): number[] {
-  const step = Math.ceil((maximum - minimum) / count / 5) * 5
-  const start = Math.floor(minimum / step) * step
+  const step = Math.ceil((maximum - minimum) / count / 5) * 5;
+  const start = Math.floor(minimum / step) * step;
   return Array.from(
     { length: count + 2 },
     (_, index) => start + index * step
-  ).filter((tick) => tick <= maximum + step)
+  ).filter((tick) => tick <= maximum + step);
 }
 
 /**
@@ -60,40 +62,40 @@ export function PriceChart({
   label,
   className,
 }: PriceChartProps): React.ReactElement {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null)
-  const gradientId = useId()
-  const [containerReference, width] = useElementWidth(640)
-  const plotWidth = width - padding.left - padding.right
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const gradientId = useId();
+  const [containerReference, width] = useElementWidth(640);
+  const plotWidth = width - padding.left - padding.right;
 
-  const closes = prices.map((price) => price.close)
-  const ticks = niceTicks(Math.min(...closes), Math.max(...closes), 3)
-  const lowest = ticks[0]
-  const highest = ticks.at(-1) ?? lowest + 1
+  const closes = prices.map((price) => price.close);
+  const ticks = niceTicks(Math.min(...closes), Math.max(...closes), 3);
+  const lowest = ticks[0];
+  const highest = ticks.at(-1) ?? lowest + 1;
 
   const xFor = (index: number) =>
-    padding.left + (index / Math.max(1, prices.length - 1)) * plotWidth
+    padding.left + (index / Math.max(1, prices.length - 1)) * plotWidth;
   const yFor = (close: number) =>
-    padding.top + (1 - (close - lowest) / (highest - lowest)) * plotHeight
+    padding.top + (1 - (close - lowest) / (highest - lowest)) * plotHeight;
 
   const linePath = prices
     .map(
       (price, index) =>
         `${index === 0 ? "M" : "L"}${xFor(index)},${yFor(price.close)}`
     )
-    .join(" ")
-  const baseline = padding.top + plotHeight
-  const areaPath = `${linePath} L${xFor(prices.length - 1)},${baseline} L${xFor(0)},${baseline} Z`
+    .join(" ");
+  const baseline = padding.top + plotHeight;
+  const areaPath = `${linePath} L${xFor(prices.length - 1)},${baseline} L${xFor(0)},${baseline} Z`;
 
-  const first = prices[0]
-  const last = prices.at(-1) ?? first
-  const active = activeIndex === null ? null : prices[activeIndex]
+  const first = prices[0];
+  const last = prices.at(-1) ?? first;
+  const active = activeIndex === null ? null : prices[activeIndex];
 
   function handlePointerMove(event: React.PointerEvent<SVGSVGElement>) {
-    const bounds = event.currentTarget.getBoundingClientRect()
-    const x = ((event.clientX - bounds.left) / bounds.width) * width
-    const ratio = (x - padding.left) / plotWidth
-    const index = Math.round(ratio * (prices.length - 1))
-    setActiveIndex(Math.min(prices.length - 1, Math.max(0, index)))
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = ((event.clientX - bounds.left) / bounds.width) * width;
+    const ratio = (x - padding.left) / plotWidth;
+    const index = Math.round(ratio * (prices.length - 1));
+    setActiveIndex(Math.min(prices.length - 1, Math.max(0, index)));
   }
 
   return (
@@ -143,13 +145,7 @@ export function PriceChart({
                 key={index}
                 x={xFor(index)}
                 y={height - 8}
-                textAnchor={
-                  index === 0
-                    ? "start"
-                    : index === prices.length - 1
-                      ? "end"
-                      : "middle"
-                }
+                textAnchor={labelAnchor(index, prices.length)}
                 className="fill-muted-foreground text-[11px]"
               >
                 {formatDayMonth(prices[index].date)}
@@ -245,5 +241,18 @@ export function PriceChart({
         </details>
       </figcaption>
     </figure>
-  )
+  );
+}
+
+// The first and last date labels hug the chart edges so they are not clipped.
+function labelAnchor(index: number, count: number): "start" | "middle" | "end" {
+  if (index === 0) {
+    return "start";
+  }
+
+  if (index === count - 1) {
+    return "end";
+  }
+
+  return "middle";
 }

@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import { Slider as SliderPrimitive } from "@base-ui/react/slider"
-import * as React from "react"
-import { cn } from "@/lib/utils"
+import { Slider as SliderPrimitive } from "@base-ui/react/slider";
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
 export function Slider({
   className,
@@ -14,14 +14,17 @@ export function Slider({
   ...props
 }: SliderPrimitive.Root.Props): React.ReactElement {
   const _values = React.useMemo(() => {
-    if (value !== undefined) {
-      return Array.isArray(value) ? value : [value]
+    const source = value ?? defaultValue;
+    if (source === undefined) {
+      return [min];
     }
-    if (defaultValue !== undefined) {
-      return Array.isArray(defaultValue) ? defaultValue : [defaultValue]
+
+    if (Array.isArray(source)) {
+      return source;
     }
-    return [min]
-  }, [value, defaultValue, min])
+
+    return [source];
+  }, [value, defaultValue, min]);
 
   return (
     <SliderPrimitive.Root
@@ -57,7 +60,7 @@ export function Slider({
         </SliderPrimitive.Track>
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>
-  )
+  );
 }
 
 export function SliderValue({
@@ -70,7 +73,7 @@ export function SliderValue({
       data-slot="slider-value"
       {...props}
     />
-  )
+  );
 }
 
-export { SliderPrimitive }
+export { SliderPrimitive };

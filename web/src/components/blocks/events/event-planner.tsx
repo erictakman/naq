@@ -1,47 +1,47 @@
-"use client"
+"use client";
 
-import * as React from "react"
+import * as React from "react";
 import {
   IconMapPin,
   IconCalendarWeekFilled,
   IconUser,
-} from "@tabler/icons-react"
+} from "@tabler/icons-react";
 
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardDescription,
   CardHeader,
   CardPanel,
   CardTitle,
-} from "@/components/ui/card"
-import { EventDetailsDialog } from "@/components/blocks/events/event-details-dialog"
-import { FloatingNav } from "@/components/blocks/events/floating-nav"
-import { Empty, EmptyDescription, EmptyTitle } from "@/components/ui/empty"
+} from "@/components/ui/card";
+import { EventDetailsDialog } from "@/components/blocks/events/event-details-dialog";
+import { FloatingNav } from "@/components/blocks/events/floating-nav";
+import { Empty, EmptyDescription, EmptyTitle } from "@/components/ui/empty";
 import {
   RadioGroupPrimitive,
   RadioPrimitive,
-} from "@/components/ui/radio-group"
+} from "@/components/ui/radio-group";
 import {
   segmentedControlItemVariants,
   segmentedControlRootClassName,
-} from "@/lib/segmented-control"
+} from "@/lib/segmented-control";
 import {
   type EventItem,
   type EventStatus,
   formatEventDate,
   formatEventTimeRange,
   initialEvents,
-} from "@/lib/events"
+} from "@/lib/events";
 
-export type StatusFilter = "All" | EventStatus
+export type StatusFilter = "All" | EventStatus;
 
 const statusFilters: { value: StatusFilter; label: string }[] = [
   { value: "All", label: "All" },
   { value: "Scheduled", label: "Scheduled" },
   { value: "In progress", label: "In progress" },
   { value: "Done", label: "Done" },
-]
+];
 
 const statusBadgeVariant: Record<
   EventStatus,
@@ -50,14 +50,14 @@ const statusBadgeVariant: Record<
   Scheduled: "info",
   "In progress": "warning",
   Done: "success",
-}
+};
 
 function StatusSegmentedFilter({
   value,
   onChange,
 }: {
-  value: StatusFilter
-  onChange: (value: StatusFilter) => void
+  value: StatusFilter;
+  onChange: (value: StatusFilter) => void;
 }): React.ReactElement {
   return (
     <RadioGroupPrimitive
@@ -76,7 +76,7 @@ function StatusSegmentedFilter({
         </RadioPrimitive.Root>
       ))}
     </RadioGroupPrimitive>
-  )
+  );
 }
 
 export function EventPlanner({
@@ -87,39 +87,39 @@ export function EventPlanner({
   selectedEventId,
   onSelectedEventIdChange,
 }: {
-  query: string
-  onQueryChange: (query: string) => void
-  statusFilter: StatusFilter
-  onStatusFilterChange: (status: StatusFilter) => void
-  selectedEventId: string | null
-  onSelectedEventIdChange: (id: string | null) => void
+  query: string;
+  onQueryChange: (query: string) => void;
+  statusFilter: StatusFilter;
+  onStatusFilterChange: (status: StatusFilter) => void;
+  selectedEventId: string | null;
+  onSelectedEventIdChange: (id: string | null) => void;
 }): React.ReactElement {
-  const [events, setEvents] = React.useState<EventItem[]>(initialEvents)
+  const [events, setEvents] = React.useState<EventItem[]>(initialEvents);
 
   const selectedEvent =
-    events.find((event) => event.id === selectedEventId) ?? null
+    events.find((event) => event.id === selectedEventId) ?? null;
 
   const filteredEvents = React.useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase()
+    const normalizedQuery = query.trim().toLowerCase();
 
     return events.filter((event) => {
       const matchesStatus =
-        statusFilter === "All" || event.status === statusFilter
+        statusFilter === "All" || event.status === statusFilter;
       const matchesQuery =
         normalizedQuery === "" ||
         [event.title, event.account, event.contact, event.location]
           .join(" ")
           .toLowerCase()
-          .includes(normalizedQuery)
+          .includes(normalizedQuery);
 
-      return matchesStatus && matchesQuery
-    })
-  }, [events, query, statusFilter])
+      return matchesStatus && matchesQuery;
+    });
+  }, [events, query, statusFilter]);
 
   function handleCreate(event: EventItem) {
     setEvents((current) =>
       [...current, event].sort((a, b) => a.start.localeCompare(b.start))
-    )
+    );
   }
 
   function handleUpdate(updated: EventItem) {
@@ -127,11 +127,11 @@ export function EventPlanner({
       current
         .map((event) => (event.id === updated.id ? updated : event))
         .sort((a, b) => a.start.localeCompare(b.start))
-    )
+    );
   }
 
   function handleDelete(id: string) {
-    setEvents((current) => current.filter((event) => event.id !== id))
+    setEvents((current) => current.filter((event) => event.id !== id));
   }
 
   return (
@@ -173,8 +173,8 @@ export function EventPlanner({
                 onClick={() => onSelectedEventIdChange(event.id)}
                 onKeyDown={(keyEvent) => {
                   if (keyEvent.key === "Enter" || keyEvent.key === " ") {
-                    keyEvent.preventDefault()
-                    onSelectedEventIdChange(event.id)
+                    keyEvent.preventDefault();
+                    onSelectedEventIdChange(event.id);
                   }
                 }}
                 role="button"
@@ -233,7 +233,9 @@ export function EventPlanner({
         event={selectedEvent}
         onDelete={handleDelete}
         onOpenChange={(nextOpen) => {
-          if (!nextOpen) onSelectedEventIdChange(null)
+          if (!nextOpen) {
+            onSelectedEventIdChange(null);
+          }
         }}
         onSave={handleUpdate}
         open={selectedEvent !== null}
@@ -245,5 +247,5 @@ export function EventPlanner({
         query={query}
       />
     </Card>
-  )
+  );
 }

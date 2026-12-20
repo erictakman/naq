@@ -47,8 +47,8 @@ coss components use three CSS custom properties for typography:
 **Manual / custom font setup:** When using `next/font`, the `variable` option must match coss expectations exactly:
 
 ```tsx
-const inter = Inter({ variable: "--font-sans", subsets: ["latin"] })
-const geistMono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"] })
+const inter = Inter({ variable: "--font-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"] });
 ```
 
 When sans and heading share one family, only `--font-sans` needs to be set — the theme aliases `--font-heading` to it (`--font-heading: var(--font-sans)`). For a separate heading font, wire `--font-heading` in your layout and set `--font-heading: var(--font-heading)` in `@theme inline`.

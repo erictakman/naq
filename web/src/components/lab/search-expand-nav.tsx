@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import {
   useEffect,
@@ -9,10 +9,10 @@ import {
   type FormEvent,
   type ReactNode,
   type RefObject,
-} from "react"
-import { MotionConfig, motion } from "motion/react"
-import { PlusIcon } from "lucide-react"
-import { Kbd } from "../ui/kbd"
+} from "react";
+import { MotionConfig, motion } from "motion/react";
+import { PlusIcon } from "lucide-react";
+import { Kbd } from "../ui/kbd";
 
 // Search-expand navigation bar - a two-stage morph disclosure.
 //
@@ -47,26 +47,26 @@ import { Kbd } from "../ui/kbd"
 // controlled (query/onQueryChange). Animation via motion/react; honours
 // prefers-reduced-motion. Requires the lab-theme tokens. Fully Tailwind.
 
-const MORPH_MS = 400
-const GROW_MS = 420
-const EASE = [0.22, 1, 0.36, 1] as const
-const SLIDE_EASE = [0.76, 0, 0.24, 1] as const // icon crossing: symmetric, smooth
-const MORPH = { duration: 0.4, ease: EASE } as const
-const GROW = { duration: 0.44, ease: EASE } as const
-const MAX_RECENT = 5
+const MORPH_MS = 400;
+const GROW_MS = 420;
+const EASE = [0.22, 1, 0.36, 1] as const;
+const SLIDE_EASE = [0.76, 0, 0.24, 1] as const; // icon crossing: symmetric, smooth
+const MORPH = { duration: 0.4, ease: EASE } as const;
+const GROW = { duration: 0.44, ease: EASE } as const;
+const MAX_RECENT = 5;
 
 // Resting chrome fade: out with a small drift + blur, back in clean.
-const CHROME_SHOWN = { opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }
-const CHROME_HIDDEN = { opacity: 0, x: -6.4, scale: 0.96, filter: "blur(3px)" }
+const CHROME_SHOWN = { opacity: 1, x: 0, scale: 1, filter: "blur(0px)" };
+const CHROME_HIDDEN = { opacity: 0, x: -6.4, scale: 0.96, filter: "blur(3px)" };
 
 function isTypingTarget(target: EventTarget | null): boolean {
-  const element = target as HTMLElement | null
+  const element = target as HTMLElement | null;
   return (
     !!element &&
     (element.tagName === "INPUT" ||
       element.tagName === "TEXTAREA" ||
       element.isContentEditable)
-  )
+  );
 }
 
 export default function SearchExpandNav({
@@ -82,51 +82,53 @@ export default function SearchExpandNav({
   createButtonRef,
 }: {
   /** Seeds the recent panel until the user has searched for something. */
-  suggestions?: string[]
-  effect?: "travel" | "flip"
-  inspect?: boolean
+  suggestions?: string[];
+  effect?: "travel" | "flip";
+  inspect?: boolean;
   /** Controlled field text. Omit it and the bar keeps its own. */
-  query?: string
-  onQueryChange?: (value: string) => void
+  query?: string;
+  onQueryChange?: (value: string) => void;
   /** Runs on submit and on picking a recent search. */
-  onSearch?: (value: string) => void
-  createOpen?: boolean
+  onSearch?: (value: string) => void;
+  createOpen?: boolean;
   /** Opens the create flow - and closes it again, since the button stays live
    *  in front of it. */
-  toggleCreate?: () => void
+  toggleCreate?: () => void;
   /** Fires just before the field opens, so an owner can stand the create flow
    *  down first: the search asked for the keyboard and wins. */
-  onSearchOpen?: () => void
-  createButtonRef?: RefObject<HTMLButtonElement | null>
+  onSearchOpen?: () => void;
+  createButtonRef?: RefObject<HTMLButtonElement | null>;
 }) {
-  const [open, setOpen] = useState(false)
-  const [expanded, setExpanded] = useState(false)
-  const [travelX, setTravelX] = useState(0)
-  const [recent, setRecent] = useState<string[]>([])
-  const [ownQuery, setOwnQuery] = useState("")
+  const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [travelX, setTravelX] = useState(0);
+  const [recent, setRecent] = useState<string[]>([]);
+  const [ownQuery, setOwnQuery] = useState("");
 
-  const controlled = query !== undefined
-  const value = controlled ? query : ownQuery
+  const controlled = query !== undefined;
+  const value = controlled ? query : ownQuery;
 
-  const rootRef = useRef<HTMLDivElement>(null)
-  const rowRef = useRef<HTMLDivElement>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
-  const searchBtnRef = useRef<HTMLButtonElement>(null)
-  const valueRef = useRef(value)
-  const timerRef = useRef<number | null>(null)
-  const panelId = useId()
+  const rootRef = useRef<HTMLDivElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const searchBtnRef = useRef<HTMLButtonElement>(null);
+  const valueRef = useRef(value);
+  const timerRef = useRef<number | null>(null);
+  const panelId = useId();
 
   const reduced = () =>
     typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
-    valueRef.current = value
-  }, [value])
+    valueRef.current = value;
+  }, [value]);
 
   function setValue(next: string) {
-    if (!controlled) setOwnQuery(next)
-    onQueryChange?.(next)
+    if (!controlled) {
+      setOwnQuery(next);
+    }
+    onQueryChange?.(next);
   }
 
   // The travel distance: the bar's left padding - where the field's leading
@@ -135,149 +137,179 @@ export default function SearchExpandNav({
   // container-query sizing kicks in.
   useLayoutEffect(() => {
     const measure = () => {
-      const btn = searchBtnRef.current
-      const row = rowRef.current
-      if (!btn || !row) return
-      const pad = Number.parseFloat(getComputedStyle(row).paddingLeft) || 0
-      setTravelX(pad - btn.offsetLeft)
-    }
-    measure()
+      const btn = searchBtnRef.current;
+      const row = rowRef.current;
+      if (!btn || !row) {
+        return;
+      }
+      const pad = Number.parseFloat(getComputedStyle(row).paddingLeft) || 0;
+      setTravelX(pad - btn.offsetLeft);
+    };
+    measure();
     const observer =
-      typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null
-    if (rootRef.current) observer?.observe(rootRef.current)
-    return () => observer?.disconnect()
-  }, [open])
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(measure)
+        : null;
+    if (rootRef.current) {
+      observer?.observe(rootRef.current);
+    }
+    return () => observer?.disconnect();
+  }, [open]);
 
   function clearTimer() {
     if (timerRef.current) {
-      clearTimeout(timerRef.current)
-      timerRef.current = null
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
   }
 
   function openSearch() {
-    clearTimer()
+    clearTimer();
     // Both the field and the create palette want the keyboard. Say so before
     // flipping `open`, so the two state changes land in one render and the
     // "create took over, fold the field" effect below never sees a reason to
     // roll the morph straight back.
-    onSearchOpen?.()
-    setOpen(true)
-    if (reduced()) setExpanded(true)
-    else timerRef.current = window.setTimeout(() => setExpanded(true), MORPH_MS)
+    onSearchOpen?.();
+    setOpen(true);
+    if (reduced()) {
+      setExpanded(true);
+    } else {
+      timerRef.current = window.setTimeout(() => setExpanded(true), MORPH_MS);
+    }
   }
 
   // Fold the card back into a bar. Whoever calls this has already decided what
   // happens to the text.
   function collapse(refocus: boolean) {
-    clearTimer()
-    setExpanded(false)
+    clearTimer();
+    setExpanded(false);
     const settle = () => {
-      setOpen(false)
-      if (refocus) searchBtnRef.current?.focus()
+      setOpen(false);
+      if (refocus) {
+        searchBtnRef.current?.focus();
+      }
+    };
+    if (reduced()) {
+      settle();
+    } else {
+      timerRef.current = window.setTimeout(settle, GROW_MS);
     }
-    if (reduced()) settle()
-    else timerRef.current = window.setTimeout(settle, GROW_MS)
   }
 
   // Keep the term: the page stays filtered and the bar shows it as a chip.
   // `text` is passed explicitly when it hasn't landed in state yet.
   function commitSearch(text: string = valueRef.current, refocus = true) {
-    const trimmed = text.trim()
+    const trimmed = text.trim();
     if (trimmed) {
-      setValue(trimmed)
+      setValue(trimmed);
       setRecent((list) =>
         [trimmed, ...list.filter((entry) => entry !== trimmed)].slice(
           0,
           MAX_RECENT
         )
-      )
-      onSearch?.(trimmed)
+      );
+      onSearch?.(trimmed);
     } else if (text) {
-      setValue("")
+      setValue("");
     }
-    collapse(refocus)
+    collapse(refocus);
   }
 
   // Drop the term: the page goes back to unfiltered.
   function cancelSearch() {
-    setValue("")
-    collapse(true)
+    setValue("");
+    collapse(true);
   }
 
   // Wipe the filter without touching the bar's open/closed state - the chip's
   // ✕ unmounts itself here, so hand focus somewhere that survives.
   function clearSearch() {
-    setValue("")
-    if (open) inputRef.current?.focus()
-    else searchBtnRef.current?.focus()
+    setValue("");
+    if (open) {
+      inputRef.current?.focus();
+    } else {
+      searchBtnRef.current?.focus();
+    }
   }
 
   useEffect(() => {
-    if (!open) return
+    if (!open) {
+      return;
+    }
     // Reopening with a live term: preselect it so typing replaces the search
     // instead of appending to it.
-    inputRef.current?.focus()
-    inputRef.current?.select()
-  }, [open])
+    inputRef.current?.focus();
+    inputRef.current?.select();
+  }, [open]);
 
   useEffect(() => {
     if (inspect) {
-      setOpen(true)
-      setExpanded(true)
+      setOpen(true);
+      setExpanded(true);
     }
-  }, [inspect])
+  }, [inspect]);
 
   // The create dialog takes the keyboard: fold the field away behind it, but
   // keep both the term and the dialog's focus.
   useEffect(() => {
-    if (createOpen && open) commitSearch(valueRef.current, false)
+    if (createOpen && open) {
+      commitSearch(valueRef.current, false);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [createOpen, open])
+  }, [createOpen, open]);
 
   useEffect(() => {
-    if (!open) return undefined
+    if (!open) {
+      return undefined;
+    }
     const onPointerDown = (event: PointerEvent) => {
       // Clicking away is a dismissal, not a discard - and it must not yank
       // focus back to the bar the user just left.
-      if (!rootRef.current?.contains(event.target as Node))
-        commitSearch(valueRef.current, false)
-    }
+      if (!rootRef.current?.contains(event.target as Node)) {
+        commitSearch(valueRef.current, false);
+      }
+    };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") cancelSearch()
-    }
-    document.addEventListener("pointerdown", onPointerDown)
-    document.addEventListener("keydown", onKeyDown)
+      if (event.key === "Escape") {
+        cancelSearch();
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("pointerdown", onPointerDown)
-      document.removeEventListener("keydown", onKeyDown)
-    }
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open])
+  }, [open]);
 
   // "/" opens the field from anywhere on the page, unless the user is already
   // typing somewhere else - including inside the create palette, where a "/"
   // is just a character. Anywhere else it cancels the create flow in favour of
   // the search, same as the search button does.
   useEffect(() => {
-    if (open) return undefined
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "/" || isTypingTarget(event.target)) return
-      event.preventDefault()
-      openSearch()
+    if (open) {
+      return undefined;
     }
-    document.addEventListener("keydown", onKeyDown)
-    return () => document.removeEventListener("keydown", onKeyDown)
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "/" || isTypingTarget(event.target)) {
+        return;
+      }
+      event.preventDefault();
+      openSearch();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open])
+  }, [open]);
 
-  useEffect(() => clearTimer, [])
+  useEffect(() => clearTimer, []);
 
   // ⏎ applies the search and gets the bar out of the way; the results behind
   // it are already filtered and stay that way.
   function handleSubmit(event: FormEvent) {
-    event.preventDefault()
-    commitSearch()
+    event.preventDefault();
+    commitSearch();
   }
 
   const chrome = (hidden: boolean) => ({
@@ -285,27 +317,27 @@ export default function SearchExpandNav({
     animate: hidden ? CHROME_HIDDEN : CHROME_SHOWN,
     transition: MORPH,
     style: { pointerEvents: hidden ? ("none" as const) : undefined },
-  })
+  });
 
   // What the panel lists: everything searched this session, padded out with the
   // seed suggestions so the card is never bare when they're supplied.
   const entries = [
     ...recent,
     ...suggestions.filter((entry) => !recent.includes(entry)),
-  ].slice(0, MAX_RECENT)
+  ].slice(0, MAX_RECENT);
 
   // A term is filtering the page right now.
-  const active = value.trim() !== ""
+  const active = value.trim() !== "";
 
   // Kept out of the class strings: the tailwind formatter eats the separating
   // space when these are inlined in the template literal.
   const cardOutline = inspect
     ? " outline-[1.5px] outline-offset-4 outline-[#3b82f6] outline-dashed"
-    : ""
+    : "";
   const iconOutline =
     inspect && effect === "travel"
       ? " outline outline-[1.5px] outline-[#ef4444] outline-dashed"
-      : ""
+      : "";
 
   return (
     <MotionConfig reducedMotion="user">
@@ -496,18 +528,7 @@ export default function SearchExpandNav({
                 aria-expanded={open}
                 aria-controls={panelId}
                 initial={false}
-                animate={
-                  effect === "travel"
-                    ? {
-                        x: open ? travelX : 0,
-                        opacity: 1,
-                        scale: 1,
-                        filter: "blur(0px)",
-                      }
-                    : open
-                      ? { x: 0, opacity: 0, scale: 0.9, filter: "blur(3px)" }
-                      : { x: 0, opacity: 1, scale: 1, filter: "blur(0px)" }
-                }
+                animate={searchIconTarget(effect, open, travelX)}
                 transition={{
                   x: { duration: 0.4, ease: SLIDE_EASE },
                   default: MORPH,
@@ -517,8 +538,8 @@ export default function SearchExpandNav({
                 }}
                 onClick={(event) => {
                   if (!open) {
-                    event.preventDefault()
-                    openSearch()
+                    event.preventDefault();
+                    openSearch();
                   }
                 }}
               >
@@ -564,7 +585,7 @@ export default function SearchExpandNav({
         </div>
       </div>
     </MotionConfig>
-  )
+  );
 }
 
 function Svg({ children, size = 20 }: { children: ReactNode; size?: number }) {
@@ -582,7 +603,7 @@ function Svg({ children, size = 20 }: { children: ReactNode; size?: number }) {
     >
       {children}
     </svg>
-  )
+  );
 }
 function SearchIcon() {
   return (
@@ -590,14 +611,14 @@ function SearchIcon() {
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-3.2-3.2" />
     </Svg>
-  )
+  );
 }
 function CloseIcon({ size }: { size?: number }) {
   return (
     <Svg size={size}>
       <path d="M18 6 6 18M6 6l12 12" />
     </Svg>
-  )
+  );
 }
 function ClockIcon() {
   return (
@@ -605,7 +626,7 @@ function ClockIcon() {
       <circle cx="12" cy="12" r="9" />
       <path d="M12 7v5l3 2" />
     </Svg>
-  )
+  );
 }
 function ReturnIcon() {
   return (
@@ -613,7 +634,7 @@ function ReturnIcon() {
       <path d="m9 10-4 4 4 4" />
       <path d="M5 14h9a5 5 0 0 0 5-5V6" />
     </Svg>
-  )
+  );
 }
 
 const DEFAULT_SUGGESTIONS = [
@@ -621,4 +642,26 @@ const DEFAULT_SUGGESTIONS = [
   "flex-grow vs grid-fr",
   "prefers-reduced-motion",
   "container query units",
-]
+];
+
+// "travel" slides the icon into the field; "flip" blurs it out in place.
+function searchIconTarget(
+  effect: "travel" | "flip",
+  open: boolean,
+  travelX: number
+) {
+  if (effect === "travel") {
+    return {
+      x: open ? travelX : 0,
+      opacity: 1,
+      scale: 1,
+      filter: "blur(0px)",
+    };
+  }
+
+  if (open) {
+    return { x: 0, opacity: 0, scale: 0.9, filter: "blur(3px)" };
+  }
+
+  return { x: 0, opacity: 1, scale: 1, filter: "blur(0px)" };
+}

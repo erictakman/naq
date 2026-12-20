@@ -47,7 +47,7 @@ import {
   DrawerMenuTrigger,
   DrawerTitle,
   DrawerTrigger,
-} from "@/components/ui/drawer"
+} from "@/components/ui/drawer";
 ```
 
 ## Minimal pattern

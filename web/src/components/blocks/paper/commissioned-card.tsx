@@ -1,22 +1,22 @@
-import { ChevronRight, Globe, LockKeyhole } from "lucide-react"
-import type React from "react"
+import { ChevronRight, Globe, LockKeyhole } from "lucide-react";
+import type React from "react";
 
-import { Chip } from "@/components/ui/chip"
-import { cn } from "@/lib/utils"
+import { Chip } from "@/components/ui/chip";
+import { cn } from "@/lib/utils";
 
 type CommissionedCardProps = {
-  access: "invite-only" | "public"
-  title: string
-  description: string
-  actionLabel: string
-  actionHref: string
-  className?: string
-}
+  access: "invite-only" | "public";
+  title: string;
+  description: string;
+  actionLabel: string;
+  actionHref: string;
+  className?: string;
+};
 
 const accessChip = {
   "invite-only": { label: "Invite only", Icon: LockKeyhole },
   public: { label: "Public", Icon: Globe },
-} as const
+} as const;
 
 /** Premier promotion: commissioned research and other gated content. */
 export function CommissionedCard({
@@ -27,7 +27,7 @@ export function CommissionedCard({
   actionHref,
   className,
 }: CommissionedCardProps): React.ReactElement {
-  const { label, Icon } = accessChip[access]
+  const { label, Icon } = accessChip[access];
 
   return (
     <section
@@ -96,5 +96,5 @@ export function CommissionedCard({
         />
       </svg>
     </section>
-  )
+  );
 }

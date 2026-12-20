@@ -1,18 +1,18 @@
-import { Bookmark, Clock, Info, Share2 } from "lucide-react"
-import type React from "react"
+import { Bookmark, Clock, Info, Share2 } from "lucide-react";
+import type React from "react";
 
-import { CommissionedCard } from "@/components/blocks/paper/commissioned-card"
-import { NewsCard } from "@/components/blocks/paper/news-card"
-import { PaperMasthead } from "@/components/blocks/paper/paper-masthead"
-import { PriceChart } from "@/components/blocks/paper/price-chart"
-import { SentimentCard } from "@/components/blocks/paper/sentiment-card"
-import { TradeSuggestionCard } from "@/components/blocks/paper/trade-suggestion-card"
-import { UpcomingEventsCard } from "@/components/blocks/paper/upcoming-events-card"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
-import { Chip } from "@/components/ui/chip"
-import { cn } from "@/lib/utils"
+import { CommissionedCard } from "@/components/blocks/paper/commissioned-card";
+import { NewsCard } from "@/components/blocks/paper/news-card";
+import { PaperMasthead } from "@/components/blocks/paper/paper-masthead";
+import { PriceChart } from "@/components/blocks/paper/price-chart";
+import { SentimentCard } from "@/components/blocks/paper/sentiment-card";
+import { TradeSuggestionCard } from "@/components/blocks/paper/trade-suggestion-card";
+import { UpcomingEventsCard } from "@/components/blocks/paper/upcoming-events-card";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Chip } from "@/components/ui/chip";
+import { cn } from "@/lib/utils";
 import {
   type Article,
   type ArticleAuthor,
@@ -23,20 +23,20 @@ import {
   formatPercentChange,
   type KeyFigure,
   type UpcomingEvent,
-} from "@/lib/paper"
+} from "@/lib/paper";
 
 type ArticlePageProps = {
-  article: Article
-  relatedArticles: ArticleSummary[]
-  upcomingEvents: UpcomingEvent[]
-}
+  article: Article;
+  relatedArticles: ArticleSummary[];
+  upcomingEvents: UpcomingEvent[];
+};
 
 export function ArticlePage({
   article,
   relatedArticles,
   upcomingEvents,
 }: ArticlePageProps): React.ReactElement {
-  const { tradeSuggestion } = article
+  const { tradeSuggestion } = article;
 
   return (
     <div className="min-h-svh bg-background">
@@ -134,7 +134,7 @@ export function ArticlePage({
         </section>
       </main>
     </div>
-  )
+  );
 }
 
 function ArticleHeader({ article }: { article: Article }): React.ReactElement {
@@ -202,7 +202,7 @@ function ArticleHeader({ article }: { article: Article }): React.ReactElement {
         </div>
       </div>
     </header>
-  )
+  );
 }
 
 function initialsOf(author: ArticleAuthor): string {
@@ -210,15 +210,15 @@ function initialsOf(author: ArticleAuthor): string {
     .split(" ")
     .map((part) => part[0])
     .join("")
-    .slice(0, 2)
+    .slice(0, 2);
 }
 
 function ArticleBlockView({
   block,
   renderTradeSuggestion,
 }: {
-  block: ArticleBlock
-  renderTradeSuggestion: () => React.ReactNode
+  block: ArticleBlock;
+  renderTradeSuggestion: () => React.ReactNode;
 }): React.ReactNode {
   switch (block.kind) {
     case "paragraph":
@@ -226,13 +226,13 @@ function ArticleBlockView({
         <p className="text-[17px] leading-7 text-pretty first-of-type:first-letter:float-left first-of-type:first-letter:mt-1 first-of-type:first-letter:mr-2 first-of-type:first-letter:font-heading first-of-type:first-letter:text-6xl first-of-type:first-letter:leading-[0.8] first-of-type:first-letter:font-semibold first-of-type:first-letter:text-primary">
           {block.text}
         </p>
-      )
+      );
     case "heading":
       return (
         <h2 className="mt-4 font-heading text-2xl leading-8 font-semibold">
           {block.text}
         </h2>
-      )
+      );
     case "quote":
       return (
         <figure className="my-3 border-y border-border py-6">
@@ -243,11 +243,11 @@ function ArticleBlockView({
             {block.attribution}
           </figcaption>
         </figure>
-      )
+      );
     case "key-figures":
-      return <KeyFigures caption={block.caption} figures={block.figures} />
+      return <KeyFigures caption={block.caption} figures={block.figures} />;
     case "trade-suggestion":
-      return renderTradeSuggestion()
+      return renderTradeSuggestion();
   }
 }
 
@@ -255,8 +255,8 @@ function KeyFigures({
   caption,
   figures,
 }: {
-  caption: string
-  figures: KeyFigure[]
+  caption: string;
+  figures: KeyFigure[];
 }): React.ReactElement {
   return (
     <figure className="my-2 flex flex-col gap-2">
@@ -286,5 +286,5 @@ function KeyFigures({
         {caption}
       </figcaption>
     </figure>
-  )
+  );
 }

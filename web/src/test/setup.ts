@@ -1,11 +1,11 @@
-import "@testing-library/jest-dom/vitest"
+import "@testing-library/jest-dom/vitest";
 
-import { cleanup } from "@testing-library/react"
-import { afterEach, vi } from "vite-plus/test"
+import { cleanup } from "@testing-library/react";
+import { afterEach, vi } from "vite-plus/test";
 
 afterEach(() => {
-  cleanup()
-})
+  cleanup();
+});
 
 class ResizeObserverStub {
   observe() {}
@@ -18,7 +18,7 @@ if (!("ResizeObserver" in globalThis)) {
     writable: true,
     configurable: true,
     value: ResizeObserverStub,
-  })
+  });
 }
 
 if (!window.matchMedia) {
@@ -35,7 +35,7 @@ if (!window.matchMedia) {
       removeEventListener: vi.fn(),
       dispatchEvent: vi.fn(),
     }),
-  })
+  });
 }
 
 for (const method of [
@@ -48,7 +48,7 @@ for (const method of [
       writable: true,
       configurable: true,
       value: () => false,
-    })
+    });
   }
 }
 
@@ -57,7 +57,7 @@ if (!Element.prototype.scrollIntoView) {
     writable: true,
     configurable: true,
     value: () => {},
-  })
+  });
 }
 
 // jsdom has no element scrolling at all, and the wheel picker drives itself
@@ -67,7 +67,7 @@ if (!Element.prototype.scrollTo) {
     writable: true,
     configurable: true,
     value: () => {},
-  })
+  });
 }
 
 // The router resets scroll on navigation, which jsdom only logs as unimplemented.
@@ -75,12 +75,12 @@ Object.defineProperty(window, "scrollTo", {
   writable: true,
   configurable: true,
   value: () => {},
-})
+});
 
 if (!Element.prototype.getAnimations) {
   Object.defineProperty(Element.prototype, "getAnimations", {
     writable: true,
     configurable: true,
     value: () => [],
-  })
+  });
 }

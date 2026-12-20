@@ -1,18 +1,18 @@
-import { Globe, LockKeyhole } from "lucide-react"
-import type React from "react"
+import { Globe, LockKeyhole } from "lucide-react";
+import type React from "react";
 
 import {
   ShowcaseSection,
   Specimen,
   VariantRow,
-} from "@/components/blocks/showcase/specimen"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Badge, type BadgeProps } from "@/components/ui/badge"
-import { Chip, type ChipProps } from "@/components/ui/chip"
-import { Kbd, KbdGroup } from "@/components/ui/kbd"
-import { Separator } from "@/components/ui/separator"
-import { Skeleton } from "@/components/ui/skeleton"
-import { Spinner } from "@/components/ui/spinner"
+} from "@/components/blocks/showcase/specimen";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge, type BadgeProps } from "@/components/ui/badge";
+import { Chip, type ChipProps } from "@/components/ui/chip";
+import { Kbd, KbdGroup } from "@/components/ui/kbd";
+import { Separator } from "@/components/ui/separator";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Spinner } from "@/components/ui/spinner";
 
 const badgeVariants: NonNullable<BadgeProps["variant"]>[] = [
   "default",
@@ -23,7 +23,7 @@ const badgeVariants: NonNullable<BadgeProps["variant"]>[] = [
   "warning",
   "error",
   "destructive",
-]
+];
 
 const chipVariants: NonNullable<ChipProps["variant"]>[] = [
   "neutral",
@@ -33,7 +33,7 @@ const chipVariants: NonNullable<ChipProps["variant"]>[] = [
   "warning",
   "error",
   "outline",
-]
+];
 
 export function StatusSection(): React.ReactElement {
   return (
@@ -147,5 +147,5 @@ export function StatusSection(): React.ReactElement {
         </div>
       </Specimen>
     </ShowcaseSection>
-  )
+  );
 }

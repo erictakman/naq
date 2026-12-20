@@ -1,5 +1,4 @@
 {
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["oxc", "typescript", "unicorn", "react"],
   "categories": {
     "correctness": "warn"
@@ -100,10 +99,24 @@
           {
             "allowConstantExport": true
           }
+        ],
+        "curly": ["error", "all"],
+        "no-nested-ternary": "error",
+        "no-else-return": [
+          "error",
+          {
+            "allowElseIf": false
+          }
         ]
       },
       "env": {
         "browser": true
+      }
+    },
+    {
+      "files": ["*.config.ts", "e2e/**"],
+      "env": {
+        "node": true
       }
     }
   ]

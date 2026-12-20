@@ -1,14 +1,14 @@
-import { Bell, Flag, UserRound } from "lucide-react"
-import type React from "react"
+import { Bell, Flag, UserRound } from "lucide-react";
+import type React from "react";
 
 import {
   ShowcaseSection,
   Specimen,
-} from "@/components/blocks/showcase/specimen"
-import MentionComposer from "@/components/lab/caret-mention-popover"
-import CommandPalette, { type Command } from "@/components/lab/command-palette"
-import WheelList from "@/components/lab/inertial-wheel-list"
-import SharePopover from "@/components/lab/share-permissions-popover"
+} from "@/components/blocks/showcase/specimen";
+import MentionComposer from "@/components/lab/caret-mention-popover";
+import CommandPalette, { type Command } from "@/components/lab/command-palette";
+import WheelList from "@/components/lab/inertial-wheel-list";
+import SharePopover from "@/components/lab/share-permissions-popover";
 
 // Commands are data: each has typed argument slots, and `message` turns the
 // chosen options into the applied summary.
@@ -59,7 +59,7 @@ const commands: Command[] = [
     slots: [],
     message: () => "Flagged as commissioned",
   },
-]
+];
 
 const horizons = [
   "1 month",
@@ -68,7 +68,7 @@ const horizons = [
   "1 year",
   "2 years",
   "5 years",
-]
+];
 
 export function LabSection(): React.ReactElement {
   return (
@@ -118,5 +118,5 @@ export function LabSection(): React.ReactElement {
         <SharePopover docTitle="Nordhavn research note" />
       </Specimen>
     </ShowcaseSection>
-  )
+  );
 }

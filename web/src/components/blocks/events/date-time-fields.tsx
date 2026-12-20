@@ -1,12 +1,22 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { CalendarIcon, ClockIcon } from "lucide-react"
+import * as React from "react";
+import { CalendarIcon, ClockIcon } from "lucide-react";
 
-import WheelList from "@/components/lab/inertial-wheel-list"
-import { Calendar } from "@/components/ui/calendar"
-import { Popover, PopoverPopup, PopoverTrigger } from "@/components/ui/popover"
-import { cn } from "@/lib/utils"
+import WheelList from "@/components/lab/inertial-wheel-list";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverPopup, PopoverTrigger } from "@/components/ui/popover";
+import {
+  DATE_PRESETS,
+  formatDateValue,
+  formatTimeValue,
+  fromDateValue,
+  TIME_LABELS,
+  TIME_VALUES,
+  timeIndex,
+  toDateValue,
+} from "@/lib/date-time";
+import { cn } from "@/lib/utils";
 
 // The two halves of "date & time" for the create/edit event forms.
 //
@@ -15,84 +25,10 @@ import { cn } from "@/lib/utils"
 // inertial wheel for the time - a fifteen-minute grid is a drum, not a text
 // field, and the wheel commits when its snap settles.
 //
-// Values stay plain strings on the draft: "YYYY-MM-DD" and 24-hour "HH:MM".
+// Values stay plain strings on the draft; see @/lib/date-time.
 
 const TRIGGER =
-  "flex min-h-9 w-full items-center gap-2 rounded-lg border border-input bg-background px-[calc(--spacing(3)-1px)] text-left text-sm text-foreground shadow-xs/5 ring-ring/24 transition-shadow outline-none focus-visible:border-ring focus-visible:ring-[3px] sm:min-h-8 dark:bg-input/32"
-
-const pad = (value: number) => String(value).padStart(2, "0")
-
-// Local parts, not toISOString: the calendar hands back local midnight, and in
-// any timezone east of UTC that serialises as the day before.
-export function toDateValue(date: Date): string {
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
-}
-
-export function fromDateValue(value: string): Date | undefined {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
-  if (!match) return undefined
-  return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
-}
-
-export function addDays(offset: number): Date {
-  const date = new Date()
-  date.setDate(date.getDate() + offset)
-  return date
-}
-
-const dateLabelFormatter = new Intl.DateTimeFormat("en-US", {
-  weekday: "short",
-  month: "short",
-  day: "numeric",
-})
-
-export function formatDateValue(value: string): string {
-  const date = fromDateValue(value)
-  return date ? dateLabelFormatter.format(date) : ""
-}
-
-export const DATE_PRESETS = [
-  { value: "Today", offset: 0 },
-  { value: "Tomorrow", offset: 1 },
-  { value: "Next week", offset: 7 },
-  { value: "Next month", offset: 30 },
-].map((preset) => ({
-  ...preset,
-  hint: dateLabelFormatter.format(addDays(preset.offset)),
-  date: toDateValue(addDays(preset.offset)),
-}))
-
-// Every quarter hour of the day. The wheel takes labels, so the value grid and
-// the label grid are built together and indexed by position.
-export const TIME_VALUES: string[] = []
-export const TIME_LABELS: string[] = []
-for (let minutes = 0; minutes < 24 * 60; minutes += 15) {
-  const hour = Math.floor(minutes / 60)
-  TIME_VALUES.push(`${pad(hour)}:${pad(minutes % 60)}`)
-  TIME_LABELS.push(
-    `${hour % 12 === 0 ? 12 : hour % 12}:${pad(minutes % 60)} ${hour < 12 ? "AM" : "PM"}`
-  )
-}
-
-export function formatTimeValue(value: string): string {
-  const index = TIME_VALUES.indexOf(value)
-  if (index !== -1) return TIME_LABELS[index]
-  const match = /^(\d{1,2}):(\d{2})$/.exec(value)
-  if (!match) return ""
-  const hour = Number(match[1])
-  return `${hour % 12 === 0 ? 12 : hour % 12}:${match[2]} ${hour < 12 ? "AM" : "PM"}`
-}
-
-// The nearest quarter hour at or before the value - the wheel has to land
-// somewhere even when the draft carries a time off the grid.
-function timeIndex(value: string): number {
-  const exact = TIME_VALUES.indexOf(value)
-  if (exact !== -1) return exact
-  const match = /^(\d{1,2}):(\d{2})$/.exec(value)
-  if (!match) return 36 // 09:00
-  const minutes = Number(match[1]) * 60 + Number(match[2])
-  return Math.min(Math.floor(minutes / 15), TIME_VALUES.length - 1)
-}
+  "flex min-h-9 w-full items-center gap-2 rounded-lg border border-input bg-background px-[calc(--spacing(3)-1px)] text-left text-sm text-foreground shadow-xs/5 ring-ring/24 transition-shadow outline-none focus-visible:border-ring focus-visible:ring-[3px] sm:min-h-8 dark:bg-input/32";
 
 export function DateField({
   className,
@@ -100,17 +36,17 @@ export function DateField({
   onValueChange,
   value,
 }: {
-  className?: string
-  label?: string
-  onValueChange: (value: string) => void
-  value: string
+  className?: string;
+  label?: string;
+  onValueChange: (value: string) => void;
+  value: string;
 }): React.ReactElement {
-  const [open, setOpen] = React.useState(false)
-  const selected = fromDateValue(value)
+  const [open, setOpen] = React.useState(false);
+  const selected = fromDateValue(value);
 
   function commit(next: string) {
-    onValueChange(next)
-    setOpen(false)
+    onValueChange(next);
+    setOpen(false);
   }
 
   return (
@@ -146,14 +82,16 @@ export function DateField({
             defaultMonth={selected}
             mode="single"
             onSelect={(date: Date | undefined) => {
-              if (date) commit(toDateValue(date))
+              if (date) {
+                commit(toDateValue(date));
+              }
             }}
             selected={selected}
           />
         </div>
       </PopoverPopup>
     </Popover>
-  )
+  );
 }
 
 export function TimeField({
@@ -162,22 +100,26 @@ export function TimeField({
   onValueChange,
   value,
 }: {
-  className?: string
-  label: string
-  onValueChange: (value: string) => void
-  value: string
+  className?: string;
+  label: string;
+  onValueChange: (value: string) => void;
+  value: string;
 }): React.ReactElement {
-  const [open, setOpen] = React.useState(false)
+  const [open, setOpen] = React.useState(false);
 
   // The wheel reports every frame it moves; only a settled snap is a choice.
   const handleWheelState = React.useCallback(
     (state: { index: number; settled: boolean }) => {
-      if (!state.settled) return
-      const next = TIME_VALUES[state.index]
-      if (next && next !== value) onValueChange(next)
+      if (!state.settled) {
+        return;
+      }
+      const next = TIME_VALUES[state.index];
+      if (next && next !== value) {
+        onValueChange(next);
+      }
     },
     [onValueChange, value]
-  )
+  );
 
   return (
     <Popover onOpenChange={setOpen} open={open}>
@@ -201,5 +143,5 @@ export function TimeField({
         />
       </PopoverPopup>
     </Popover>
-  )
+  );
 }

@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import * as React from "react"
+import * as React from "react";
 import {
   Building2Icon,
   CalendarIcon,
@@ -10,23 +10,23 @@ import {
   UserPlusIcon,
   VideoIcon,
   XIcon,
-} from "lucide-react"
+} from "lucide-react";
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogBackdrop,
   DialogPortal,
   DialogPrimitive,
   DialogViewport,
-} from "@/components/ui/dialog"
+} from "@/components/ui/dialog";
 import {
   Select,
   SelectItem,
   SelectPopup,
   SelectPrimitive,
   SelectValue,
-} from "@/components/ui/select"
+} from "@/components/ui/select";
 import {
   type EventItem,
   type EventStatus,
@@ -36,20 +36,20 @@ import {
   eventTypes,
   formatEventDate,
   formatEventTimeRange,
-} from "@/lib/events"
-import { cn } from "@/lib/utils"
+} from "@/lib/events";
+import { cn } from "@/lib/utils";
 
 const statusDotClassName: Record<EventStatus, string> = {
   Scheduled: "bg-info",
   "In progress": "bg-warning",
   Done: "bg-success",
-}
+};
 
 interface Attendee {
-  id: string
-  name: string
-  email: string
-  organizer?: boolean
+  id: string;
+  name: string;
+  email: string;
+  organizer?: boolean;
 }
 
 function slugify(name: string): string {
@@ -58,19 +58,21 @@ function slugify(name: string): string {
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, ".")
-    .replace(/^\.+|\.+$/g, "")
+    .replace(/^\.+|\.+$/g, "");
 }
 
 function accountDomain(account: string): string {
-  if (account === "—") return "naq.com"
+  if (account === "—") {
+    return "naq.com";
+  }
   const slug = account
     .toLowerCase()
     .replace(
       /\b(inc|llc|ab|oy|co|properties|partners|facilities|installers)\b\.?/g,
       ""
     )
-    .replace(/[^a-z0-9]+/g, "")
-  return `${slug || "customer"}.com`
+    .replace(/[^a-z0-9]+/g, "");
+  return `${slug || "customer"}.com`;
 }
 
 function initials(name: string): string {
@@ -80,13 +82,13 @@ function initials(name: string): string {
     .map((part) => part[0])
     .slice(0, 2)
     .join("")
-    .toUpperCase()
+    .toUpperCase();
 }
 
-const FIELD_ROW = "flex items-center gap-2.25 rounded-md bg-muted px-3 py-2.25"
+const FIELD_ROW = "flex items-center gap-2.25 rounded-md bg-muted px-3 py-2.25";
 
 const LABEL =
-  "font-medium text-[11px] text-muted-foreground uppercase tracking-[0.04em]"
+  "font-medium text-[11px] text-muted-foreground uppercase tracking-[0.04em]";
 
 export function EventDetailsDialog({
   event,
@@ -95,19 +97,21 @@ export function EventDetailsDialog({
   onSave,
   onDelete,
 }: {
-  event: EventItem | null
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  onSave: (event: EventItem) => void
-  onDelete: (id: string) => void
+  event: EventItem | null;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSave: (event: EventItem) => void;
+  onDelete: (id: string) => void;
 }): React.ReactElement | null {
-  const [form, setForm] = React.useState<EventItem | null>(event)
-  const [attendees, setAttendees] = React.useState<Attendee[]>([])
-  const [mentionQuery, setMentionQuery] = React.useState("")
+  const [form, setForm] = React.useState<EventItem | null>(event);
+  const [attendees, setAttendees] = React.useState<Attendee[]>([]);
+  const [mentionQuery, setMentionQuery] = React.useState("");
 
   React.useEffect(() => {
-    if (!open || !event) return
-    setForm(event)
+    if (!open || !event) {
+      return;
+    }
+    setForm(event);
     const seeded: Attendee[] = [
       {
         id: "organizer",
@@ -115,22 +119,24 @@ export function EventDetailsDialog({
         email: `${slugify(event.owner)}@naq.com`,
         organizer: true,
       },
-    ]
+    ];
     if (event.contact !== "—") {
       seeded.push({
         id: "contact",
         name: event.contact,
         email: `${slugify(event.contact)}@${accountDomain(event.account)}`,
-      })
+      });
     }
-    setAttendees(seeded)
-    setMentionQuery("")
-  }, [open, event])
+    setAttendees(seeded);
+    setMentionQuery("");
+  }, [open, event]);
 
-  if (!form) return null
+  if (!form) {
+    return null;
+  }
 
   function updateField<K extends keyof EventItem>(key: K, value: EventItem[K]) {
-    setForm((current) => (current ? { ...current, [key]: value } : current))
+    setForm((current) => (current ? { ...current, [key]: value } : current));
   }
 
   const suggestions = eventOwners
@@ -139,30 +145,34 @@ export function EventDetailsDialog({
         !attendees.some((attendee) => attendee.name === name) &&
         name.toLowerCase().includes(mentionQuery.trim().toLowerCase())
     )
-    .slice(0, 4)
+    .slice(0, 4);
 
   function addAttendee(name: string) {
     setAttendees((current) => [
       ...current,
       { id: crypto.randomUUID(), name, email: `${slugify(name)}@naq.com` },
-    ])
-    setMentionQuery("")
+    ]);
+    setMentionQuery("");
   }
 
   function removeAttendee(id: string) {
-    setAttendees((current) => current.filter((attendee) => attendee.id !== id))
+    setAttendees((current) => current.filter((attendee) => attendee.id !== id));
   }
 
   function handleSave() {
-    if (!form) return
-    onSave(form)
-    onOpenChange(false)
+    if (!form) {
+      return;
+    }
+    onSave(form);
+    onOpenChange(false);
   }
 
   function handleDelete() {
-    if (!form) return
-    onDelete(form.id)
-    onOpenChange(false)
+    if (!form) {
+      return;
+    }
+    onDelete(form.id);
+    onOpenChange(false);
   }
 
   return (
@@ -365,8 +375,8 @@ export function EventDetailsDialog({
                       }
                       onKeyDown={(event_) => {
                         if (event_.key === "Enter" && suggestions[0]) {
-                          event_.preventDefault()
-                          addAttendee(suggestions[0])
+                          event_.preventDefault();
+                          addAttendee(suggestions[0]);
                         }
                       }}
                       placeholder="Loop in teammates…"
@@ -436,5 +446,5 @@ export function EventDetailsDialog({
         </DialogViewport>
       </DialogPortal>
     </Dialog>
-  )
+  );
 }

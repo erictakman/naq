@@ -1,16 +1,16 @@
-import { ChevronDown } from "lucide-react"
-import type React from "react"
+import { ChevronDown } from "lucide-react";
+import type React from "react";
 
 import {
   ShowcaseSection,
   Specimen,
-} from "@/components/blocks/showcase/specimen"
+} from "@/components/blocks/showcase/specimen";
 import {
   Accordion,
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-} from "@/components/ui/accordion"
+} from "@/components/ui/accordion";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -18,13 +18,13 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
-import { Button } from "@/components/ui/button"
+} from "@/components/ui/breadcrumb";
+import { Button } from "@/components/ui/button";
 import {
   Collapsible,
   CollapsiblePanel,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible"
+} from "@/components/ui/collapsible";
 import {
   Pagination,
   PaginationContent,
@@ -33,9 +33,9 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@/components/ui/pagination"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs"
+} from "@/components/ui/pagination";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
 
 const faq = [
   {
@@ -52,7 +52,7 @@ const faq = [
     question: "How often are prices updated?",
     answer: "Every 15 minutes during trading hours.",
   },
-]
+];
 
 const headlines = Array.from({ length: 14 }, (_, index) => ({
   id: index,
@@ -63,7 +63,7 @@ const headlines = Array.from({ length: 14 }, (_, index) => ({
     "Bank shares lead Stockholm gains",
     "Oil slips on demand worries",
   ][index % 4],
-}))
+}));
 
 export function NavigationSection(): React.ReactElement {
   return (
@@ -193,5 +193,5 @@ export function NavigationSection(): React.ReactElement {
         </ScrollArea>
       </Specimen>
     </ShowcaseSection>
-  )
+  );
 }
