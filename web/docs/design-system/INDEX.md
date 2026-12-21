@@ -4,12 +4,12 @@ A local copy of the **Courier** design system, kept in step with the Paper file
 `naq`. Paper is the visual source of truth; this folder is the written contract
 that is cheap to read without opening Paper.
 
-| File | What it is |
-| --- | --- |
-| `README.md` | The brand book: colour roles, the four font roles, shape and depth, accessibility notes. |
-| `tokens.json` | Every token with its value and a usage note. |
-| `components/*.md` | One guideline per component: anatomy, variants, rules. |
-| `reference.css` | The components as plain BEM CSS. **Reference only**: it is not imported by the app. |
+| File              | What it is                                                                               |
+| ----------------- | ---------------------------------------------------------------------------------------- |
+| `README.md`       | The brand book: colour roles, the four font roles, shape and depth, accessibility notes. |
+| `tokens.json`     | Every token with its value and a usage note.                                             |
+| `components/*.md` | One guideline per component: anatomy, variants, rules.                                   |
+| `reference.css`   | The components as plain BEM CSS. **Reference only**: it is not imported by the app.      |
 
 ## How it maps to this codebase
 

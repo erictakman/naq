@@ -5,12 +5,28 @@ A panel that slides in from the left edge: `muted` surface, `radius-extra-large`
 ## A modal `<dialog>`
 
 ```html
-<button class="button button--raised" commandfor="assistant" command="show-modal">Assistant</button>
+<button
+  class="button button--raised"
+  commandfor="assistant"
+  command="show-modal"
+>
+  Assistant
+</button>
 
 <dialog id="assistant" class="sheet" aria-labelledby="assistant-title">
   <header class="sheet__header">
-    <div class="sheet__heading">…<h2 class="sheet__title" id="assistant-title">In Bloom</h2></div>
-    <button class="sheet__close" commandfor="assistant" command="close" aria-label="Close panel">…</button>
+    <div class="sheet__heading">
+      …
+      <h2 class="sheet__title" id="assistant-title">In Bloom</h2>
+    </div>
+    <button
+      class="sheet__close"
+      commandfor="assistant"
+      command="close"
+      aria-label="Close panel"
+    >
+      …
+    </button>
   </header>
   <div class="sheet__body" hx-get="/assistant" hx-trigger="load">…</div>
 </dialog>

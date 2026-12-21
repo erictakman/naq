@@ -7,14 +7,16 @@ A one-line inline banner: a tinted badge naming the situation, then the message.
 ```html
 <div class="alert" role="status">
   <span class="alert__badge"><svg class="icon">…</svg> Trial ending</span>
-  <span class="alert__message">Your free trial expires in 3 days. Upgrade to keep access.</span>
+  <span class="alert__message"
+    >Your free trial expires in 3 days. Upgrade to keep access.</span
+  >
 </div>
 ```
 
-| Class | Use |
-| --- | --- |
-| `alert` | Warning by default; the tone colours the badge only. |
-| `alert--info`, `alert--success`, `alert--error` | Other tones. |
+| Class                                           | Use                                                  |
+| ----------------------------------------------- | ---------------------------------------------------- |
+| `alert`                                         | Warning by default; the tone colours the badge only. |
+| `alert--info`, `alert--success`, `alert--error` | Other tones.                                         |
 
 ## Rules
 

@@ -11,14 +11,16 @@ One uploaded file: a coloured type badge, name and size, and a delete button.
     <span class="file-row__name">bloomingdale-q1-2025.pdf</span>
     <span class="file-row__meta">2.4 MB</span>
   </span>
-  <button class="file-row__delete" aria-label="Delete bloomingdale-q1-2025.pdf">…</button>
+  <button class="file-row__delete" aria-label="Delete bloomingdale-q1-2025.pdf">
+    …
+  </button>
 </div>
 ```
 
-| Class | Use |
-| --- | --- |
-| `file-row__badge--pdf`, `--doc`, `--xls`, `--ppt` | Type colours; any other type uses the neutral badge. |
-| `file-row--danger` | Failed or about-to-be-removed: `destructive-muted` ground. |
+| Class                                             | Use                                                        |
+| ------------------------------------------------- | ---------------------------------------------------------- |
+| `file-row__badge--pdf`, `--doc`, `--xls`, `--ppt` | Type colours; any other type uses the neutral badge.       |
+| `file-row--danger`                                | Failed or about-to-be-removed: `destructive-muted` ground. |
 
 ## Rules
 

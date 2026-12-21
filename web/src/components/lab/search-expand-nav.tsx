@@ -99,8 +99,20 @@ export default function SearchExpandNav({
   onSearchOpen?: () => void;
   createButtonRef?: RefObject<HTMLButtonElement | null>;
 }) {
-  const [open, setOpen] = useState(false);
-  const [expanded, setExpanded] = useState(false);
+  // Inspect mode pins the card open. Start in that state, and when the prop
+  // flips on later, adjust during render (React's "storing information from
+  // previous renders" pattern) rather than in an effect, so there is no
+  // closed render that then corrects itself.
+  const [open, setOpen] = useState(inspect);
+  const [expanded, setExpanded] = useState(inspect);
+  const [prevInspect, setPrevInspect] = useState(inspect);
+  if (inspect !== prevInspect) {
+    setPrevInspect(inspect);
+    if (inspect) {
+      setOpen(true);
+      setExpanded(true);
+    }
+  }
   const [travelX, setTravelX] = useState(0);
   const [recent, setRecent] = useState<string[]>([]);
   const [ownQuery, setOwnQuery] = useState("");
@@ -241,13 +253,6 @@ export default function SearchExpandNav({
     inputRef.current?.focus();
     inputRef.current?.select();
   }, [open]);
-
-  useEffect(() => {
-    if (inspect) {
-      setOpen(true);
-      setExpanded(true);
-    }
-  }, [inspect]);
 
   // The create dialog takes the keyboard: fold the field away behind it, but
   // keep both the term and the dialog's focus.
@@ -453,14 +458,14 @@ export default function SearchExpandNav({
                 stays click-through so the field below stays clickable. */}
             <div
               ref={rowRef}
-              className="pointer-events-none absolute inset-0 flex items-center gap-1.5 px-[var(--nav-pad)]"
+              className="pointer-events-none absolute inset-0 flex items-center gap-1.5 px-(--nav-pad)"
             >
               <motion.button
                 aria-hidden={open || createOpen || undefined}
                 aria-expanded={createOpen}
                 aria-keyshortcuts="Meta+K Control+K"
                 aria-label="Create event"
-                className="pointer-events-auto flex h-[var(--nav-icon)] min-w-0 flex-1 items-center justify-center gap-2 rounded-[0.625rem] bg-primary px-4 text-sm font-semibold text-primary-foreground outline-none [transition:background-color_200ms_ease] hover:bg-primary/92 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.97]"
+                className="pointer-events-auto flex h-(--nav-icon) min-w-0 flex-1 items-center justify-center gap-2 rounded-[0.625rem] bg-primary px-4 text-sm font-semibold text-primary-foreground outline-none [transition:background-color_200ms_ease] hover:bg-primary/92 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.97]"
                 onClick={toggleCreate}
                 ref={createButtonRef}
                 tabIndex={open || createOpen ? -1 : 0}
@@ -480,7 +485,7 @@ export default function SearchExpandNav({
               {active ? (
                 <motion.span
                   aria-hidden={open || undefined}
-                  className="pointer-events-auto flex max-w-[7.5rem] flex-none items-center gap-0.5 rounded-full bg-muted py-0.5 pr-0.5 pl-2"
+                  className="pointer-events-auto flex max-w-30 flex-none items-center gap-0.5 rounded-full bg-muted py-0.5 pr-0.5 pl-2"
                   {...chrome(open)}
                 >
                   <button
@@ -517,7 +522,7 @@ export default function SearchExpandNav({
               <motion.button
                 ref={searchBtnRef}
                 type={open ? "submit" : "button"}
-                className={`pointer-events-auto relative z-[2] grid h-[var(--nav-icon)] w-[var(--nav-icon)] flex-none place-items-center rounded-[0.625rem] [transition:color_200ms_ease] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+                className={`pointer-events-auto relative z-2 grid h-(--nav-icon) w-(--nav-icon) flex-none place-items-center rounded-[0.625rem] [transition:color_200ms_ease] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
                   open && effect === "travel"
                     ? "text-muted-foreground"
                     : "text-foreground"
@@ -550,7 +555,7 @@ export default function SearchExpandNav({
             {/* ✕ fades in on the right once the search icon has vacated it. */}
             <motion.button
               type="button"
-              className="absolute top-1/2 right-[var(--nav-pad)] z-[2] grid h-[var(--nav-icon)] w-[var(--nav-icon)] place-items-center rounded-[0.625rem] text-muted-foreground [transition:background-color_200ms_ease,color_200ms_ease] hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="absolute top-1/2 right-(--nav-pad) z-2 grid h-(--nav-icon) w-(--nav-icon) place-items-center rounded-[0.625rem] text-muted-foreground [transition:background-color_200ms_ease,color_200ms_ease] hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               aria-label="Close search"
               aria-hidden={!open}
               tabIndex={open ? 0 : -1}
@@ -569,13 +574,13 @@ export default function SearchExpandNav({
 
           {inspect && (
             <>
-              <span className="pointer-events-none absolute -top-[1.85rem] left-0 rounded-[0.25rem] border border-[#bfdbfe] bg-white px-[0.3125rem] py-[0.0625rem] text-[0.625rem] leading-normal font-medium whitespace-nowrap text-[#2563eb] shadow-[0_1px_2px_rgba(0,0,0,0.08)]">
+              <span className="pointer-events-none absolute top-[-1.85rem] left-0 rounded-lg border border-[#bfdbfe] bg-white px-1.25 py-px text-[0.625rem] leading-normal font-medium whitespace-nowrap text-[#2563eb] shadow-[0_1px_2px_rgba(0,0,0,0.08)]">
                 fixed width · bottom-anchored · grows ↑
               </span>
-              <span className="pointer-events-none absolute top-3 right-2 rounded-[0.25rem] border border-[#bfdbfe] bg-white px-[0.3125rem] py-[0.0625rem] text-[0.625rem] leading-normal font-medium whitespace-nowrap text-[#2563eb] shadow-[0_1px_2px_rgba(0,0,0,0.08)]">
+              <span className="pointer-events-none absolute top-3 right-2 rounded-lg border border-[#bfdbfe] bg-white px-1.25 py-px text-[0.625rem] leading-normal font-medium whitespace-nowrap text-[#2563eb] shadow-[0_1px_2px_rgba(0,0,0,0.08)]">
                 height 0 → auto
               </span>
-              <span className="pointer-events-none absolute -bottom-[1.6rem] left-0 rounded-[0.25rem] border border-[#fecaca] bg-white px-[0.3125rem] py-[0.0625rem] text-[0.625rem] leading-normal font-medium whitespace-nowrap text-[#dc2626] shadow-[0_1px_2px_rgba(0,0,0,0.08)]">
+              <span className="pointer-events-none absolute bottom-[-1.6rem] left-0 rounded-lg border border-[#fecaca] bg-white px-1.25 py-px text-[0.625rem] leading-normal font-medium whitespace-nowrap text-[#dc2626] shadow-[0_1px_2px_rgba(0,0,0,0.08)]">
                 {effect === "flip"
                   ? "search icon blurs out in place"
                   : `slides ← ${Math.round(Math.abs(travelX))}px measured`}

@@ -5,18 +5,32 @@ A floating list of links and actions: `radius-extra-large`, `shadow-menu`, items
 ## Open it with the Popover API (no JS)
 
 ```html
-<button class="button button--outline" popovertarget="account-menu" style="anchor-name: --account">
+<button
+  class="button button--outline"
+  popovertarget="account-menu"
+  style="anchor-name: --account"
+>
   Account
 </button>
 
-<nav id="account-menu" popover class="menu" style="position-anchor: --account" aria-label="Account">
+<nav
+  id="account-menu"
+  popover
+  class="menu"
+  style="position-anchor: --account"
+  aria-label="Account"
+>
   <div class="menu__group">
-    <a class="menu__item" href="/profile">…Profile <span class="menu__trailing badge">Premier</span></a>
+    <a class="menu__item" href="/profile"
+      >…Profile <span class="menu__trailing badge">Premier</span></a
+    >
     <a class="menu__item" href="/portfolio" aria-current="page">…Portfolio</a>
   </div>
-  <hr class="menu__separator">
+  <hr class="menu__separator" />
   <div class="menu__group">
-    <form method="post" action="/sign-out"><button class="menu__item">…Sign out</button></form>
+    <form method="post" action="/sign-out">
+      <button class="menu__item">…Sign out</button>
+    </form>
   </div>
   <div class="profile">…</div>
 </nav>

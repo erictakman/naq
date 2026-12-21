@@ -28,7 +28,7 @@ export function EventsPage() {
   }
 
   return (
-    <main className="flex min-h-svh justify-center px-6 py-16 sm:items-center">
+    <main className="flex min-h-svh justify-center px-6 py-16 sm:items-start">
       <EventPlanner
         query={search.q ?? ""}
         onQueryChange={(q) => updateSearch({ q: q || undefined })}

@@ -23,8 +23,7 @@ export function Input({
 }: InputProps): React.ReactElement {
   const inputClassName = cn(
     "h-9.5 w-full min-w-0 rounded-[inherit] px-[calc(--spacing(4)-1px)] leading-9.5 text-foreground outline-none [transition:background-color_5000000s_ease-in-out_0s] placeholder:text-muted-foreground/72 autofill:[-webkit-text-fill-color:var(--foreground)]",
-    size === "sm" &&
-      "h-7.5 px-[calc(--spacing(3)-1px)] leading-7.5",
+    size === "sm" && "h-7.5 px-[calc(--spacing(3)-1px)] leading-7.5",
     size === "lg" && "h-10.5 leading-10.5",
     props.type === "search" &&
       "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none",

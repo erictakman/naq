@@ -1,11 +1,9 @@
 "use client";
 
 import * as React from "react";
-import {
-  IconMapPin,
-  IconCalendarWeekFilled,
-  IconUser,
-} from "@tabler/icons-react";
+import { MapPinIcon } from "@coolicons/react/duotone/round";
+import { UserIcon } from "@coolicons/react/duocolor/round";
+import { CalendarWeekIcon } from "@coolicons/react/fill/round";
 
 import { Badge } from "@/components/ui/badge";
 import {
@@ -194,7 +192,7 @@ export function EventPlanner({
                     <span>{event.type}</span>
                     <span aria-hidden="true">·</span>
 
-                    <IconMapPin className="size-3 shrink-0 opacity-70" />
+                    <MapPinIcon className="size-3 shrink-0 opacity-70" />
                     <span className="truncate tracking-normal normal-case">
                       {event.location}
                     </span>
@@ -203,7 +201,7 @@ export function EventPlanner({
 
                 <div className="sm:w-40 sm:shrink-0">
                   <p className="flex items-center gap-1.5 truncate text-sm font-medium text-foreground">
-                    <IconUser className="size-3.5 shrink-0 opacity-70" />
+                    <UserIcon className="size-3.5 shrink-0 opacity-70" />
                     {event.account}
                   </p>
                   <p className="mt-0.5 truncate text-xs text-muted-foreground">
@@ -216,7 +214,7 @@ export function EventPlanner({
 
                 <div className="sm:w-40 sm:shrink-0 sm:text-right">
                   <p className="flex items-center gap-1.5 font-mono text-xs text-foreground sm:justify-end">
-                    <IconCalendarWeekFilled className="size-3.5 shrink-0 opacity-70" />
+                    <CalendarWeekIcon className="size-3.5 shrink-0 opacity-70" />
                     {formatEventDate(event.start)}
                   </p>
                   <p className="mt-0.5 font-mono text-xs whitespace-nowrap text-muted-foreground">

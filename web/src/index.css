@@ -19,7 +19,8 @@
      name so figure markup needs no change; pair it with tabular-nums. */
   --font-heading: "Sentient Variable", "Sentient", Georgia, serif;
   --font-mono: "Satoshi Variable", "Satoshi", system-ui, sans-serif;
-  --font-sans: "Cabinet Grotesk Variable", "Cabinet Grotesk", system-ui, sans-serif;
+  --font-sans:
+    "Cabinet Grotesk Variable", "Cabinet Grotesk", system-ui, sans-serif;
   --font-ui: "Satoshi Variable", "Satoshi", system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);

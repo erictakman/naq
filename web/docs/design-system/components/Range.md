@@ -6,9 +6,18 @@ A native `<input type="range">` laid invisibly over a styled track. Label and va
 <div class="range" style="--value: 60">
   <span class="range__label">Cost</span>
   <output class="range__value" for="cost">240</output>
-  <input class="range__input" id="cost" name="cost" type="range"
-         min="0" max="400" step="10" value="240" aria-label="Cost"
-         oninput="…sets --value and the output…">
+  <input
+    class="range__input"
+    id="cost"
+    name="cost"
+    type="range"
+    min="0"
+    max="400"
+    step="10"
+    value="240"
+    aria-label="Cost"
+    oninput="…sets --value and the output…"
+  />
 </div>
 ```
 

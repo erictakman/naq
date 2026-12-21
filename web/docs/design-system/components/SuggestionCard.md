@@ -11,15 +11,17 @@ A company recommendation: tinted header with the signal, a column of Numerals, a
     <span class="suggestion__signal">Sell</span>
   </header>
   <div class="suggestion__figures"><!-- numeral--small items --></div>
-  <footer class="suggestion__footer"><a class="button button--raised" href="…">Go to exchange</a></footer>
+  <footer class="suggestion__footer">
+    <a class="button button--raised" href="…">Go to exchange</a>
+  </footer>
 </article>
 ```
 
-| Class | Use |
-| --- | --- |
-| `suggestion` | Buy by default: `success-muted` header. |
+| Class                                  | Use                                                     |
+| -------------------------------------- | ------------------------------------------------------- |
+| `suggestion`                           | Buy by default: `success-muted` header.                 |
 | `suggestion--hold`, `suggestion--sell` | `warning-muted` / `error-muted` header and signal text. |
-| `suggestion__signal` | Satoshi 700 11px, uppercase, `tracking-caps`. |
+| `suggestion__signal`                   | Satoshi 700 11px, uppercase, `tracking-caps`.           |
 
 ## Rules
 

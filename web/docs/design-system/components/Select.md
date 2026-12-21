@@ -5,8 +5,13 @@ A native `<select>` with `appearance: none` and a decorative chevron. Keyboard, 
 ```html
 <label class="select">
   <span class="visually-hidden">Project</span>
-  <select class="select__control" name="project"
-          hx-get="/projects" hx-trigger="change" hx-target="#list">
+  <select
+    class="select__control"
+    name="project"
+    hx-get="/projects"
+    hx-trigger="change"
+    hx-target="#list"
+  >
     <option>Projects</option>
   </select>
   <span class="select__icon"><svg class="icon icon--large">…</svg></span>

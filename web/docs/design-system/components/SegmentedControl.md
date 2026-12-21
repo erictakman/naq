@@ -5,11 +5,16 @@ Pick one of a few filters. Built on radio inputs, so selection, arrow keys and f
 Look: a `muted` group with a 1px `border` ring, 4px padding and `radius-field`; options are 32px tall, 12px inline padding, `radius-control`, Satoshi 500 14/20 in `muted-foreground`. The selected option is `card` with `shadow-bevel` and `foreground` text. Tabs (`role="tablist"`) use the same look.
 
 ```html
-<fieldset class="segmented-control"
-          hx-get="/orders" hx-trigger="change" hx-target="#order-list" hx-include="this">
+<fieldset
+  class="segmented-control"
+  hx-get="/orders"
+  hx-trigger="change"
+  hx-target="#order-list"
+  hx-include="this"
+>
   <legend class="visually-hidden">Status</legend>
   <label class="segmented-control__option">
-    <input type="radio" name="status" value="all" checked> All
+    <input type="radio" name="status" value="all" checked /> All
   </label>
   …
 </fieldset>

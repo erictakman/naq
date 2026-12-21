@@ -63,16 +63,16 @@ The `:root` block of semantic variables stays as it is. Tailwind learns about it
 
 ```css
 @import "tailwindcss";
-@import "./courier/variables.css";                 /* the :root block: primitives + roles */
-@import "./courier/bundle.css" layer(components);  /* .button, .toast, … */
+@import "./courier/variables.css"; /* the :root block: primitives + roles */
+@import "./courier/bundle.css" layer(components); /* .button, .toast, … */
 
 @theme {
-  --color-*: initial;                 /* drop Tailwind's palette: Courier only */
+  --color-*: initial; /* drop Tailwind's palette: Courier only */
   --font-sans: "Cabinet Grotesk Variable", system-ui, sans-serif;
   --font-heading: "Sentient Variable", Georgia, serif;
   --font-ui: "Satoshi", system-ui, sans-serif;
   --font-mono: "Satoshi", system-ui, sans-serif;
-  --radius-large: 16px;               /* same names as the tokens */
+  --radius-large: 16px; /* same names as the tokens */
   --shadow-bevel: inset 0 -2px 0 #f6f9fb, 0 0 0 1px #e1eaef;
   /* …the other radius and shadow tokens */
 }
@@ -87,7 +87,7 @@ The `:root` block of semantic variables stays as it is. Tailwind learns about it
 }
 ```
 
-Why `inline`: a custom property holding `var(--primary)` is resolved where it is *declared* (`:root`). Without `inline`, a subtree that overrides `--primary` (a Premier section, a future dark theme) would still get the old colour through `--color-primary`. With `inline`, Tailwind writes `var(--primary)` straight into `bg-primary`, so it resolves on the element itself.
+Why `inline`: a custom property holding `var(--primary)` is resolved where it is _declared_ (`:root`). Without `inline`, a subtree that overrides `--primary` (a Premier section, a future dark theme) would still get the old colour through `--color-primary`. With `inline`, Tailwind writes `var(--primary)` straight into `bg-primary`, so it resolves on the element itself.
 
 Component classes in `@layer components` are always emitted (Tailwind v4 only tree-shakes its own utilities), and utilities still beat them: `class="button button--primary w-full"` works.
 
@@ -128,18 +128,18 @@ htmx attributes belong to the call site, not the partial. When a partial needs t
 
 ## Accessibility notes (kept from source, flagged)
 
-| Pair | Ratio | Status |
-| --- | --- | --- |
-| `primary-foreground` on `primary` | 8.3:1 | AA |
-| `muted-foreground` on `background` | 4.8:1 | AA |
-| `success-foreground` on `success-muted` | 4.6:1 | AA |
-| `error-foreground` on `error-muted` | 7.2:1 | AA |
-| `destructive-foreground` on `destructive` | 6.6:1 | AA |
-| Draft chip: `muted-foreground` on its 10% tint | 4.3:1 | just under AA |
-| `info-foreground` on `info-muted` (info button, chip) | 4.6:1 | AA |
-| `warning-foreground` on `warning-muted` (chip, tag) | 3.6:1 | large or bold text only |
-| Placeholder: `input` on `muted` | 2.9:1 | **fails**; fine only with a real label |
-| white on `info` / `success` | 2.9:1 / 3.5:1 | avoid white text on these fills |
+| Pair                                                  | Ratio         | Status                                 |
+| ----------------------------------------------------- | ------------- | -------------------------------------- |
+| `primary-foreground` on `primary`                     | 8.3:1         | AA                                     |
+| `muted-foreground` on `background`                    | 4.8:1         | AA                                     |
+| `success-foreground` on `success-muted`               | 4.6:1         | AA                                     |
+| `error-foreground` on `error-muted`                   | 7.2:1         | AA                                     |
+| `destructive-foreground` on `destructive`             | 6.6:1         | AA                                     |
+| Draft chip: `muted-foreground` on its 10% tint        | 4.3:1         | just under AA                          |
+| `info-foreground` on `info-muted` (info button, chip) | 4.6:1         | AA                                     |
+| `warning-foreground` on `warning-muted` (chip, tag)   | 3.6:1         | large or bold text only                |
+| Placeholder: `input` on `muted`                       | 2.9:1         | **fails**; fine only with a real label |
+| white on `info` / `success`                           | 2.9:1 / 3.5:1 | avoid white text on these fills        |
 
 The Paper file's darker `color-blue-700` fixed the info row. Darkening `color-yellow-700` one more step would fix the warning row everywhere at once, because every component reads it through an alias.
 

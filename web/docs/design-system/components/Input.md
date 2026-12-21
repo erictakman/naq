@@ -7,13 +7,21 @@ Text entry in a sunken field: `muted` fill, `shadow-field` (thin top recess plus
 ```html
 <div class="field">
   <label class="visually-hidden" for="search">Search</label>
-  <input class="input" id="search" type="search" name="query" placeholder="Search"
-         hx-get="/search" hx-trigger="input changed delay:300ms, search" hx-target="#results">
+  <input
+    class="input"
+    id="search"
+    type="search"
+    name="query"
+    placeholder="Search"
+    hx-get="/search"
+    hx-trigger="input changed delay:300ms, search"
+    hx-target="#results"
+  />
   <button class="field__button" aria-label="Search options">…</button>
 </div>
 
 <div class="field field--icon-end">
-  <input class="input" name="tag" placeholder="Add tag">
+  <input class="input" name="tag" placeholder="Add tag" />
   <span class="field__icon">…</span>
 </div>
 ```

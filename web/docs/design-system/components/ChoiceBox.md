@@ -10,9 +10,11 @@ A stack of option cards, each a label wrapping a real checkbox (or radio); check
   <label class="choice">
     <span>
       <span class="choice__title">Premium</span>
-      <span class="choice__description">Advanced options for growing needs.</span>
+      <span class="choice__description"
+        >Advanced options for growing needs.</span
+      >
     </span>
-    <input type="checkbox" name="plan" value="premium">
+    <input type="checkbox" name="plan" value="premium" />
   </label>
 </fieldset>
 ```
