@@ -1,4 +1,4 @@
-import { Globe, LockKeyhole } from "lucide-react";
+import { GlobeIcon, LockKeyholeIcon } from "@coolicons/react/line/round";
 import type React from "react";
 
 import {
@@ -75,11 +75,11 @@ export function StatusSection(): React.ReactElement {
         </VariantRow>
         <VariantRow label="shape pill · size sm · with icon">
           <Chip variant="outline" shape="pill" size="sm">
-            <LockKeyhole strokeWidth={1.5} />
+            <LockKeyholeIcon strokeWidth={1.5} />
             Invite only
           </Chip>
           <Chip variant="outline" shape="pill" size="sm">
-            <Globe strokeWidth={1.5} />
+            <GlobeIcon strokeWidth={1.5} />
             Public
           </Chip>
           <Chip variant="success" shape="pill">

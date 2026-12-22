@@ -1,4 +1,8 @@
-import { ChevronRight, Globe, LockKeyhole } from "lucide-react";
+import {
+  ChevronRightIcon,
+  GlobeIcon,
+  LockKeyholeIcon,
+} from "@coolicons/react/line/round";
 import type React from "react";
 
 import { Chip } from "@/components/ui/chip";
@@ -14,8 +18,8 @@ type CommissionedCardProps = {
 };
 
 const accessChip = {
-  "invite-only": { label: "Invite only", Icon: LockKeyhole },
-  public: { label: "Public", Icon: Globe },
+  "invite-only": { label: "Invite only", Icon: LockKeyholeIcon },
+  public: { label: "Public", Icon: GlobeIcon },
 } as const;
 
 /** Premier promotion: commissioned research and other gated content. */
@@ -38,7 +42,7 @@ export function CommissionedCard({
       )}
     >
       <Chip variant="outline" shape="pill" size="sm" className="self-start">
-        <Icon aria-hidden className="size-3" strokeWidth={1.5} />
+        <Icon aria-hidden className="size-3" />
         {label}
       </Chip>
 
@@ -56,10 +60,9 @@ export function CommissionedCard({
         className="group inline-flex items-center gap-1.5 self-start rounded-sm text-sm leading-4.5 font-semibold outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
       >
         {actionLabel}
-        <ChevronRight
+        <ChevronRightIcon
           aria-hidden
           className="size-4 transition-transform group-hover:translate-x-0.5"
-          strokeWidth={1.5}
         />
       </a>
 

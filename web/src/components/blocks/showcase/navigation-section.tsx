@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDownIcon } from "@coolicons/react/line/round";
 import type React from "react";
 
 import {
@@ -169,7 +169,7 @@ export function NavigationSection(): React.ReactElement {
             render={<Button variant="ghost" size="sm" className="group" />}
           >
             Show methodology
-            <ChevronDown className="transition-transform group-data-panel-open:rotate-180" />
+            <ChevronDownIcon className="transition-transform group-data-panel-open:rotate-180" />
           </CollapsibleTrigger>
           <CollapsiblePanel className="px-3 pt-2 text-sm text-muted-foreground">
             Target prices are the median of covering analysts, refreshed

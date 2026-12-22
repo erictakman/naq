@@ -6,7 +6,7 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   MoreHorizontalIcon,
-} from "lucide-react";
+} from "@coolicons/react/line/round";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 import type { Button } from "@/components/ui/button";

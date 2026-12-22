@@ -30,7 +30,7 @@ export function ArticleCover({
   return (
     <div
       aria-hidden
-      className={cn("overflow-clip rounded-[20px]", ground, className)}
+      className={cn("overflow-clip rounded-card", ground, className)}
     >
       <svg
         viewBox="0 0 400 240"

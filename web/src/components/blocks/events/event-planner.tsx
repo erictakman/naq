@@ -1,9 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { MapPinIcon } from "@coolicons/react/duotone/round";
-import { UserIcon } from "@coolicons/react/duocolor/round";
-import { CalendarWeekIcon } from "@coolicons/react/fill/round";
+import {
+  CalendarWeekIcon,
+  MapPinIcon,
+  UserIcon,
+} from "@coolicons/react/line/round";
 
 import { Badge } from "@/components/ui/badge";
 import {

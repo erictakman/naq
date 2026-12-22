@@ -6,14 +6,14 @@ import {
   Building2Icon,
   CalendarIcon,
   ChevronLeftIcon,
+  CloseIcon,
   FileTextIcon,
   TagIcon,
   TextIcon,
-  UserPlusIcon,
+  UserPlusCornerIcon,
   UsersIcon,
   VideoIcon,
-  XIcon,
-} from "lucide-react";
+} from "@coolicons/react/line/round";
 
 import {
   DateField,
@@ -511,7 +511,7 @@ function ReviewForm({
           onClick={onClose}
           type="button"
         >
-          <XIcon className="size-3" />
+          <CloseIcon className="size-3" />
         </button>
       </div>
 
@@ -658,7 +658,7 @@ function ReviewForm({
                   onClick={() => removeAttendee(name)}
                   type="button"
                 >
-                  <XIcon className="size-2.5" />
+                  <CloseIcon className="size-2.5" />
                 </button>
               </div>
             ))}
@@ -673,7 +673,7 @@ function ReviewForm({
             onValueChange={setAttendeeQuery}
             people={available}
             placeholder="Loop in teammates · @ to search"
-            startAddon={<UserPlusIcon />}
+            startAddon={<UserPlusCornerIcon />}
             value={attendeeQuery}
           />
         </div>

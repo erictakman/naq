@@ -1,4 +1,4 @@
-import { Search } from "lucide-react";
+import { SearchIcon } from "@coolicons/react/line/round";
 import type React from "react";
 
 import { Button } from "@/components/ui/button";
@@ -41,7 +41,7 @@ export function PaperMasthead({
 
         <div className="ml-auto flex items-center gap-2">
           <Button variant="ghost" size="icon" aria-label="Search Paper">
-            <Search strokeWidth={1.5} />
+            <SearchIcon strokeWidth={1.5} />
           </Button>
           <Button variant="raised" className="hidden sm:inline-flex">
             Sign in

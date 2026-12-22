@@ -1,10 +1,10 @@
 import {
-  CircleAlert,
-  CircleCheck,
-  Info,
-  Newspaper,
-  TriangleAlert,
-} from "lucide-react";
+  CircleCheckIcon,
+  CircleWarningIcon,
+  InfoIcon,
+  NewspaperIcon,
+  TriangleWarningIcon,
+} from "@coolicons/react/line/round";
 import type React from "react";
 
 import {
@@ -40,25 +40,25 @@ import { toastManager } from "@/components/ui/toast-manager";
 const alerts = [
   {
     variant: "info",
-    Icon: Info,
+    Icon: InfoIcon,
     title: "Not investment advice",
     description: "Suggestions on Courier are illustrative.",
   },
   {
     variant: "success",
-    Icon: CircleCheck,
+    Icon: CircleCheckIcon,
     title: "Order placed",
     description: "10 NHVN at $129.00 limit.",
   },
   {
     variant: "warning",
-    Icon: TriangleAlert,
+    Icon: TriangleWarningIcon,
     title: "Market closes in 15 minutes",
     description: "Orders after 17:30 queue until tomorrow.",
   },
   {
     variant: "error",
-    Icon: CircleAlert,
+    Icon: CircleWarningIcon,
     title: "Payment failed",
     description: "Your card was declined. Try another method.",
   },
@@ -80,7 +80,7 @@ export function FeedbackSection(): React.ReactElement {
         className="grid gap-3 md:grid-cols-2"
       >
         <Alert>
-          <Newspaper strokeWidth={1.5} />
+          <NewspaperIcon strokeWidth={1.5} />
           <AlertTitle>Default</AlertTitle>
           <AlertDescription>
             Neutral notice on the card surface.
@@ -147,7 +147,7 @@ export function FeedbackSection(): React.ReactElement {
         <Empty className="w-full">
           <EmptyHeader>
             <EmptyMedia variant="icon">
-              <Newspaper />
+              <NewspaperIcon />
             </EmptyMedia>
             <EmptyTitle>No saved articles</EmptyTitle>
             <EmptyDescription>

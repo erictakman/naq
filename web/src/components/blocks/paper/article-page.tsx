@@ -1,4 +1,9 @@
-import { Bookmark, Clock, Info, Share2 } from "lucide-react";
+import {
+  BookmarkIcon,
+  ClockIcon,
+  InfoIcon,
+  ShareIcon,
+} from "@coolicons/react/line/round";
 import type React from "react";
 
 import { CommissionedCard } from "@/components/blocks/paper/commissioned-card";
@@ -74,7 +79,7 @@ export function ArticlePage({
             </div>
 
             <Alert variant="info" className="max-w-[68ch]">
-              <Info strokeWidth={1.5} />
+              <InfoIcon />
               <AlertTitle>Not investment advice</AlertTitle>
               <AlertDescription>
                 Courier is a demonstration platform. Suggestions and prices on
@@ -186,18 +191,18 @@ function ArticleHeader({ article }: { article: Article }): React.ReactElement {
                 {formatLongDate(article.publishedAt)}
               </time>
               <span aria-hidden>·</span>
-              <Clock aria-hidden className="size-3" strokeWidth={1.5} />
+              <ClockIcon aria-hidden className="size-3" />
               {article.readingMinutes} min read
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="raised" size="sm">
-            <Share2 strokeWidth={1.5} />
+            <ShareIcon />
             Share
           </Button>
           <Button variant="raised" size="icon-sm" aria-label="Save article">
-            <Bookmark strokeWidth={1.5} />
+            <BookmarkIcon />
           </Button>
         </div>
       </div>

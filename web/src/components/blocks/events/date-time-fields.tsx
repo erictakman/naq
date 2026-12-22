@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CalendarIcon, ClockIcon } from "lucide-react";
+import { CalendarIcon, ClockIcon } from "@coolicons/react/line/round";
 
 import WheelList from "@/components/lab/inertial-wheel-list";
 import { Calendar } from "@/components/ui/calendar";

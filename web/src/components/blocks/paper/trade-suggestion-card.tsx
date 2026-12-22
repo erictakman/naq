@@ -1,4 +1,4 @@
-import { TrendingDown, TrendingUp } from "lucide-react";
+import { TrendingDownIcon, TrendingUpIcon } from "@coolicons/react/line/round";
 import { useId } from "react";
 import type React from "react";
 
@@ -127,13 +127,13 @@ function DirectionIcon({
   direction: TradeSuggestion["direction"];
 }): React.ReactElement {
   return direction === "buy" ? (
-    <TrendingUp
+    <TrendingUpIcon
       aria-hidden
       className="size-3.5 text-success"
       strokeWidth={1.5}
     />
   ) : (
-    <TrendingDown
+    <TrendingDownIcon
       aria-hidden
       className="size-3.5 text-error"
       strokeWidth={1.5}

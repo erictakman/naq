@@ -5,12 +5,12 @@ import {
   Building2Icon,
   CalendarIcon,
   ChevronDownIcon,
+  CloseIcon,
   PencilIcon,
-  Trash2Icon,
-  UserPlusIcon,
+  TrashIcon,
+  UserPlusCornerIcon,
   VideoIcon,
-  XIcon,
-} from "lucide-react";
+} from "@coolicons/react/line/round";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -223,7 +223,7 @@ export function EventDetailsDialog({
                 aria-label="Close"
                 className="flex size-7 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <XIcon className="size-3" />
+                <CloseIcon className="size-3" />
               </DialogPrimitive.Close>
             </div>
 
@@ -357,7 +357,7 @@ export function EventDetailsDialog({
                           onClick={() => removeAttendee(attendee.id)}
                           type="button"
                         >
-                          <XIcon className="size-2.5" />
+                          <CloseIcon className="size-2.5" />
                         </button>
                       )}
                     </div>
@@ -366,7 +366,7 @@ export function EventDetailsDialog({
 
                 <div className="mt-0.5 flex flex-col gap-1.25">
                   <div className="flex items-center gap-2 rounded-md bg-muted px-3 py-2.25 has-focus-within:shadow-[inset_0_0_0_1.5px_var(--ring)]">
-                    <UserPlusIcon className="size-3.5 shrink-0 text-muted-foreground" />
+                    <UserPlusCornerIcon className="size-3.5 shrink-0 text-muted-foreground" />
                     <input
                       aria-label="Loop in teammates"
                       className="w-full min-w-0 bg-transparent text-[13px] text-foreground outline-none placeholder:text-muted-foreground"
@@ -432,7 +432,7 @@ export function EventDetailsDialog({
                 onClick={handleDelete}
                 type="button"
               >
-                <Trash2Icon className="size-3.5" />
+                <TrashIcon className="size-3.5" />
                 Delete event
               </button>
               <div className="flex items-center gap-2.5">

@@ -1,4 +1,4 @@
-import { CalendarDays } from "lucide-react";
+import { CalendarDaysIcon } from "@coolicons/react/line/round";
 import { useId } from "react";
 import type React from "react";
 
@@ -54,7 +54,7 @@ export function UpcomingEventsCard({
                   aria-hidden
                   className="grid size-12 shrink-0 place-items-center rounded-xl bg-info-muted text-info-foreground"
                 >
-                  <CalendarDays className="size-5" strokeWidth={1.5} />
+                  <CalendarDaysIcon className="size-5" strokeWidth={1.5} />
                 </span>
                 <div className="flex min-w-0 flex-col">
                   <p className="truncate text-sm leading-4.5 font-medium">

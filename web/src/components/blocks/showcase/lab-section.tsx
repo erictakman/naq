@@ -1,4 +1,8 @@
-import { Bell, Flag, UserRound } from "lucide-react";
+import {
+  BellIcon,
+  FlagIcon,
+  UserIcon,
+} from "@coolicons/react/line/round";
 import type React from "react";
 
 import {
@@ -16,7 +20,7 @@ const commands: Command[] = [
   {
     id: "alert",
     label: "Set price alert",
-    icon: <Bell className="size-3.5" />,
+    icon: <BellIcon className="size-3.5" />,
     slots: [
       {
         name: "ticker",
@@ -37,7 +41,7 @@ const commands: Command[] = [
   {
     id: "assign",
     label: "Assign analyst",
-    icon: <UserRound className="size-3.5" />,
+    icon: <UserIcon className="size-3.5" />,
     slots: [
       {
         name: "analyst",
@@ -54,7 +58,7 @@ const commands: Command[] = [
   {
     id: "flag",
     label: "Flag as commissioned",
-    icon: <Flag className="size-3.5" />,
+    icon: <FlagIcon className="size-3.5" />,
     danger: true,
     slots: [],
     message: () => "Flagged as commissioned",

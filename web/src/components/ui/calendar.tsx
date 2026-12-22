@@ -4,8 +4,8 @@ import { DayPicker } from "@daypicker/react";
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
-  ChevronsUpDownIcon,
-} from "lucide-react";
+  UnfoldMoreIcon,
+} from "@coolicons/react/line/round";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 
@@ -100,7 +100,7 @@ export function Calendar({
       }
 
       return (
-        <ChevronsUpDownIcon
+        <UnfoldMoreIcon
           className={className}
           {...props}
           aria-hidden="true"

@@ -1,4 +1,4 @@
-import { Mail, Search } from "lucide-react";
+import { MailIcon, SearchIcon } from "@coolicons/react/line/round";
 import type React from "react";
 
 import {
@@ -110,7 +110,7 @@ export function FormsSection(): React.ReactElement {
         <InputGroup className="max-w-xs">
           <InputGroupInput aria-label="Search" placeholder="Search tickers" />
           <InputGroupAddon>
-            <Search />
+            <SearchIcon />
           </InputGroupAddon>
         </InputGroup>
         <InputGroup className="max-w-xs">
@@ -121,7 +121,7 @@ export function FormsSection(): React.ReactElement {
         </InputGroup>
         <InputGroup className="max-w-xs">
           <InputGroupAddon>
-            <Mail />
+            <MailIcon />
           </InputGroupAddon>
           <InputGroupInput
             aria-label="Newsletter email"

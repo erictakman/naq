@@ -1,7 +1,7 @@
 "use client";
 
 import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu";
-import { ChevronRightIcon } from "lucide-react";
+import { ChevronRightIcon } from "@coolicons/react/line/round";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 

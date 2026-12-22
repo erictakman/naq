@@ -6,9 +6,9 @@ import { useRender } from "@base-ui/react/use-render";
 import type { VariantProps } from "class-variance-authority";
 import {
   ChevronDownIcon,
-  ChevronsUpDownIcon,
   ChevronUpIcon,
-} from "lucide-react";
+  UnfoldMoreIcon,
+} from "@coolicons/react/line/round";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 import { selectTriggerVariants } from "@/components/ui/select-variants";
@@ -37,7 +37,7 @@ export function SelectButton({
         <span className="flex-1 truncate in-data-placeholder:text-muted-foreground/72">
           {children}
         </span>
-        <ChevronsUpDownIcon className={selectTriggerIconClassName} />
+        <UnfoldMoreIcon className={selectTriggerIconClassName} />
       </>
     ),
     className: cn(selectTriggerVariants({ size }), "min-w-0", className),
@@ -67,7 +67,7 @@ export function SelectTrigger({
     >
       {children}
       <SelectPrimitive.Icon data-slot="select-icon">
-        <ChevronsUpDownIcon className={selectTriggerIconClassName} />
+        <UnfoldMoreIcon className={selectTriggerIconClassName} />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );

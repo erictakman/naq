@@ -1,13 +1,13 @@
 import {
-  AlignCenter,
-  AlignLeft,
-  AlignRight,
-  Bold,
-  Italic,
-  Plus,
-  Share2,
-  Underline,
-} from "lucide-react";
+  BoldIcon,
+  ItalicIcon,
+  PlusIcon,
+  ShareIcon,
+  TextAlignCenterIcon,
+  TextAlignLeftIcon,
+  TextAlignRightIcon,
+  UnderlineIcon,
+} from "@coolicons/react/line/round";
 import type React from "react";
 
 import {
@@ -75,16 +75,16 @@ export function ActionsSection(): React.ReactElement {
         </VariantRow>
         <VariantRow label="icon sizes · with icon · state">
           <Button size="icon-sm" variant="raised" aria-label="Add">
-            <Plus />
+            <PlusIcon />
           </Button>
           <Button size="icon" variant="raised" aria-label="Add">
-            <Plus />
+            <PlusIcon />
           </Button>
           <Button size="icon-lg" aria-label="Add">
-            <Plus />
+            <PlusIcon />
           </Button>
           <Button variant="raised">
-            <Share2 />
+            <ShareIcon />
             Share
           </Button>
           <Button loading>Saving</Button>
@@ -99,10 +99,10 @@ export function ActionsSection(): React.ReactElement {
 
       <Specimen name="Toggle" source="ui/toggle">
         <Toggle aria-label="Bold">
-          <Bold />
+          <BoldIcon />
         </Toggle>
         <Toggle variant="outline" aria-label="Italic" defaultPressed>
-          <Italic />
+          <ItalicIcon />
         </Toggle>
         <Toggle variant="outline">Watchlist</Toggle>
       </Specimen>
@@ -110,13 +110,13 @@ export function ActionsSection(): React.ReactElement {
       <Specimen name="ToggleGroup" source="ui/toggle-group">
         <ToggleGroup aria-label="Text style" multiple>
           <ToggleGroupItem value="bold" aria-label="Bold">
-            <Bold />
+            <BoldIcon />
           </ToggleGroupItem>
           <ToggleGroupItem value="italic" aria-label="Italic">
-            <Italic />
+            <ItalicIcon />
           </ToggleGroupItem>
           <ToggleGroupItem value="underline" aria-label="Underline">
-            <Underline />
+            <UnderlineIcon />
           </ToggleGroupItem>
         </ToggleGroup>
         <ToggleGroup
@@ -139,7 +139,7 @@ export function ActionsSection(): React.ReactElement {
             size="icon"
             aria-label="More export options"
           >
-            <Plus />
+            <PlusIcon />
           </Button>
         </Group>
       </Specimen>
@@ -151,19 +151,19 @@ export function ActionsSection(): React.ReactElement {
               aria-label="Align left"
               render={<ToggleGroupItem value="left" />}
             >
-              <AlignLeft />
+              <TextAlignLeftIcon />
             </ToolbarButton>
             <ToolbarButton
               aria-label="Align center"
               render={<ToggleGroupItem value="center" />}
             >
-              <AlignCenter />
+              <TextAlignCenterIcon />
             </ToolbarButton>
             <ToolbarButton
               aria-label="Align right"
               render={<ToggleGroupItem value="right" />}
             >
-              <AlignRight />
+              <TextAlignRightIcon />
             </ToolbarButton>
           </ToggleGroup>
           <ToolbarSeparator />

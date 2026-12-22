@@ -1,4 +1,8 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  ArrowDownRightIcon,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+} from "@coolicons/react/line/round";
 import type React from "react";
 
 import { cn } from "@/lib/utils";
@@ -22,15 +26,15 @@ const recommendationLabel: Record<Recommendation, string> = {
 // never relies on colour alone.
 const recommendationStyle: Record<
   Recommendation,
-  { bar: string; text: string; Icon: typeof ArrowRight }
+  { bar: string; text: string; Icon: typeof ArrowRightIcon }
 > = {
-  sell: { bar: "bg-info", text: "text-info-foreground", Icon: ArrowDownRight },
+  sell: { bar: "bg-info", text: "text-info-foreground", Icon: ArrowDownRightIcon },
   hold: {
     bar: "bg-muted-foreground",
     text: "text-muted-foreground",
-    Icon: ArrowRight,
+    Icon: ArrowRightIcon,
   },
-  buy: { bar: "bg-primary", text: "text-primary", Icon: ArrowUpRight },
+  buy: { bar: "bg-primary", text: "text-primary", Icon: ArrowUpRightIcon },
 };
 
 const recommendationOrder: Recommendation[] = ["sell", "hold", "buy"];

@@ -1,16 +1,16 @@
 import {
-  Blocks,
-  FlaskConical,
-  FormInput,
-  Layers,
-  MousePointerClick,
-  Navigation,
-  Newspaper,
-  Palette,
-  Table2,
-  Tags,
-  TriangleAlert,
-} from "lucide-react";
+  BlocksIcon,
+  CursorClickIcon,
+  FlaskIcon,
+  LayersIcon,
+  NavigationIcon,
+  NewspaperIcon,
+  PaletteIcon,
+  TableIcon,
+  TagsIcon,
+  TextareaIcon,
+  TriangleWarningIcon,
+} from "@coolicons/react/line/round";
 import { useEffect, useState } from "react";
 import type React from "react";
 
@@ -46,7 +46,7 @@ import { Switch } from "@/components/ui/switch";
 type ShowcaseChapter = {
   id: string;
   title: string;
-  Icon: typeof Palette;
+  Icon: typeof PaletteIcon;
   Section: () => React.ReactElement;
 };
 
@@ -59,7 +59,7 @@ const chapterGroups: { label: string; chapters: ShowcaseChapter[] }[] = [
       {
         id: "foundations",
         title: "Foundations",
-        Icon: Palette,
+        Icon: PaletteIcon,
         Section: FoundationsSection,
       },
     ],
@@ -70,42 +70,42 @@ const chapterGroups: { label: string; chapters: ShowcaseChapter[] }[] = [
       {
         id: "actions",
         title: "Actions",
-        Icon: MousePointerClick,
+        Icon: CursorClickIcon,
         Section: ActionsSection,
       },
       {
         id: "status",
         title: "Labels and status",
-        Icon: Tags,
+        Icon: TagsIcon,
         Section: StatusSection,
       },
-      { id: "forms", title: "Forms", Icon: FormInput, Section: FormsSection },
+      { id: "forms", title: "Forms", Icon: TextareaIcon, Section: FormsSection },
       {
         id: "feedback",
         title: "Feedback",
-        Icon: TriangleAlert,
+        Icon: TriangleWarningIcon,
         Section: FeedbackSection,
       },
       {
         id: "overlays",
         title: "Overlays",
-        Icon: Layers,
+        Icon: LayersIcon,
         Section: OverlaysSection,
       },
       {
         id: "navigation",
         title: "Navigation",
-        Icon: Navigation,
+        Icon: NavigationIcon,
         Section: NavigationSection,
       },
-      { id: "data", title: "Data display", Icon: Table2, Section: DataSection },
+      { id: "data", title: "Data display", Icon: TableIcon, Section: DataSection },
     ],
   },
   {
     label: "Blocks",
     chapters: [
-      { id: "paper", title: "Paper", Icon: Newspaper, Section: PaperSection },
-      { id: "lab", title: "Lab", Icon: FlaskConical, Section: LabSection },
+      { id: "paper", title: "Paper", Icon: NewspaperIcon, Section: PaperSection },
+      { id: "lab", title: "Lab", Icon: FlaskIcon, Section: LabSection },
     ],
   },
 ];
@@ -186,13 +186,13 @@ export function ShowcasePage(): React.ReactElement {
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton render={<a href="/paper" />}>
-                    <Newspaper strokeWidth={1.5} />
+                    <NewspaperIcon strokeWidth={1.5} />
                     Paper article
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton render={<a href="/events" />}>
-                    <Blocks strokeWidth={1.5} />
+                    <BlocksIcon strokeWidth={1.5} />
                     Event planner
                   </SidebarMenuButton>
                 </SidebarMenuItem>

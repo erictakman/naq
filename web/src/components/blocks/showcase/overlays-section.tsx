@@ -1,12 +1,12 @@
 import {
-  Bell,
-  Bookmark,
-  Copy,
-  LogOut,
-  Settings,
-  Share2,
-  User,
-} from "lucide-react";
+  BellIcon,
+  BookmarkIcon,
+  CopyIcon,
+  LogOutIcon,
+  SettingsIcon,
+  ShareIcon,
+  UserIcon,
+} from "@coolicons/react/line/round";
 import type React from "react";
 
 import {
@@ -234,7 +234,7 @@ export function OverlaysSection(): React.ReactElement {
       <Specimen name="Popover" source="ui/popover">
         <Popover>
           <PopoverTrigger render={<Button variant="raised" />}>
-            <Bell />
+            <BellIcon />
             Price alert
           </PopoverTrigger>
           <PopoverPopup className="w-72">
@@ -262,7 +262,7 @@ export function OverlaysSection(): React.ReactElement {
           <TooltipTrigger
             render={<Button variant="raised" size="icon" aria-label="Save" />}
           >
-            <Bookmark />
+            <BookmarkIcon />
           </TooltipTrigger>
           <TooltipPopup>Save for later</TooltipPopup>
         </Tooltip>
@@ -290,18 +290,18 @@ export function OverlaysSection(): React.ReactElement {
       <Specimen name="Menu" source="ui/menu">
         <Menu>
           <MenuTrigger render={<Button variant="raised" />}>
-            <User />
+            <UserIcon />
             Account
           </MenuTrigger>
           <MenuPopup className="w-56">
             <MenuGroup>
               <MenuGroupLabel>Eric</MenuGroupLabel>
               <MenuItem>
-                <User />
+                <UserIcon />
                 Profile
               </MenuItem>
               <MenuItem>
-                <Settings />
+                <SettingsIcon />
                 Settings
                 <MenuShortcut>⌘,</MenuShortcut>
               </MenuItem>
@@ -310,7 +310,7 @@ export function OverlaysSection(): React.ReactElement {
             <MenuCheckboxItem defaultChecked>Daily brief</MenuCheckboxItem>
             <MenuSeparator />
             <MenuItem>
-              <LogOut />
+              <LogOutIcon />
               Sign out
             </MenuItem>
           </MenuPopup>
@@ -324,12 +324,12 @@ export function OverlaysSection(): React.ReactElement {
           </ContextMenuTrigger>
           <ContextMenuPopup>
             <ContextMenuItem>
-              <Copy />
+              <CopyIcon />
               Copy ticker
               <ContextMenuShortcut>⌘C</ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem>
-              <Share2 />
+              <ShareIcon />
               Share
             </ContextMenuItem>
             <ContextMenuSeparator />

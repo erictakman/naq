@@ -2,12 +2,12 @@
 
 import { Toast } from "@base-ui/react/toast";
 import {
-  CircleAlertIcon,
   CircleCheckIcon,
+  CircleWarningIcon,
   InfoIcon,
-  LoaderCircleIcon,
-  TriangleAlertIcon,
-} from "lucide-react";
+  SpinnerIcon,
+  TriangleWarningIcon,
+} from "@coolicons/react/line/round";
 import type React from "react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button-variants";
@@ -17,11 +17,11 @@ import {
 } from "@/components/ui/toast-manager";
 
 const TOAST_ICONS = {
-  error: CircleAlertIcon,
+  error: CircleWarningIcon,
   info: InfoIcon,
-  loading: LoaderCircleIcon,
+  loading: SpinnerIcon,
   success: CircleCheckIcon,
-  warning: TriangleAlertIcon,
+  warning: TriangleWarningIcon,
 } as const;
 
 type SwipeDirection = "up" | "down" | "left" | "right";

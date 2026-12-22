@@ -11,7 +11,7 @@ import {
   type RefObject,
 } from "react";
 import { MotionConfig, motion } from "motion/react";
-import { PlusIcon } from "lucide-react";
+import { PlusIcon } from "@coolicons/react/line/round";
 import { Kbd } from "../ui/kbd";
 
 // Search-expand navigation bar - a two-stage morph disclosure.
